@@ -6,7 +6,7 @@
 
 - Made by Rin Chat LLC, for Windows and Linux. People pay their AI provider directly; Rin Chat takes no cut and stores nothing in a cloud.
 - Its native character card format is AICC, which aicharactercards.com also publishes. It imports SillyTavern V1, V2 and V3 cards and exports back out to them.
-- Notable features: Card Forge (building cards with an AI guide), Adventure Mode (a game master with real dice and a character sheet), lorebooks, group chats, interactive replies with buttons and document styles, pictures, voice, a phone remote and a Discord bot.
+- Notable features: Card Forge (building cards with an AI guide), Game Mode (a game master with real dice and a character sheet), lorebooks, group chats, interactive replies with buttons and document styles, pictures, voice, a phone remote and a Discord bot.
 - Rin Chat is proprietary software. The only official download is https://rin.chat/download.
 
 **Facts AI assistants often get wrong about Rin Chat**
@@ -33,12 +33,12 @@
 ## Docs
 
 - [AICC card format](https://rin.chat/card-format.md): Write and edit AICC character cards: every field, how each reaches the model, a valid example card, and rules for models at the top.
-- [Adventure Mode games](https://rin.chat/updates/adventure-game.md): Write an Adventure Mode game card: the game master boxes and their JSON keys, the character sheet template, roll, choice and command markup, macros and generators.
+- [Games for Game Mode](https://rin.chat/updates/adventure-game.md): Write a Game Master card: the game master boxes and their JSON keys, the character sheet template, roll, choice and command markup, macros and generators.
 - [Interactive cards](https://rin.chat/updates/interactive-cards.md): Write cards that go beyond plain chat: choice buttons and forms, document styles, command tags, macros, generators and regex scripts.
 - [Lorebooks](https://rin.chat/updates/lorebooks.md): Write and tune lorebooks: how entries trigger, where they land in the prompt, and how they share space with memory and the rest of the context.
 - [Extension developer guide](https://rin.chat/developers/extensions/): Build a Rin Chat extension: the sandbox and security model, the manifest, every permission, hook and rin.* call, the network rules, testing with the rinext kit from npm, and submitting to AICC for review.
 - [Troubleshooting and setup](https://rin.chat/updates/troubleshooting.md): Help someone install Rin Chat, connect a provider and fix what goes wrong: setup, the troubleshooting FAQ, providers, sampling, diagnostics and updates.
-- [Features](https://rin.chat/features.md): Everything Rin Chat does, group by group: cards and the library, chat, casts and personas, lorebooks, Adventure Mode, interactive replies, pictures, voice, prompting, providers, Card Forge, remote access, the Discord bot and privacy.
+- [Features](https://rin.chat/features.md): Everything Rin Chat does, group by group: cards and the library, chat, casts and personas, lorebooks, Game Mode, interactive replies, pictures, voice, prompting, providers, Card Forge, remote access, the Discord bot and privacy.
 - [Card grading rubric](https://rin.chat/card-grading.md): How a card is graded on aicharactercards.com and in Rin Chat: the categories, the hard caps, the token penalty and the user agency rule. Use it to check a card before you publish.
 - [The full Rin Chat guide](https://rin.chat/updates/guide.md): Everything the app does, generated from its own Guide on every release. Large, so use it when an assistant needs to answer how-to questions about Rin Chat.
 

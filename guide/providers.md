@@ -1,6 +1,6 @@
 # Providers, API Keys and Local Models (LM Studio, Ollama)
 
-> Read this on [rin.chat](https://rin.chat/guide/providers/), with screenshots. Generated from the guide in Rin Chat 1.0.7; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/providers/), with screenshots. Generated from the guide in Rin Chat 1.0.8; changes made here are overwritten by the next release.
 
 ## Providers & the LLM API
 
@@ -35,6 +35,8 @@ LM Studio, Ollama and KoboldCpp are third-party apps, so take problems with them
 **Starting from zero (no key yet)?** Two things trip almost everyone up. First: a ChatGPT or Claude *subscription* is not an API key — API access is a separate, pay-per-use account with the provider. Second: on credit-based services (OpenRouter, NanoGPT) a fresh key returns errors until you **add credit** to the account — do that before your first message, not after the 402. Costs are per-token and small at roleplay scale: on a mid-priced hosted model an evening of chatting is typically cents, not dollars — $5 of credit lasts most people weeks (big premium models cost more; the provider's pricing page has exact numbers). If you just want something that works well for roleplay without research, make an OpenRouter account, add a few dollars, and try a popular mid-size model from their roleplay rankings — you can switch models freely later, per chat, without touching the provider.
 
 Signing up for NanoGPT? Our referral link, nano-gpt.com/r/ALQgPBCK, takes 5% off your API costs and helps support Rin Chat.
+
+**Choosing who serves a model (OpenRouter, NanoGPT).** Both gateways pass one model to several hosting companies, which can differ in price, speed and quantization. On a generation config that runs on either one, the **Model providers** card lists the providers for that config's model: add the ones you want in the order to try them, and turn off **Allow fallback providers** to use only those. You can also keep to certain quantizations and prefer price, speed or latency. Picks are kept per model, and with none set the gateway chooses as before. On NanoGPT, choosing a provider is billed pay-as-you-go at that provider's price plus about 5%, even for a model your subscription covers, and needs *Enable paid models on API* turned on in your NanoGPT account. Some NanoGPT models don't offer a choice, and then the card doesn't appear.
 
 The preset only prefills the URL — every field stays editable, so a non-standard port or a self-hosted gateway is just a custom URL. A bare host gets `https://` added for you, and a remote `http://` address is upgraded to `https://`; `localhost` and LAN addresses (`192.168.x`, `10.x`, `172.16–31.x`) keep plain `http`. The orange line under the field tells you what will actually be used.
 

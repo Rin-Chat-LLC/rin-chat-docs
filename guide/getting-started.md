@@ -1,6 +1,6 @@
 # Getting Started with Rin Chat
 
-> Read this on [rin.chat](https://rin.chat/guide/getting-started/), with screenshots. Generated from the guide in Rin Chat 1.0.7; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/getting-started/), with screenshots. Generated from the guide in Rin Chat 1.0.8; changes made here are overwritten by the next release.
 
 ## Getting started
 
@@ -72,10 +72,10 @@ Rin Chat checks for a new version once when it starts, and shows a strip at the 
 - Type `/` for slash commands, `{{` for macros, `[` for tags. `↑`/`↓` to move, `Tab` or `Enter` to accept, `Esc` to dismiss.
 - `Ctrl`+`Shift`+`V` opens the clipboard-history picker (arrows + `Enter` to pick), a reliable alternative to Windows' `Win`+`V`, which doesn't paste into the app on some PCs. It's also *Paste from history* in the right-click menu. Rebind it, or switch the built-in picker off, in the **Clipboard history** card of Settings → Shortcuts.
 - `Ctrl`+`Enter` confirms the Regenerate / Continue / Impersonate directions boxes.
+- The **function keys** jump to a screen from anywhere. Out of the box: `F1` Guide, `F2` Settings (again to close), `F3` the Library's Characters, `F4` its Lorebooks, `F5` its Generators, `F12` sign out (locks the vault). In Settings → Shortcuts → Function keys you can move each one to another key or combination, switch any of them off, or turn the whole row off. Desktop only.
 
 **Mouse:**
 
-- The **function keys** jump to a screen from anywhere: `F1` Guide, `F2` Settings (again to close), `F3` the Library's Characters, `F4` its Lorebooks, `F5` its Generators, `F12` sign out (locks the vault). Switch them off in Settings → Shortcuts → Function keys. Desktop only.
 - **Shift-click** Regenerate, Continue, Impersonate, or a group member's chip for one-off directions. Shift-click **Delete** to also remove everything after that message.
 - **Right-click** a highlighted span in a message → **Regenerate this section**. Right-click in a text box for spelling, cut/copy/paste and formatting.
 - `Shift`+**right-click** in a text box gives the webview's own system menu instead. (**Add to dictionary** is in the app's menu now — it teaches Windows, so the word stops being underlined everywhere.)

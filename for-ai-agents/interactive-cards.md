@@ -1,6 +1,6 @@
 # Writing interactive Rin Chat cards
 
-> For AI models and tools that write interactive Rin Chat cards: choice buttons, forms, living worlds, document styles, macros, generators and regex scripts. Generated from the app's own Guide on every release (this copy is version 1.0.7), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write interactive Rin Chat cards: choice buttons, forms, living worlds, document styles, macros, generators and regex scripts. Generated from the app's own Guide on every release (this copy is version 1.0.8), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - A card is an AICC character card. Its full shape and rules: https://rin.chat/card-format.md
 - The markup below is written in the card's text (greetings, description, system prompt) or taught to the model there, so the model writes it in its replies and the app renders it.

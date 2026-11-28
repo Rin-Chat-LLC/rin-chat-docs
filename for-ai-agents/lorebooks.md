@@ -1,6 +1,6 @@
 # Writing Rin Chat lorebooks
 
-> For AI models and tools that write and tune Rin Chat lorebooks. Generated from the app's own Guide on every release (this copy is version 1.0.7), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write and tune Rin Chat lorebooks. Generated from the app's own Guide on every release (this copy is version 1.0.8), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - A lorebook can be its own file or embedded in a card as `character_book`. Its entry fields: https://rin.chat/card-format.md
 - "Memory & context" and "Prompting & steering" are included because they decide where lore lands in the prompt and what it competes with for space.

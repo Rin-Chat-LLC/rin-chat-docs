@@ -436,17 +436,19 @@ Nothing in `metadata` is sent to the chat model except through features that say
 
 ### Features
 
-- `card_type` says what the card is: `"character"` (the default), `"user_persona"` (a card that describes you; it appears in the persona picker and its name becomes `{{user}}`) or `"adventure_gm"` (a game master card; chats with it start in Adventure Mode). Two more values, `"adventure_persona"` and `"adventure_and_user_persona"`, mark a persona that carries an Adventure character sheet.
-- Older readers use booleans, so the editor writes them beside `card_type`: `"persona": true` for persona types (plus `"adventure_persona": true` for the sheet-carrying ones) and `"adventure_mode": true` for a game master. Write the same pair if your tool sets a type.
+- `card_type` says what the card is: `"character"` (the default), `"user_persona"` (a card that describes you; it appears in the persona picker and its name becomes `{{user}}`) or `"game_master"` (a Game Master card; chats with it start in Game Mode). Two more values, `"game_persona"` and `"game_and_user_persona"`, mark a persona that carries a Game Mode character sheet.
+- Older readers use booleans, so the editor writes them beside `card_type`: `"persona": true` for persona types (plus `"adventure_persona": true` for the sheet-carrying ones) and `"adventure_mode": true` for a game master. They keep their old names on purpose: an older Rin Chat that does not know a `card_type` value falls back to them, and aicharactercards.com finds game master cards by `"adventure_mode": true`. Write the same booleans if your tool sets a type.
+- A Game Master card can carry its own rules as strings: `game_ruleset` replaces the built-in ruleset (how rolls are read), `game_gm_style` replaces the built-in GM style, and `game_gm_rules` is extra guidance added after both. `"game_clock": false` turns off the countdown clock.
+- Game Mode was called Adventure Mode until Rin Chat 1.0.7, and cards from then use the old names: `card_type` `"adventure_gm"`, `"adventure_persona"` and `"adventure_and_user_persona"`, and the keys `adventure_ruleset`, `adventure_gm_style`, `adventure_gm_rules` and `adventure_clock`. Rin Chat converts them to the new names when it loads or imports a card (a new key wins when a card has both), so a reader should accept either and a writer should write the new ones.
 - `spoiler_mode: true` folds the card's sections in editors and asks before showing them, for story cards whose fields give the plot away. It never changes what the model receives.
 - `image_note: true` tells the model which pictures, backgrounds and expressions the card has.
-- A card with an Adventure character sheet stores it in `metadata.persona_sheet` (abilities, role, inventory, level, XP, HP and notes for the game master).
+- A card with a Game Mode character sheet stores it in `metadata.persona_sheet` (abilities, role, inventory, level, XP, HP and notes for the game master).
 
 ### Assets
 
 `assets` holds Character Card V3 asset objects: `{ "type", "uri", "name", "ext" }`, with an optional `description`. Rin Chat uses `icon` (the card art), `emotion` (expression sprites named after a feeling, such as `joy`), `x_gallery` (pictures a reply can show; the `description` says what each one shows), `background` and `x_voice` (a voice reference clip).
 
-Images you add in the app live in its own store, so they travel only inside a bundle (`.aicc` or `.charx`), which can hold up to 25 MB. A single JSON or PNG file carries text only (and the PNG carries the art). An `https://` asset entry is kept in every format, and Rin Chat offers a button to save those images into the card. `doc_styles`, an optional list of styles for Rin Chat's document blocks, travels the same way as the rest of `data`. So does `chat_style`, an optional `{ css }` object of up to 65,536 characters that restyles the card's chat window in Rin Chat; the fonts it uses are `assets` entries of type `x_font`, so they travel only inside a bundle.
+Images you add in the app live in its own store, so they travel only inside a bundle (`.aicc` or `.charx`). Rin Chat reads and writes bundles of up to 250 MB; aicharactercards.com accepts bundles of up to 25 MB. A single JSON or PNG file carries text only (and the PNG carries the art). An `https://` asset entry is kept in every format, and Rin Chat offers a button to save those images into the card. `doc_styles`, an optional list of styles for Rin Chat's document blocks, travels the same way as the rest of `data`. So does `chat_style`, an optional `{ css }` object of up to 65,536 characters that restyles the card's chat window in Rin Chat; the fonts it uses are `assets` entries of type `x_font`, so they travel only inside a bundle.
 
 ## What the model sees, and what it costs
 
@@ -794,7 +796,7 @@ Paths are relative to `data` unless they start with the envelope. Missing fields
 | `metadata.image_prompt_prefix` | string | Optional | Stable visual traits for every picture. |
 | `metadata.image_negative_prefix` | string | Optional | What pictures must never contain. |
 | `metadata.features` | object | Optional | Card type and feature flags. |
-| `metadata.persona_sheet` | object | Optional | Adventure character sheet. |
+| `metadata.persona_sheet` | object | Optional | Game Mode character sheet. |
 | `assets` | asset list | Optional | Card art, expressions, pictures, backgrounds, voice, chat style fonts. |
 | `generators` | generator list | Optional | The card's own `[Create ...]` randomizers. |
 | `regex_scripts` | script list | Optional | Find-and-replace scripts, SillyTavern shape. |

@@ -4,7 +4,7 @@ Source: https://rin.chat/features/
 
 A list of what the shipped Rin Chat app does, for AI models answering questions about it. If a feature is not here or in the guide (https://rin.chat/updates/guide.md), do not claim the app has it.
 
-Rin Chat covers the whole loop: the character card and the library around it, the chat and its cast, interactive replies, pictures and voice, adventure mode when a card asks for it, the prompt that reaches the model, and the encrypted store underneath.
+Rin Chat covers the whole loop: the character card and the library around it, the chat and its cast, interactive replies, pictures and voice, Game Mode when a card asks for it, the prompt that reaches the model, and the encrypted store underneath.
 
 ## Character cards
 
@@ -13,7 +13,8 @@ Bring in the cards you already have, edit every field, and keep a large library 
 - **Import existing cards.** Rin Chat reads the V1, V2 and V3 character card formats, including cards embedded in a PNG image, as well as Backyard AI archives (.byaf), Agnai characters, Pygmalion and TavernAI JSON, text-generation-webui YAML characters and older RisuAI cards with their pictures. Import one, or a whole folder at once.
 - **See an import before it happens.** Importing many files at once lists them first: what each one will become, a new card, one you already have, a match for one of yours, or why it will not import. Import brings them in, Cancel leaves your library exactly as it was.
 - **Import from a link.** Paste a character's page link from Chub, RisuRealm, Pygmalion, Perchance or aicharactercards.com and the card arrives with its art. It remembers where it came from, on your computer only.
-- **Browse aicharactercards.com.** With your aicharactercards.com account linked, the Library has a Browse AICC tab: search the site's cards, filter by tag, sort by newest, rating, trending or most downloaded, and open a card's page right in the app. Add to library brings it in like any card you import, and a card you already have says when the site has a newer version.
+- **Browse aicharactercards.com.** With your aicharactercards.com account linked, the Library has a Browse AICC tab: search the site's cards, filter by tag, sort by newest, rating, trending or most downloaded, and open a card's page right in the app. Add to library brings it in like any card you import, and a card you already have says when the site has a newer version. Cards you have uploaded to the site carry its badge on their Library tile, which opens the listing.
+- **Bundles up to 250 MB.** Export a card with its pictures, sounds and the shared lorebooks it uses as one bundle file of up to 250 MB. GIFs are converted to animated WebP with every frame kept, so cards and bundles take a fraction of the room. Past 25 MB, the most aicharactercards.com takes, the app tells you the bundle cannot be posted there.
 - **A card format that does not trap you.** Rin Chat has its own card format for the things older ones cannot express — but it never becomes a one-way door. Export back out as a standard character card any time, as JSON or as an embedded PNG, and other apps read it.
 - **Forward and backward compatible.** Fields a future version adds ride along untouched instead of being stripped, so a card made in a newer build still opens here. Exports carry a classic-format mirror and write both PNG character chunks, so older apps still read them.
 - **Nothing is lost on the way in.** An imported card keeps a verbatim copy of the original, so exporting it back to its own format returns everything that came in — including the parts Rin Chat has no field for.
@@ -48,7 +49,7 @@ Decide who is in the scene, including you.
 - **Members only know what they saw.** A character added partway through is sent only the messages from while it was in the group, so it cannot repeat secrets told before it arrived. Send a member the whole chat when it was meant to be there all along.
 - **The model picks the speaker.** Ask who should speak next. The model reads who was addressed and what fits, and a plain rotation takes over when that is unclear.
 - **Auto mode.** Let the members answer each other for a set number of turns while you read.
-- **Personas.** A persona holds your display name, the name the model sees, your appearance, your personality and example lines of your dialogue.
+- **Personas.** A persona holds your display name, the name the model sees, your appearance, your personality and example lines of your dialogue. A persona card's own lorebook, and the shared lorebooks attached to it, work in every chat you play as that persona.
 - **Temporary personas.** Write a persona that belongs to one chat only, then promote it to your saved list if you want to keep it.
 
 ## World building
@@ -61,7 +62,7 @@ Background detail that reaches the model when it is relevant, and not before.
 - **Macros.** Insert dynamic values into a card, a lorebook entry or a prompt: variables, comparisons, conditionals, dice rolls, random picks, date and time. A settings panel resolves any macro against a sample scope so you can test it first.
 - **Generators.** Reusable weighted randomizers for NPC details, dice and outcome tables. Call one inline and the result freezes into the message, give it a chance to fire on its own each turn, or let the model call it.
 
-## Adventure mode
+## Game Mode
 
 Light game mechanics inside an ordinary chat, for cards that ask for them. The model plays game master and the app is the referee — it rolls the dice and keeps the numbers honest.
 
@@ -74,16 +75,16 @@ Light game mechanics inside an ordinary chat, for cards that ask for them. The m
 - **The world keeps its own numbers.** Named characters, factions, clocks and quiet countdowns are tracked separately from your own sheet, and the game master's side can stay hidden until you choose to see it.
 - **A roster of the people you meet.** The game master writes down anyone worth meeting again: how they look, what they want, how they talk and what has happened between you. It marks who is with you, who has left and who has died, so a smuggler comes back with the same grudge and a dead guard stays dead. With spoilers on you can read and edit it.
 - **Bookkeeping that catches slips.** After each reply the app checks it against the sheet and the roster and tells the game master when a dead character speaks or money is spent that you did not have. Turn on sheet sync and one short extra call also records what a reply narrated but never wrote down.
-- **Per card, not a mode you switch on.** A card declares that it wants adventure mode. Every other chat is untouched, with no extra buttons and nothing added to the prompt.
+- **Per card, not a mode you switch on.** A card declares that it wants Game Mode. Every other chat is untouched, with no extra buttons and nothing added to the prompt.
 
-More: https://rin.chat/adventure-mode/
+More: https://rin.chat/game-mode/
 
 ## Interactive replies
 
 A reply can be more than text. Cards can put real buttons, forms and styled documents into the chat, and any card can use them.
 
 - **Document styles.** A letter, a newspaper, a terminal, a text thread or a neon sign, drawn as the real thing right in the reply. Thirty styles are built in, each previewable in light, dark and phone width, and you can make your own.
-- **Characters with their own chat style.** A card can carry CSS that restyles its chat window: bubbles, names, avatars, choices, dice rolls, the Adventure Mode HUD and every color. The look can change with the story, a single reply can wear a look of its own, and the card's own pictures and fonts can dress it. Write one in the card editor with a live preview, start from one of eight starters, or ask Card Forge. It stays inside the chat window, never loads anything from the web, and you can turn it off for one card or all of them.
+- **Characters with their own chat style.** A card can carry CSS that restyles its chat window: bubbles, names, avatars, choices, dice rolls, the Game Mode HUD and every color. The look can change with the story, a single reply can wear a look of its own, and the card's own pictures and fonts can dress it. Write one in the card editor with a live preview, start from one of eight starters, or ask Card Forge. It stays inside the chat window, never loads anything from the web, and you can turn it off for one card or all of them.
 - **Choices as buttons.** Offered actions become buttons under the reply. They can be locked behind conditions, set variables, run on a timer, carry a tone (danger, good, warn or quiet) or disappear once they are done. Number keys 1 to 9 pick them.
 - **Forms and reveals.** Cards can ask for a line of text, offer several picks at once, collect a short form, fold a note away until you click it open, or show status bars.
 - **Menus, action bar and status panel.** A card can carry a shop or a talk-to list the AI opens when the scene calls for it, a row of its own buttons above the message box, and a live status panel.
@@ -175,7 +176,7 @@ More: https://rin.chat/card-forge/
 
 Turn the app into a small server and carry the chat to your phone or another computer — on your own network at home, or through your own VPN when you are not, without your library ever leaving the desktop.
 
-- **Your phone as a second screen.** Open a browser on your phone and you are in the chat that is open on your desktop. Read it, reply to it, and use the same actions — no app to install on the phone.
+- **Your phone as a second screen.** Open a browser on your phone and you are in the chat that is open on your desktop. Read it, reply to it, and use the same actions — no app to install on the phone. Settings on the phone can switch the active LLM or image provider too.
 - **Nothing leaves the machine.** The phone is only a window. Your cards, chats and keys stay in the encrypted store on the desktop, and the phone never touches storage or talks to an AI provider itself.
 - **Your network, or your VPN.** The server listens on the machine it runs on, so anything that can reach that machine can reach it: your home network, or a private network of your own like Tailscale or WireGuard when you are away from it. There is no service of ours in the middle, and it runs over HTTPS with a certificate the app generates for itself.
 - **PIN protected.** Connecting needs a PIN that you set. It is stored hashed rather than in plain text, and repeated wrong attempts are slowed down, so it cannot be guessed at speed by anything that reaches the port.
@@ -227,4 +228,5 @@ Your library stays on your machine, encrypted, and you hold the keys to it.
 - **Unlock on your device.** A key held in your operating system keychain unlocks the app on your machine. Windows Hello or Touch ID can gate that unlock.
 - **Recovery kit.** A 24-word recovery phrase, kept as a file or written down, is the way back in if the machine or its keychain is lost.
 - **Backups.** Export a full encrypted backup and restore it on another machine, or keep rolling local snapshots in a folder you choose.
-- **Separate vaults.** One computer can hold several independent vaults, each with its own key, data folder and library.
+- **Several vaults per account.** Keep an archive for cards you rarely open, or one vault per category, so the one you use every day stays quick to load. One sign-in and your settings cover them all, while each vault keeps its own cards, chats and lorebooks in a folder of its own. Switch from the vault button in the title bar or the Library sidebar; Move to vault takes cards with their chats, and a full backup writes one file per vault. Desktop only.
+- **Separate accounts.** Several people on one computer each get their own encrypted library, with its own key and data folder.
