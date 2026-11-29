@@ -1,6 +1,6 @@
 # AI Image Generation: In Chat, ComfyUI and Image Studio
 
-> Read this on [rin.chat](https://rin.chat/guide/images/), with screenshots. Generated from the guide in Rin Chat 1.0.8; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/images/), with screenshots. Generated from the guide in Rin Chat 1.0.9; changes made here are overwritten by the next release.
 
 ## Image generation in chats
 

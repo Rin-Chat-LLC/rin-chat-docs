@@ -1,6 +1,6 @@
 # Themes, Colors and Backgrounds
 
-> Read this on [rin.chat](https://rin.chat/guide/appearance/), with screenshots. Generated from the guide in Rin Chat 1.0.8; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/appearance/), with screenshots. Generated from the guide in Rin Chat 1.0.9; changes made here are overwritten by the next release.
 
 ## Appearance, themes & backgrounds
 

@@ -1,6 +1,6 @@
 # Writing interactive Rin Chat cards
 
-> For AI models and tools that write interactive Rin Chat cards: choice buttons, forms, living worlds, document styles, macros, generators and regex scripts. Generated from the app's own Guide on every release (this copy is version 1.0.8), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write interactive Rin Chat cards: choice buttons, forms, living worlds, document styles, macros, generators and regex scripts. Generated from the app's own Guide on every release (this copy is version 1.0.9), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - A card is an AICC character card. Its full shape and rules: https://rin.chat/card-format.md
 - The markup below is written in the card's text (greetings, description, system prompt) or taught to the model there, so the model writes it in its replies and the app renders it.
@@ -151,7 +151,7 @@ A card can give its chats a living world: an in-story clock with a calendar, pla
 
 - **Status chips** in a strip above the chat (the Game Mode one, when that's on): the time (*Tue 14:20*, a sun or moon by the time of day), the place you're in and each relationship meter. The strip folds away, and starts folded on a phone.
 - **Story** and **See** at the start of the tool row change how your next message is sent. Story sends it as narration for the AI to continue from, and See asks what your character notices without any time passing (empty See looks around). Click one to pick it; it applies to that one message, then goes back to sending what you type as it is. Click it again to unpick it. They show in Game Mode and on the visual novel stage, and in any chat whose card turns them on.
-- **Calendar** lists the events still to come, with what each needs (a day, a time, a place, a relationship level), and marks the ones available now.
+- **Calendar** lists your plans first: what you and the character agreed to do on a later day, such as a doctor's appointment in 12 days. The AI writes them down when you agree on one, you can add, edit or delete them by hand, and on the day the character is reminded so she brings it up herself. Below them come the events still to come, with what each needs (a day, a time, a place, a relationship level), marked when available now. Every card with the clock has plans.
 - **Map** shows the card's map with a pin per place. Hover, focus or tap a pin for its travel time, whether it's open and who is there; click it (Go there on a phone) to head there. A pin can open another map, with Back.
 - **Text** lets you message a character who isn't in the scene. Each message passes a little time; Done keeps the exchange in the chat as one message, and closing with messages asks before throwing them away.
 - **Give** offers the gifts you hold to whoever is in the scene.

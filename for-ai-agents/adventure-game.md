@@ -1,6 +1,6 @@
 # Writing a game for Rin Chat's Game Mode
 
-> For AI models and tools that write Game Master cards for Rin Chat's Game Mode. Generated from the app's own Guide on every release (this copy is version 1.0.8), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write Game Master cards for Rin Chat's Game Mode. Generated from the app's own Guide on every release (this copy is version 1.0.9), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 How to write the card file:
 

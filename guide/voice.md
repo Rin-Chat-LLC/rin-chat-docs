@@ -1,6 +1,6 @@
 # Voice: Text to Speech and Dictation
 
-> Read this on [rin.chat](https://rin.chat/guide/voice/), with screenshots. Generated from the guide in Rin Chat 1.0.8; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/voice/), with screenshots. Generated from the guide in Rin Chat 1.0.9; changes made here are overwritten by the next release.
 
 ## Voice: text to speech & dictation
 
@@ -10,7 +10,7 @@ Chats can **talk** — text to speech reads messages aloud — and **listen**: d
 
 **Your own voice.** A persona has a Voice section like any character, and your messages are read in that voice. Turn on **Read my messages too** under Settings → Voice Providers and a chat with auto-read also speaks each message as you send it; the reply waits for it to finish.
 
-- **Native (system voices, free)**: offline, no setup, no cost. On Windows the app reads every voice installed under **Settings → Time & Language → Speech → Manage voices**, not just the three Windows ships with.
+- **Native (system voices, free)**: offline, no setup, no cost. On Windows the app reads every voice installed under **Settings → Time & Language → Speech → Manage voices**, not just the three Windows ships with. On Linux it speaks through **speech-dispatcher**, the desktop's speech service, and lists its voices. If it isn't installed or running, Voice Providers shows the install command for your distribution and a **Check again** button, or one click to switch to Bundled Piper or Kokoro. Linux native speech plays from the computer's own speakers, so a phone on remote access can't hear it.
 - **Bundled Piper**: small neural voices running inside the app, ~123 of them across many languages. Clearly better than the system voices with no OS setup. First use downloads about 43 MB of engine plus a few MB per voice; after that it's offline.
 - **Bundled Kokoro**: larger, more expressive, English only, 28 voices graded by the model's author. Pick a **compute device**: `Auto`, `GPU (WebGPU, ~330 MB model)` or `CPU (~90 MB model)`. The panel shows the GPU and CPU it detected. First use downloads the model once.
 - **Bundled Pocket TTS**: Kyutai's Pocket TTS running inside the app on the processor, in English, German, Italian, Portuguese or Spanish, with eight built-in voices. Set the voice to *This character's reference clip* and each character with a clip in its card's **Voice** section speaks in that voice: about 10 seconds of clean speech, best part first. First use downloads about 200 MB per language, or about 490 MB with `Higher quality`.
