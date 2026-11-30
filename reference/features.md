@@ -4,7 +4,7 @@ Source: https://rin.chat/features/
 
 A list of what the shipped Rin Chat app does, for AI models answering questions about it. If a feature is not here or in the guide (https://rin.chat/updates/guide.md), do not claim the app has it.
 
-Rin Chat covers the whole loop: the character card and the library around it, the chat and its cast, interactive replies, pictures and voice, Game Mode when a card asks for it, the prompt that reaches the model, and the encrypted store underneath.
+Everything below is in the free app, and none of it is in your way: settings start in Basic and show the rest when you ask. Rin Chat covers the whole loop: the character card and the library around it, the chat and its cast, interactive replies, pictures and voice, Game Mode when a card asks for it, the prompt that reaches the model, and the encrypted store underneath.
 
 ## Character cards
 
@@ -204,6 +204,7 @@ Rin, the Card Gremlin, ships in every library: bratty, playful and very funny. S
 
 Desktop software you can shape to suit you — including a full theme editor, not just a dark mode switch.
 
+- **Basic and Advanced settings.** A new library starts in Basic, which shows the settings you need to begin and hides the rest. Turn on Advanced, or search for a setting by name, and everything is there. A setting you have changed stays visible either way.
 - **In your language.** The whole interface is available in English, Simplified Chinese (简体中文), Japanese (日本語), Spanish (Español), German (Deutsch), French (Français) and Russian (Русский). It follows your system language, and you can switch at any time; your cards and chats are untouched.
 - **Dark, Light and Rin, then your own.** Three themes are built in. Duplicate one and the theme editor lets you set every color in the app, give the character's replies their own color, add a glow to buttons, and share the result as a theme file.
 - **Your own backgrounds.** Set a background image for the library, the lorebooks and the chat view, each independently, animated WebP included, with a dimmer so the artwork never fights the text. Image Studio can match your colors to a background.

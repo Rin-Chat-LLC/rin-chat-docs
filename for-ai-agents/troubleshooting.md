@@ -1,6 +1,6 @@
 # Troubleshooting Rin Chat
 
-> For AI models and tools that help someone set up Rin Chat or fix a problem with it. Generated from the app's own Guide on every release (this copy is version 1.0.9), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that help someone set up Rin Chat or fix a problem with it. Generated from the app's own Guide on every release (this copy is version 1.1.0), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - Ask which provider and model they use and the exact error text before guessing. Most problems are the provider's key, credit, model name or limits.
 - Rin Chat stores chats and keys on the person's computer. Never ask them to paste an API key, password or recovery key into a chat.
@@ -141,7 +141,9 @@ The preset only prefills the URL — every field stays editable, so a non-standa
 
 > **Tip:** Keys are stored **encrypted in your vault** and redacted in the debug log and Session Info, so sharing a log never leaks them.
 
-**The active generation config** — provider, model and samplers together — answers every chat, except where something explicitly overrides it: a group member, the impersonation model in Settings → System Prompts, the summary and embedding models in Settings → Memory & Context, the Card Forge, and Direct chat.
+**The active generation config** — provider, model and samplers together — answers every chat, except where something explicitly overrides it: a chat given its own config (below), a group member, the impersonation model in Settings → System Prompts, the summary and embedding models in Settings → Memory & Context, the Card Forge, and Direct chat.
+
+**A config for one chat.** Click the model name in a chat's top bar and turn on **This chat only**: the config you pick then belongs to that chat, and switching to another chat switches back. Changing your default leaves it alone, and a small pin beside the model name says so. Its replies, regenerations, suggestions, Story Director and messages sent while you are away all use it; a group member with a model of their own still uses theirs. Turn the switch off to follow your default again. A branch keeps the chat's config; an exported chat file does not carry it, since it names a config on this computer. If the config is deleted, the chat says so once and goes back to your default.
 
 **Troubleshooting:**
 

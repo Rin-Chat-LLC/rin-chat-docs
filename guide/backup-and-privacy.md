@@ -1,6 +1,6 @@
 # Backup, Export, Account Security and Privacy
 
-> Read this on [rin.chat](https://rin.chat/guide/backup-and-privacy/), with screenshots. Generated from the guide in Rin Chat 1.0.9; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/backup-and-privacy/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
 
 ## Export, import & backup
 
@@ -82,7 +82,7 @@ Your library is encrypted on this device. Card and chat files are **AES-256-GCM*
 
 **Card updates, ratings and reviews** (linked accounts only, same page) is for cards you got from aicharactercards.com. Only card IDs and a fingerprint of each card's name, description, personality and scenario are sent, never your chats or edits.
 
-- **Check my cards automatically**: once a day, a while after you unlock. It first links cards downloaded before card IDs existed (once per card), then looks for newer versions. Cards with a newer version show up under **Card updates** in the library's sidebar. **Review update** shows each changed field to pick from; tick several (or **Select all**) and **Update checked** takes every change and the new picture without the review. Either way, the card's Tools → History can put the old version back.
+- **Check my cards automatically**: once a day, a while after you unlock. It first links cards downloaded before card IDs existed (once per card), then looks for newer versions. Cards with a newer version show up under **Card updates** in the library's sidebar. **Review update** shows each changed field to pick from, your version beside the new one: words the update removes are struck through in yours, and words it adds are in bold in the new one; tick several (or **Select all**) and **Update checked** takes every change and the new picture without the review. Either way, the card's Tools → History can put the old version back.
 - **Check for updates now** runs the same check by hand.
 - **Match my cards again** looks again for cards that found no match before, which helps once a card has since been published on the site.
 

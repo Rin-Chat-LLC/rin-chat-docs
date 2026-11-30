@@ -1,12 +1,14 @@
 # AI Image Generation: In Chat, ComfyUI and Image Studio
 
-> Read this on [rin.chat](https://rin.chat/guide/images/), with screenshots. Generated from the guide in Rin Chat 1.0.9; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/images/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
 
 ## Image generation in chats
 
 With an **image provider** set up, the app can draw the story as you play it. Add one in Settings → Image Providers: NanoGPT, OpenAI, Grok, any OpenAI-style image API, an OpenRouter image model, or a local server — **Automatic1111 / Forge**, **SwarmUI** or **ComfyUI (your own workflow)**. Local setup has its own section: Local image servers. Keys stay on this device and are never exported.
 
 **Image** in the row below the composer (or `/image`, `/img`, `/sd`) opens the subject picker: *the character*, *their face*, *your persona*, *the whole story*, *the last message*, *the last message verbatim*, and *the background*. Each one reads the conversation, has your *text* model write a prompt, and renders it with your image provider. You can also set a **shape** (portrait, square or landscape — blank uses whichever suits the subject) and add a line of steering (*"wide shot, night time, keep the jacket on"*).
+
+**An image provider for one chat.** With more than one image provider set up, the subject picker shows which one draws, and **This chat only** beside it keeps that one for this chat: a ComfyUI workflow with a character's LoRA, say, so the right setup is in place whenever you open that chat without switching by hand. The **Image** button shows a pin while a chat has its own, and Session info lists it. Picking with the switch off changes your default, as Settings does.
 
 To skip the AI entirely, type into the instructions box and press **My own prompt**, or type `/image a red bicycle` — either sends your text exactly as written. You can also jump straight to a subject with its id, e.g. `/image face`.
 

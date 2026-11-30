@@ -16,7 +16,7 @@ Both graders read a card the way SillyTavern lays it out, as seven fields: `name
 
 Nothing else is scored. The system prompt, post-history instructions, depth prompt, lorebook, generators, regex scripts, images and metadata do not raise or lower a grade. Rin Chat shows whether a card has a system prompt, post-history instructions or a lorebook beside the grade, for information only.
 
-The judge is a language model reading the card against the rubric below. On aicharactercards.com that model is GLM 4.7. In Rin Chat it is the model you choose.
+The judge is a language model reading the card against the rubric below. On [aicharactercards.com](https://aicharactercards.com/) that model is GLM 4.7. In Rin Chat it is the model you choose.
 
 ## The scale
 

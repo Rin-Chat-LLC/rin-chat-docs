@@ -112,7 +112,7 @@ This card's identity in one person's library. Use a freshly generated random UUI
 
 ### `aicc_id` (string (UUID), site-issued only)
 
-The portable card ID that aicharactercards.com issues when a card is published there. It lets ratings and update checks follow the card wherever it travels. Rin Chat reads and carries it and never creates one. A site version marker, `aicc_version`, can sit beside it.
+The portable card ID that [aicharactercards.com](https://aicharactercards.com/) issues when a card is published there. It lets ratings and update checks follow the card wherever it travels. Rin Chat reads and carries it and never creates one. A site version marker, `aicc_version`, can sit beside it.
 
 **Keep out of it:** Never invent one, and never copy one from another card. A made-up `aicc_id` claims a published identity the card does not have. Tools should leave both keys out.
 

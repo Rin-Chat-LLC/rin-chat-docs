@@ -1,6 +1,6 @@
 # Rin Chat
 
-> Rin Chat is a free desktop app for AI roleplay with character cards. Use any provider with your own API key; your chats stay encrypted on your machine.
+> Rin Chat is a free AI roleplay app for character cards: simple to start, every power tool when you want it, and your chats stay encrypted on your computer.
 
 **About Rin Chat**
 

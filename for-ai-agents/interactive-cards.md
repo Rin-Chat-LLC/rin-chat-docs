@@ -1,6 +1,6 @@
 # Writing interactive Rin Chat cards
 
-> For AI models and tools that write interactive Rin Chat cards: choice buttons, forms, living worlds, document styles, macros, generators and regex scripts. Generated from the app's own Guide on every release (this copy is version 1.0.9), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write interactive Rin Chat cards: choice buttons, forms, living worlds, document styles, macros, generators and regex scripts. Generated from the app's own Guide on every release (this copy is version 1.1.0), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - A card is an AICC character card. Its full shape and rules: https://rin.chat/card-format.md
 - The markup below is written in the card's text (greetings, description, system prompt) or taught to the model there, so the model writes it in its replies and the app renders it.
@@ -151,7 +151,7 @@ A card can give its chats a living world: an in-story clock with a calendar, pla
 
 - **Status chips** in a strip above the chat (the Game Mode one, when that's on): the time (*Tue 14:20*, a sun or moon by the time of day), the place you're in and each relationship meter. The strip folds away, and starts folded on a phone.
 - **Story** and **See** at the start of the tool row change how your next message is sent. Story sends it as narration for the AI to continue from, and See asks what your character notices without any time passing (empty See looks around). Click one to pick it; it applies to that one message, then goes back to sending what you type as it is. Click it again to unpick it. They show in Game Mode and on the visual novel stage, and in any chat whose card turns them on.
-- **Calendar** lists your plans first: what you and the character agreed to do on a later day, such as a doctor's appointment in 12 days. The AI writes them down when you agree on one, you can add, edit or delete them by hand, and on the day the character is reminded so she brings it up herself. Below them come the events still to come, with what each needs (a day, a time, a place, a relationship level), marked when available now. Every card with the clock has plans.
+- **Calendar** lists your plans first: what you and the character agreed to do on a later day, such as a doctor's appointment in 12 days. The AI writes them down when you agree on one, you can add, edit or delete them by hand, and on the day the character is reminded so she brings it up herself. Below them come the events still to come, with what each needs (a day, a time, a place, a relationship level), marked when available now. Every card with the clock has plans. A plan can repeat every week, and on a card with calendar dates every month or every year: a birthday or an anniversary shows at its next date with how many years it has been, and the AI is told the count on the day.
 - **Map** shows the card's map with a pin per place. Hover, focus or tap a pin for its travel time, whether it's open and who is there; click it (Go there on a phone) to head there. A pin can open another map, with Back.
 - **Text** lets you message a character who isn't in the scene. Each message passes a little time; Done keeps the exchange in the chat as one message, and closing with messages asks before throwing them away.
 - **Give** offers the gifts you hold to whoever is in the scene.
@@ -188,17 +188,26 @@ The ids that conditions and directives use are under **More** in each entry; a n
 
 Everything is saved under `metadata.features` and travels with the card in every export. **How these work** at the top of the section opens this page.
 
-Or ask Card Forge for it in plain words ("a life sim with a town map and three endings"). **Ask Card Forge**, beside the presets, opens it on the card you are editing with "Add game features to this card:" already typed; nothing is sent until you finish the request and send it. It writes the features and teaches the AI the directives in the card's greetings and rules. A value it can't use leaves the card's world as it was.
+Or ask Card Forge for it in plain words ("a life sim with a town map and three endings"). **Ask Card Forge**, beside the presets, opens it on the card you are editing with "Add game features to this card:" already typed; nothing is sent until you finish the request and send it. It writes the features and teaches the AI the directives in the card's greetings and rules. A value it can't use leaves the card's world as it was. Calendar dates only go on when the idea needs a calendar (a historical date or year, time travel, a made-up calendar, birthdays and anniversaries, skips of months or years); a date it can read another way is rewritten, a skip limit past 10 years is cut to 10, and a date it can't read is flagged in the review.
 
 #### The features
 
 Each field's label in the form is in italics, with its JSON key beside it.
 
-- **In-story clock** (`world_clock`): `true` for the defaults (day 1, 08:00, Monday, 10 minutes a reply; morning, afternoon, evening and night), or an object with *Start* (`start`), *Each reply moves the clock* (`per_turn`), *Longest time skip* (`max_jump`, the most one reply may skip), *Time format* (`format`, `"12h"`), your own *Times of day* (`periods`) and *Weekdays* (`weekdays`), and *Scheduled beats* (`beats`): things that happen at a time, once or daily, with an optional condition, variable changes and a notice. The background follows the time of day: with a background named `cafe-night` on the card, `cafe` draws as that at night; without one, a light tint for the period goes over the picture (unchecking *Tint the background by time of day*, `"tint": false`, turns it off, and a time of day's own *Tint color* under More, `tint`, takes a color and a strength, written as a color with alpha such as `#10204080`).
+- **In-story clock** (`world_clock`): `true` for the defaults (day 1, 08:00, Monday, 10 minutes a reply; morning, afternoon, evening and night), or an object with *Start* (`start`), *Each reply moves the clock* (`per_turn`), *Longest time skip* (`max_jump`, the most one reply may skip: 12 hours unless set, at most 7 days), *Time format* (`format`, `"12h"`), your own *Times of day* (`periods`) and *Weekdays* (`weekdays`), and *Scheduled beats* (`beats`): things that happen at a time, daily, on given weekdays, or once on one day number (`day`), with an optional condition, variable changes and a notice. Without calendar dates the clock counts days, times and weekdays only. The background follows the time of day: with a background named `cafe-night` on the card, `cafe` draws as that at night; without one, a light tint for the period goes over the picture (unchecking *Tint the background by time of day*, `"tint": false`, turns it off, and a time of day's own *Tint color* under More, `tint`, takes a color and a strength, written as a color with alpha such as `#10204080`).
 
   ```
   "world_clock": { "start": { "time": "07:30", "weekday": "Monday" }, "per_turn": 15,
     "beats": [{ "at": "09:00", "every": "day", "text": "The shops open.", "toast": "The shops are open." }] }
+  ```
+
+  **Calendar dates** are opt-in: tick *Use calendar dates* under Start and pick the start date (`start.date`, `"1969-08-15"`). A card without it behaves exactly as before. With it the clock keeps real months, years and leap years, the weekday follows from the date (the card's own weekdays are not used), the top bar reads `Fri, Aug 15, 1969 · 4:32 PM`, and the AI is told the full date. Cards can read `world_date` (`1969-08-15`), `world_year`, `world_month` (its name), `world_month_num` and `world_dom` (the day of the month); `world_day` still counts days. A made-up world lists its own *Months* under *Calendar* (`calendar.months`, a name and a number of days each), with an optional *Year label* (`era`, `"AR"` for 312 AR) and *Leap years* (`leap`, a day added to one month every so many years; none unless set); its weekdays then cycle as written, and its start date is written `"312-3-15"`.
+
+  With dates, *Longest time skip* may be written as `"2w"`, `"6mo"` or `"4y"`, up to 10 years (still 12 hours unless set), and a beat can happen on a date (`"date": "1969-08-16"`), every year (`"every": "year", "date": "08-20"`, or `"1950-08-20"` to start that year; a Feb 29 one falls on Feb 28 in other years) or every month (`"every": "month", "date": "15"`, on a shorter month's last day when it has no 31st). An event's `when` can take `"dates": ["1969-08-15", "1969-08-18"]` beside `days`.
+
+  ```
+  "world_clock": { "start": { "date": "1969-08-15", "time": "16:32" }, "format": "12h", "max_jump": "10y",
+    "beats": [{ "every": "year", "date": "08-20", "at": "09:00", "text": "It is Mara's birthday." }] }
   ```
 - **Places and travel** (`world_places`): *Start at* (`start`), and each place has an `id` (under More), a *Name*, a *Description*, optional *Open hours* (`hours`; `"16:00-02:00"` runs past midnight) and *Open on* (`days`), a *Background* (`background`) that shows when you arrive, *When closed* (`closed_text`), and *Travel time to* other places (`travel`, else the row's *Travel time*, `default_travel`). A closed place can still be entered; the AI is told it's closed.
 
@@ -263,12 +272,14 @@ Each field's label in the form is in italics, with its JSON key beside it.
 The AI moves the world with directives, each on a line of its own, which the app applies and never shows. The app teaches it the ones the card's features use:
 
 ```
-[[time: +2h]]              also +90m, +1d, next morning, next day, 07:00
+[[time: +2h]]              also +90m, +1d, next morning, next day, 07:00, Saturday 08:00
 [[rel: Mara affection +2 | she liked the joke]]
 [[go: cafe]]
 ```
 
-- Without `[[time:]]`, the first reply to each of your messages moves the clock by `per_turn`; a Continue or the next group member's reply adds nothing. One reply can't skip more than `max_jump`. `[[time:]]` and `[[go:]]` also count at the end of a line of story.
+- Without `[[time:]]`, the first reply to each of your messages moves the clock by `per_turn`; a Continue or the next group member's reply adds nothing. One reply can't skip more than `max_jump`; when it asked for more, its next reply is told how far the clock really moved and what time it is. `[[time:]]` and `[[go:]]` also count at the end of a line of story.
+- A weekday (`Saturday 08:00`, `next Saturday`) goes to its next such time. With calendar dates, `[[time:]]` also takes a date (`1969-08-17 14:00`, `August 17 2 PM`; without a year, the next one) and long stretches (`+2w`, `+3mo`, `+4y`, counted by the calendar: August 31 plus a month is September 30). The clock never goes back: a date already past is ignored.
+- With calendar dates, `[[plan:]]` takes a date (`August 20`, `1969-08-20 evening`), and `every week`, `every month` or `every year` in the when makes it repeat: `[[plan: March 2 every year | Mara's birthday]]`. A repeating plan can start on a past date (a birth date), so its count is the years since. Without dates, plans repeat every week only.
 - `[[rel:]]` needs a sign on its number and is capped at the meter's `per_turn`. The name can be left out on a single-character card.
 - A `[[background:]]` that names a place moves you there too, and travel adds its minutes to the clock.
 - The AI can't set the world's variables itself: a reply's `[[set:]]` of a `world_` or `rel_` variable is ignored. Your clicks can.
@@ -283,11 +294,11 @@ A choice makes a request by setting one of these, and the next reply carries it 
 [[choice: Walk to the café | set world_go = cafe]]
 ```
 
-`world_wait` takes the `[[time:]]` forms (`0` means no time passes) and wins over the reply's own; `world_go` a place; `world_event` an event id; `world_gift` an item and a person, `rose:Mara`. The app also builds four menus to put in a reply or the card's action bar: `[[menu: world-travel]]` (every other place with its travel time), `[[menu: world-gifts]]` (each held item for each person), `[[menu: world-get]]` (each gift the player can get here and now) and `[[menu: world-events]]` (the events available now). Travel, events and getting gifts join the action bar by themselves; write the menu line in the bar only to choose where they sit. A `world_wait` set while another is still pending adds to it (texting, then Wait here, moves the clock by both); a set time such as `next morning` replaces it.
+`world_wait` takes the `[[time:]]` forms (`0` means no time passes, and a weekday works too) and wins over the reply's own, skipping up to 7 days (10 years with calendar dates) whatever `max_jump` says. On a skip of a week or less, the beats it crosses all happen in order (each daily one once per day), and each plan on a day it crosses gets its notice; an event is only offered while its conditions hold, so one whose `days` window falls inside the skip is missed. A longer skip, which only calendar dates allow, is told as one line instead (*About 4 years passed, from ... to ...*), and the AI is asked to sum up those years before going on; the dated and yearly beats in it still happen in order (the first five are named, the rest counted), the daily, weekday and monthly ones are skipped, and the plans it passed are listed in one line. `world_go` a place; `world_event` an event id; `world_gift` an item and a person, `rose:Mara`. The app also builds four menus to put in a reply or the card's action bar: `[[menu: world-travel]]` (every other place with its travel time), `[[menu: world-gifts]]` (each held item for each person), `[[menu: world-get]]` (each gift the player can get here and now) and `[[menu: world-events]]` (the events available now). Travel, events and getting gifts join the action bar by themselves; write the menu line in the bar only to choose where they sit. A `world_wait` set while another is still pending adds to it (texting, then Wait here, moves the clock by both); a set time such as `next morning` replaces it.
 
 #### Gating content on the world
 
-The world is plain chat variables, so the conditions you already use read it: `world_day`, `world_time`, `world_period`, `world_weekday`, `world_place` (a place id), `world_here` (who is at your place), `world_ending`, and `rel_mara_affection` with its level in `rel_mara_affection_level` (names are lowercased, spaces become `_`).
+The world is plain chat variables, so the conditions you already use read it: `world_day`, `world_time`, `world_period`, `world_weekday`, with calendar dates `world_date`, `world_year` and `world_month`, `world_place` (a place id), `world_here` (who is at your place), `world_ending`, and `rel_mara_affection` with its level in `rel_mara_affection_level` (names are lowercased, spaces become `_`).
 
 ```
 [[choice: Tell Mara about the letter | if rel_mara_affection_level == Close | hide]]
