@@ -1,10 +1,12 @@
 # Card Forge: Build Characters and Lorebooks with AI
 
-> Read this on [rin.chat](https://rin.chat/guide/card-forge/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/card-forge/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
 
 ## Card Forge (build characters, lorebooks and more with an AI guide)
 
 **Card Forge** is a different way to make a character: instead of filling in fields, you **talk it through with a guide** — by default **Rin** — and when you're ready she writes the card from the conversation. It is the first tab of **Tools** in the title bar (hover Tools to jump to it; Tools moves into the **☰** menu if you unpin it in Settings → Sizing & Layout → Header buttons). It also opens from the wand button on the Library's **Characters** tab, from a card's right-click menu (**Edit in Card Forge**), or from **✨ Card Forge** in the card editor. The wand on the **Lorebooks**, **Generators** and **Document styles** tabs starts a new session making one of those. Card Forge's own row of session tabs sits under the Tools tabs, and every tool keeps its work while you are on another tab or screen.
+
+**Quick start** (the lightning button on the Library's **Characters** tab) skips the conversation: describe a character and a scenario, check the plan it writes, and you get a saved card and a new chat. Its **Advanced** switch splits the box into **Character**, **Appearance** and **Scenario**; what you write in the last two is used as written, so you choose the look and the setup instead of the model.
 
 **Not only characters.** A new session opens on **What are you making?**: **Character card**, **User persona** (a card that describes you, the one you play as), **Lorebook**, **Generator** or **Document style**. Each has **New**; the last three also have **Open…**, which lists the ones you already have (with a search box once there are a few) so you can pick one right there. You can also just start typing, which makes it a character session. The libraries open the same way: the guide button on a book in **Lorebooks** (*Work on this lorebook with the guide*), on a generator, or on a document style starts a session already holding it. To start over on the same one with a fresh conversation, open the sessions menu and pick **+ New session for this lorebook** (or this card, generator or style); the old session stays in the list.
 

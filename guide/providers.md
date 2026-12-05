@@ -1,6 +1,6 @@
 # Providers, API Keys and Local Models (LM Studio, Ollama)
 
-> Read this on [rin.chat](https://rin.chat/guide/providers/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/providers/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
 
 ## Providers & the LLM API
 

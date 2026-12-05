@@ -1,6 +1,6 @@
 # Import from SillyTavern: Cards, Lorebooks, Presets, Personas
 
-> Read this on [rin.chat](https://rin.chat/guide/import-from-sillytavern/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/import-from-sillytavern/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
 
 ## Import from SillyTavern
 
@@ -8,7 +8,7 @@ Rin Chat reads SillyTavern's own files, so you can bring your characters, chats,
 
 #### Everything at once: Migrate from SillyTavern
 
-Settings → Data & Backup → **Migrate from SillyTavern** (also offered once in first-run setup) asks for your SillyTavern user folder, the `data/default-user` folder inside SillyTavern, lists what is in it, and lets you choose what comes across:
+Settings → Import & Export → **Migrate from SillyTavern** (also offered once in first-run setup) asks for your SillyTavern user folder, the `data/default-user` folder inside SillyTavern, lists what is in it, and lets you choose what comes across:
 
 - **Characters**, and with **Bring each ticked character's chats** on, every chat each of them has.
 - **Group chats**, filed under the group's first member with the rest of the group as its members. A group none of whose characters came across is skipped and named in the summary.

@@ -1,6 +1,6 @@
 # Game Mode: AI Game Master, Dice and Character Sheets
 
-> Read this on [rin.chat](https://rin.chat/guide/adventure-mode/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/adventure-mode/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
 
 ## Game Mode
 
@@ -12,7 +12,7 @@ Game Mode turns a chat into a game-mastered adventure: the character (written as
 
 **Playing:**
 
-- **Choices**: click to take the action; some carry costs ("Bribe him (5 gold)") that hit the sheet the moment you pick them, so the GM can't charge you twice. **Shift-click** a choice and the model performs it *in your voice* instead of sending the plain label. You can always ignore the buttons and just type.
+- **Choices**: click to take the action; some carry costs ("Bribe him (5 gold)") that hit the sheet the moment you pick them, so the GM can't charge you twice. **Shift-click** a choice and the model drafts it *in your voice* in a window where you can edit it, draft it again or send it; the choice and anything it costs are taken only when you send. You can always ignore the buttons and just type.
 - **Rolls**: the GM states what you're rolling for and what's at stake, but **the app rolls the dice**. Typing "I rolled a 20" does nothing — a 🎲 you type is stripped from your message, and a 🎲 line the *GM* writes is deleted before the reply is saved. Only the app's reports are real. Results render as dice cards — success/failure vs the difficulty, nat-20 shimmer, and damage on successful attacks (rolled by the app, applied exactly by the GM). Sometimes you'll get **two or three rolls side by side** for genuinely different tactics — take one.
 - **Rolling your own dice**: turn on **Roll my own dice** in the sheet's Game settings and each roll becomes a request instead ("Roll 1d20 + 3 for Stealth", with the target): roll at your table, type the total and send it. When an attack hits, it asks for your damage too. The GM takes your number as stated, and a result you type in the chat ("I rolled a 14") counts the same. It is per chat and off by default.
 - **Your abilities move the dice.** When a roll leans on one of your abilities the app looks the score up on your sheet, applies the classic modifier, and names it on the button ("Roll Stealth (dexterity +2)") — a forgetful GM can't ignore your scores and an eager one can't count them twice.

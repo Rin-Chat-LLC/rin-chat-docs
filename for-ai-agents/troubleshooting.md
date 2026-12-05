@@ -1,6 +1,6 @@
 # Troubleshooting Rin Chat
 
-> For AI models and tools that help someone set up Rin Chat or fix a problem with it. Generated from the app's own Guide on every release (this copy is version 1.1.0), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that help someone set up Rin Chat or fix a problem with it. Generated from the app's own Guide on every release (this copy is version 1.1.1), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - Ask which provider and model they use and the exact error text before guessing. Most problems are the provider's key, credit, model name or limits.
 - Rin Chat stores chats and keys on the person's computer. Never ask them to paste an API key, password or recovery key into a chat.
@@ -238,11 +238,26 @@ Two pages for checking on the app itself: Settings → Diagnostics and Settings 
 
 - **Card health check**: the tips at the top of the card editor. *Show health check tips* turns them on or off, and *Dismissed tips* brings back the ones you hid.
 - **Debug log**: records the last ~300 exchanges with your AI provider, plus errors, and expires them after 24 hours. *Export the log* writes a plain-text file that includes your prompts and chat content (keys redacted), so only share it with someone you trust. *Clear the log* discards everything recorded, and *Get help* opens the community Discord, which is the support channel. More in Export, import & backup.
+- **Local API for tools**: lets a program on this computer file bug reports; see below.
 - **Apply a settings fix**: for a fix code from the developer; see Troubleshooting & FAQ.
 - **Models that fit this computer**: measures this computer's RAM and graphics memory, lists GGUF models on Hugging Face (search them with the box), and shows the largest version of each one that fits: *Fits on the graphics card*, *Partly in RAM, slower*, or *Too big*. Sizes include about 1.5 GB for the conversation, so treat the verdict as a guide. Rin Chat runs none of these itself; each row hands the model to an app that does.
 - **Guided tours**: *Tour of the app* (the title bar, the library, lorebooks, and how providers and generation configs fit together) starts straight away; *Tour of the chat* starts the next time you open a chat.
 
 On a row of the model finder: **Download in Ollama** while Ollama is running (otherwise **Copy Ollama command**), **Open in LM Studio**, **Open on Hugging Face**, and **Run with KoboldCpp** once Rin Chat has a KoboldCpp of its own, which downloads that file into your models folder. To set one of the apps up as a provider, see the Local app card in Providers & the LLM API.
+
+**Local API for tools** (desktop app, off until you turn it on) lets a program on this computer, such as an AI assistant that hits a bug while working with Rin Chat, file a bug report through the app. That is all it can do: it never sees your chats, cards, keys or settings. It listens at `http://127.0.0.1` on the port shown (47823 unless you change it), only while Rin Chat is unlocked, and only for requests carrying the **Access token**; **Regenerate** makes a new one and the old one stops working. Requests from web pages are refused.
+
+- `GET /v1/status` answers `{"app": "Rin Chat", "version", "apiVersion": 1, "ok": true}`.
+- `POST /v1/bug-reports` takes JSON (or multipart with the same names): `tool` (its name, required), `message` (required), and optionally `title`, `area`, `contact`, `includeDebugLog` and `screenshots` (up to five base64 PNG, JPEG or WebP pictures, 5 MB each). Rin Chat adds the same system details as Report a bug, takes out secrets the same way, and answers `201` with the report id.
+
+```
+curl -X POST http://127.0.0.1:47823/v1/bug-reports \
+  -H "Authorization: Bearer <access token>" \
+  -H "Content-Type: application/json" \
+  -d '{"tool": "Quill", "title": "Save failed", "message": "What happened, step by step."}'
+```
+
+Errors: `401` a missing or wrong token, `403` a request from a web page, `413` too large, `415` not JSON or multipart, `422` a missing or invalid field, `423` Rin Chat is locked, `429` over **Reports per hour** (10 unless you change it), `502` the report server could not be reached; the report server's own refusals come back as they are. The debug log goes with a tool's report only when the tool asks for it AND you turned on **Debug log in tool reports**, and even then without your prompts and replies. Every report a tool files shows a notice with **View**, and the last ten are listed under **Reports filed by tools** with exactly what each sent.
 
 **Usage** counts every model call made on this device: chats, Card Forge, summaries, titles and every other helper, including ones made with no chat open and those from a phone using remote access. Each chat's own count is under Statistics in Session info.
 

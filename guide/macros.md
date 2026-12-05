@@ -1,6 +1,6 @@
 # Macros and Regex Scripts
 
-> Read this on [rin.chat](https://rin.chat/guide/macros/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/macros/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
 
 ## Macros
 
@@ -13,6 +13,7 @@ Macros are `{{...}}` tokens expanded when text is sent. Type `{{` — in the mes
 - `{{char}}`: the character's name. `{{user}}` — your persona's name. `{{persona}}` — your persona's description.
 - Old-style `<USER>`, `<BOT>` and `<CHAR>` tags from imported cards are converted automatically.
 - `{{group}}`: everyone in a group chat (the character alone otherwise). `{{notChar}}` — everyone but the character. `{{charIfNotGroup}}` — the character's name, or nothing in a group.
+- `{{role:Brother}}`: in a multiplayer game, the player the host gave the card's Brother role; otherwise the same as `{{user}}`.
 
 #### The chat and its settings
 

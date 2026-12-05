@@ -1,6 +1,6 @@
 # Lorebooks: Import SillyTavern World Info and Write Entries
 
-> Read this on [rin.chat](https://rin.chat/guide/lorebooks/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/lorebooks/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
 
 ## Lorebooks
 

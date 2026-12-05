@@ -1,6 +1,6 @@
 # Rin Chat Guide
 
-> Read this on [rin.chat](https://rin.chat/guide/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
 
 - [Getting Started with Rin Chat](getting-started.md)
 - [Rin Chat Troubleshooting and FAQ](troubleshooting.md)
@@ -9,6 +9,7 @@
 - [Card Forge: Build Characters and Lorebooks with AI](card-forge.md)
 - [Chatting in Rin Chat: Swipes, Personas and Direct Chat](chatting.md)
 - [Group Chats and Story Director](group-chats.md)
+- [Multiplayer: Play a Chat with Friends Online](multiplayer.md)
 - [Memory, Context and Prompting](memory-and-prompting.md)
 - [Lorebooks: Import SillyTavern World Info and Write Entries](lorebooks.md)
 - [Providers, API Keys and Local Models (LM Studio, Ollama)](providers.md)

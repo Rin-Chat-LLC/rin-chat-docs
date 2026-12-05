@@ -1,6 +1,6 @@
 # Themes, Colors and Backgrounds
 
-> Read this on [rin.chat](https://rin.chat/guide/appearance/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/appearance/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
 
 ## Appearance, themes & backgrounds
 
@@ -27,7 +27,14 @@ Looks are split across three leaves under **Customization**: Theme & Colors (the
 - **Sending & scrolling**: *Press Enter to send*; whether a plain click on Continue or Impersonate opens the instructions box first (Shift-click then skips it); and *When a reply finishes*: keep the whole reply on screen, jump to the end of the reply, jump to the start of the reply, or stay where I am.
 - **Chat titles**: the AI chat-title settings and the *New chat name format* (MM/DD/YYYY, DD/MM/YYYY or YYYY-MM-DD) for chats that aren't AI-named.
 - **Thinking display**: whether a reasoning model's Thinking block starts expanded. Only how the block displays is set here; whether it's parsed at all belongs to the generation config.
-- **Card library**: which notes your library tiles show, and whether persona cards appear under All cards. If you deleted a card that came with Rin Chat (Rin herself, say), *Restore built-in cards* appears here and puts it back as it shipped, under its own id, so Rin keeps her Guide answers and her outfits.
-- **Automatic tags** (both off until you turn them on): tag an imported card when you change its content (`edited`) or replace its image (`new art`); you can rename either tag. Turning the first on also tags imported cards you'd already edited. Cards you made in Rin Chat never get these tags.
+- **Characters**: whether a chat calls a character by its Name or its Display name (*Chat shows*), and *Always open the card panel for editing*, which skips the card panel's read-only view in a chat.
+
+**Card Library** (Card Library) is the library's own settings. **Notes**: which notes your library tiles show and whether they fall back to the other kind, which note a card editor opens on, and *Always render HTML in notes*. **Library**: *Library shows* (the Name or the Display name on tiles, lists, search and pickers), whether All chats leaves out chats with characters in a hidden folder, and, if you deleted a card that came with Rin Chat (Rin herself, say), *Restore built-in cards*, which puts it back as it shipped, under its own id, so Rin keeps her Guide answers and her outfits.
 
 **Reset chat appearance to defaults**, at the bottom, puts the chat appearance choices back to their defaults. (The scene tracker's switches live in Settings → Memory & Context, not here.)
+
+**Import & Export** (Import & Export, under System) is what happens to things coming into Rin Chat and leaving it:
+
+- **Import**: *New tags on import* (ask, keep all, only tags you already have, or none) and, on the desktop, your *Linked folders* and *Migrate from SillyTavern*.
+- **Automatic tags** (both off until you turn them on): tag an imported card when you change its content (`edited`) or replace its image (`new art`); you can rename either tag. Turning the first on also tags imported cards you'd already edited. Cards you made in Rin Chat never get these tags.
+- **Export**: *Export uses*, the Name or the Display name an exported file is named after, and, on the desktop, the *Export folder* where exports, backups and saved pictures go.

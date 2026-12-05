@@ -1,6 +1,6 @@
 # World Sim Cards: Clock, Places, Relationships and Endings
 
-> Read this on [rin.chat](https://rin.chat/guide/world-sim/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/world-sim/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
 
 ## World sim: clock, places and relationships
 
@@ -68,12 +68,24 @@ Each field's label in the form is in italics, with its JSON key beside it.
   "world_clock": { "start": { "date": "1969-08-15", "time": "16:32" }, "format": "12h", "max_jump": "10y",
     "beats": [{ "every": "year", "date": "08-20", "at": "09:00", "text": "It is Mara's birthday." }] }
   ```
-- **Places and travel** (`world_places`): *Start at* (`start`), and each place has an `id` (under More), a *Name*, a *Description*, optional *Open hours* (`hours`; `"16:00-02:00"` runs past midnight) and *Open on* (`days`), a *Background* (`background`) that shows when you arrive, *When closed* (`closed_text`), and *Travel time to* other places (`travel`, else the row's *Travel time*, `default_travel`). A closed place can still be entered; the AI is told it's closed.
+- **Weather** (`world_weather`): new weather every in-story day, picked from a *Climate* (`climate`): `temperate` (the default, and what `true` gives), `city`, `mountain`, `coast`, `desert`, `tropical` or `arctic`, each with its own weather for each season, or `custom` with your own *Weather by season* (`table`: for each of `spring`, `summer`, `autumn`, `winter`, or `all` for a world without seasons, a list of names with a `weight`, and an optional icon `kind`: sun, cloud, rain, snow, storm, fog or wind). A table beside a preset replaces just the seasons it lists. The name is plain text, shown on the HUD and told to the AI. With calendar dates on the clock the season follows the month (*Hemisphere*, `"hemisphere": "south"`, flips it; a made-up calendar maps its own months with `"months": { "Thaw": "spring" }`). Without dates, *Seasons* is one *Season* throughout (`season`; none means the year round) or `"seasons": "rotate"`, moving on every `every` days. The weather changes at *Changes at* (`roll_at`, 06:00) and keeps the day before's with the *Chance it stays* (`keep`, 50 percent), so it does not flip daily. The chat's first day can be set with *Starting weather* (`start`). A long skip picks the landing day's weather only. Each chat rolls its own, and a regenerate, swipe or branch gets the same.
+
+  Cards read `world_weather` and `world_season` in conditions, lorebook entries and choices (`| if world_weather == blizzard`), an event's `when` can take `"weather": ["blizzard", "heavy snow"]`, and a choice can `set world_weather = blizzard`, which holds until the next day's weather. The AI writes `[[weather: blizzard]]` on its own line when the story needs other weather, until the next day's, or `[[weather: blizzard | 2d]]` to keep it up to a week, and it is told when the weather changed overnight. A background named like the scene's plus a kind, such as `cafe-rain`, `cafe-snow`, `cafe-storm`, `cafe-fog`, `cafe-wind` or `cafe-cloud`, is shown in that weather; at night `cafe-night` wins. Card Forge adds weather only when the idea brings up weather, climate or seasons. A card's own `weather` variable is not touched.
+
+  ```
+  "world_weather": { "climate": "mountain", "keep": 60, "start": "light snow" }
+  "world_events": [{ "id": "pass", "offer": "auto", "when": { "weather": ["blizzard"] },
+    "script": "The blizzard closes the mountain pass." }]
+  ```
+- **Places and travel** (`world_places`): *Start at* (`start`), and each place has an `id` (under More), a *Name*, a *Description*, optional *Open hours* (`hours`; `"16:00-02:00"` runs past midnight) and *Open on* (`days`). A row of hours can have its own *Days*, written `{ "hours": "08:00-20:00", "days": ["Saturday", "Sunday"] }`; a row without them follows *Open on*. A place also takes a *Background* (`background`) that shows when you arrive, *When closed* (`closed_text`), and *Travel time to* other places (`travel`, else the row's *Travel time*, `default_travel`). A closed place can still be entered; the AI is told it's closed.
 
   ```
   "world_places": { "start": "home", "places": [
     { "id": "home", "name": "Home", "travel": { "cafe": 10 } },
-    { "id": "cafe", "name": "The café", "hours": "09:00-18:00", "closed_text": "The chairs are up." }] }
+    { "id": "cafe", "name": "The café", "hours": "09:00-18:00", "closed_text": "The chairs are up." },
+    { "id": "gym", "name": "The gym", "hours": [
+      { "hours": "05:00-23:00", "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] },
+      { "hours": "08:00-20:00", "days": ["Saturday", "Sunday"] }] }] }
   ```
 - **Character schedules** (`world_npcs`): where each character is by day and hour, as *Routine* rows of *Days*, *Hours* and *At* (`days`, `hours`, `place`), the first that fits winning, then *Otherwise at* (`default`), else away. Only the characters at your place are in the scene. A group member's own card can carry its routine as `world_routine`.
 
@@ -94,7 +106,7 @@ Each field's label in the form is in italics, with its JSON key beside it.
   "gifts": { "items": [{ "id": "rose", "reactions": { "Mara": "loves" },
     "get": { "verb": "buy", "where": ["florist"], "label": "Buy a red rose" } }], "default": "likes" }
   ```
-- **Dates and events** (`world_events`): scenes with a *What happens* (`script`) for the AI, *Offered* (`offer`) as a choice (`"choice"`, the default, with its *Choice text*, `label`) or happening on their own (`"auto"`) when every *When* (`when`) rule holds: place, weekdays, periods, a time window, a day range, a condition. Once by default; unchecking *Can happen only once* (`"once": false`) allows one a day. *Then set* (`set`, under More) changes variables when it happens.
+- **Dates and events** (`world_events`): scenes with a *What happens* (`script`) for the AI, *Offered* (`offer`) as a choice (`"choice"`, the default, with its *Choice text*, `label`) or happening on their own (`"auto"`) when every *When* (`when`) rule holds: place, weekdays, periods, a time window, a day range, a condition. An automatic one whose time a wait or a trip skips past still happens, told as having happened meanwhile. Once by default; unchecking *Can happen only once* (`"once": false`) allows one a day (without the clock, a chosen one can come back each reply, an automatic one once each time its rules come true again). *Then set* (`set`, under More) changes variables when it happens.
 
   ```
   "world_events": [{ "id": "sunset", "title": "Sunset walk", "label": "Ask to watch the sunset",
@@ -104,7 +116,7 @@ Each field's label in the form is in italics, with its JSON key beside it.
 - **Diary** (`diary`): `true`, or settings for *Written by* (`writer`), *Page title* (`title`) and *Length* (`words`). When a reply crosses midnight, a diary page for the day that ended is added to that reply and, unless `"lore": false`, filed in the chat's lorebook. Needs the clock.
 - **Texting between scenes** (`texting`): `true` for the chat's characters, or a *Contacts* list (`contacts`), with *Minutes per message* (`minutes_per_message`) and *Messages per conversation* (`max_messages`). Someone in the scene can't be texted.
 - **Map** (`world_map`): pictures from the card's own images, with pins at percent positions that point to a place or to another map. Easiest to build in its form, the pin editor.
-- **Endings** (`endings`): a *Deadline* (`deadline`) day and time, a list of *Endings* (`list`) with an *Only if* condition each (`if`; the first that holds wins), *If none holds* (`fallback`), and *Ends the story as soon as its condition holds* (`"early": true`). The AI is asked to write the epilogue.
+- **Endings** (`endings`): a *Deadline* (`deadline`) day and time (no time: the start of that day), a list of *Endings* (`list`) with an *Only if* condition each (`if`; the first that holds wins), *If none holds* (`fallback`), and *Ends the story as soon as its condition holds* (`"early": true`). The AI is asked to write the epilogue.
 
   ```
   "endings": { "deadline": { "day": 7, "time": "21:00" }, "fallback": "goodbye", "list": [
@@ -143,6 +155,26 @@ The AI moves the world with directives, each on a line of its own, which the app
 - A `[[background:]]` that names a place moves you there too, and travel adds its minutes to the clock.
 - The AI can't set the world's variables itself: a reply's `[[set:]]` of a `world_` or `rel_` variable is ignored. Your clicks can.
 
+#### Each greeting can start somewhere else
+
+The same lines at the top of a greeting set where and when the chat begins, so alternate greetings can open at different times and places. They apply as soon as that greeting shows: no time passes, nothing on the way fires, and the first reply carries on from there. Three arrivals:
+
+```
+Greeting 1: no lines, so it starts at the clock's start (7:20 AM, the main field)
+
+Greeting 2:
+[[time: 09:15]]
+[[go: hurd_road]]
+
+Greeting 3:
+[[time: 06:55]]
+[[go: barnyard]]
+[[weather: fog]]
+[[set: met_farmer = yes]]
+```
+
+A clock time is on the start day, even an earlier one; `day 3 09:15` picks another day, and with calendar dates a date works (`1969-08-16 09:15`). `+2h` or `next morning` count from the card's start. `[[go:]]` adds no travel time, `[[weather:]]` holds until the next day's weather, and `[[set:]]` sets your own variables. The lines are hidden in the chat, and the AI reads the start from the World block rather than from them. Paging through the greetings in a new chat switches the start with them; once anything follows the greeting, the world keeps running from where it is.
+
 #### Buttons that ask the world for something
 
 A choice makes a request by setting one of these, and the next reply carries it out:
@@ -153,7 +185,7 @@ A choice makes a request by setting one of these, and the next reply carries it 
 [[choice: Walk to the café | set world_go = cafe]]
 ```
 
-`world_wait` takes the `[[time:]]` forms (`0` means no time passes, and a weekday works too) and wins over the reply's own, skipping up to 7 days (10 years with calendar dates) whatever `max_jump` says. On a skip of a week or less, the beats it crosses all happen in order (each daily one once per day), and each plan on a day it crosses gets its notice; an event is only offered while its conditions hold, so one whose `days` window falls inside the skip is missed. A longer skip, which only calendar dates allow, is told as one line instead (*About 4 years passed, from ... to ...*), and the AI is asked to sum up those years before going on; the dated and yearly beats in it still happen in order (the first five are named, the rest counted), the daily, weekday and monthly ones are skipped, and the plans it passed are listed in one line. `world_go` a place; `world_event` an event id; `world_gift` an item and a person, `rose:Mara`. The app also builds four menus to put in a reply or the card's action bar: `[[menu: world-travel]]` (every other place with its travel time), `[[menu: world-gifts]]` (each held item for each person), `[[menu: world-get]]` (each gift the player can get here and now) and `[[menu: world-events]]` (the events available now). Travel, events and getting gifts join the action bar by themselves; write the menu line in the bar only to choose where they sit. A `world_wait` set while another is still pending adds to it (texting, then Wait here, moves the clock by both); a set time such as `next morning` replaces it.
+`world_wait` takes the `[[time:]]` forms (`0` means no time passes, and a weekday works too) and wins over the reply's own, skipping up to 7 days (10 years with calendar dates) whatever `max_jump` says. On a skip of a week or less, the beats it crosses all happen in order (each daily one once per day); a plan on the day the clock lands on gets its notice, and the plans it passed are told to the AI in one line. An automatic event whose time the skip passes still happens once; a choice event is only offered while its conditions hold, so one whose `days` window falls inside the skip is missed. A longer skip, which only calendar dates allow, is told as one line instead (*About 4 years passed, from ... to ...*), and the AI is asked to sum up those years before going on; the dated and yearly beats in it still happen in order (the first five are named, the rest counted), the daily, weekday and monthly ones are skipped, and the plans it passed are listed in one line. `world_go` a place; `world_event` an event id; `world_gift` an item and a person, `rose:Mara`. The app also builds four menus to put in a reply or the card's action bar: `[[menu: world-travel]]` (every other place with its travel time), `[[menu: world-gifts]]` (each held item for each person), `[[menu: world-get]]` (each gift the player can get here and now) and `[[menu: world-events]]` (the events available now). Travel, events and getting gifts join the action bar by themselves; write the menu line in the bar only to choose where they sit. If two waits such as `+1h` are asked for before the next reply (several players in one round), the longer one stands; a set time such as `next morning` replaces a pending wait. Texting's minutes count as time already spent, so the next reply's own time still moves the clock.
 
 #### Gating content on the world
 

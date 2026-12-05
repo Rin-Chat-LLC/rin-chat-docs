@@ -1,6 +1,6 @@
 # Use Rin Chat from Your Phone's Browser
 
-> Read this on [rin.chat](https://rin.chat/guide/phone-remote/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/phone-remote/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
 
 ## Phone remote access
 
@@ -38,3 +38,25 @@ Rin Chat can serve its own chat page to a phone or tablet. Turn it on in Setting
 **The phone can't connect at all?** That's almost always the firewall, not Rin Chat — the request never arrives. Windows usually marks home Wi-Fi as a *Public* network and blocks incoming connections whatever you've allowed: set it to *Private* (Windows Settings → Network & internet → your Wi-Fi). Some routers also have *AP isolation* or a guest network that stops devices seeing each other; a VPN sidesteps both. The Remote Access panel has the full walkthrough.
 
 **While the desktop is locked or signed out**, the phone gets a page saying so and picks up by itself once you unlock. Use **Lock screen** (in the `☰` menu, or on the phone icon while remote access is on) when you want the computer covered but the phone still working. Revoke a device any time in Settings → Remote Access.
+
+**Starting it from the command line with no window**: for a computer that is only there to serve your phone, start Rin Chat with `--tray`. It starts with just the tray icon, and closing the window hides it again until you choose **Quit** from the tray icon, even with *Closing the window hides it to the tray* off. Remote access still has to be on in Settings → Remote Access for the phone to reach it.
+
+- Windows: `rin-chat --tray` (the installer adds Rin Chat to your PATH; open a new terminal after installing or updating)
+- macOS: `open -a "Rin Chat" --args --tray`
+- Linux: the AppImage's path, then `--tray` (`~/Apps/Rin-Chat.AppImage --tray`), or `rin-chat --tray` with the `.deb`.
+
+It opens your vault with **Remember me**. Windows Hello and Touch ID can't ask while nothing is on screen, so with those on, or without Remember me, give it the password with `--password-stdin`: Rin Chat reads the first line piped into it, uses it once and forgets it. Never type the password into the command itself, where your shell history and other programs can see it; pipe it from a file or your password manager:
+
+- Windows (PowerShell): `Get-Content "$env:USERPROFILE\rin-pass.txt" | rin-chat --tray --password-stdin`
+- macOS (run the app's program itself, since `open` can't pass a pipe): `security find-generic-password -s rin-chat -w | "/Applications/Rin Chat.app/Contents/MacOS/rin-chat" --tray --password-stdin`
+- Linux: `secret-tool lookup app rin-chat | ~/Apps/Rin-Chat.AppImage --tray --password-stdin`
+
+**A password kept in a plain file is only as safe as that file**: anyone who can read it can open your vault. A password manager, or Remember me, is safer. With more than one account on the computer, add `--account "Name"` with the account's username (capitals don't matter). If the command line can't unlock (no Remember me, no password or a wrong one, an account name that isn't here), the window opens at the sign-in screen and says why, so Rin Chat never sits hidden and locked. Starting it again while it already runs opens nothing new: a `--tray` start leaves the window as it is, and its password is never read.
+
+**What a command-line start reports**: a few lines in the terminal that started it (Rin Chat prints them after the prompt comes back, since it keeps running): whether the vault unlocked and how, or why not; whether Remote Access is on and the addresses your phone can use; and, on a second start, that Rin Chat was already running. The same lines go to `cli.log` in Rin Chat's data folder, for a start with no terminal (Task Scheduler, a login script, a service):
+
+- Windows: `%LOCALAPPDATA%\chat.rin.desktop\cli.log`
+- macOS: `~/Library/Application Support/chat.rin.desktop/cli.log`
+- Linux: `~/.local/share/chat.rin.desktop/cli.log`
+
+It never holds your password, your chats or anything else from inside the vault. A normal start from a shortcut writes nothing there.

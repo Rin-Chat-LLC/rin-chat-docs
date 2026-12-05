@@ -1,6 +1,6 @@
 # Memory, Context and Prompting
 
-> Read this on [rin.chat](https://rin.chat/guide/memory-and-prompting/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/memory-and-prompting/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
 
 ## Memory & context
 
@@ -63,12 +63,12 @@ Shape how the model behaves, globally and per chat. The system-prompt side lives
 **Export**, at the top of a prompt config, saves it as a file you can share, and **Import config**, under the list, adds one as a new config beside yours. The impersonation model choice stays behind, since it points at a config on your own machine.
 
 - **Main system prompt**: the baseline instruction the model receives. Supports `{{char}}` / `{{user}}`. *Prefer a character's own system prompt* (on by default) lets a card that ships one override this.
-- **Jailbreak prompt**: appended *after* the chat history every turn. **Empty by default**; most modern and open-source models don't need one. Only reach for it if you're getting refusals. A card's own post-history instructions are sent first and the jailbreak after them. Turn on *Prefer a character's own post-history instructions* (off by default) and a card that ships them sends those instead of the jailbreak, as SillyTavern does; a card that writes `{{original}}` in them still gets the jailbreak, placed there.
+- **Jailbreak**: appended *after* the chat history every turn. **Empty by default**; most modern and open-source models don't need one. Only reach for it if you're getting refusals. A card's own post-history instructions are sent first and the jailbreak after them. Turn on *Prefer a character's own post-history instructions* (off by default) and a card that ships them sends those instead of the jailbreak, as SillyTavern does; a card that writes `{{original}}` in them still gets the jailbreak, placed there.
 - **Author's Note**: free text injected near the end of the prompt every turn, at a *depth* in turns from the end (default 4) and a *role* (default system). A strong steer for tone or an upcoming beat. What you set here is the **default for new chats** on this config; each chat's own note (the sticky-note button in the chat) overrides it.
 - **Context template** *(advanced)* — the "story string" that lays out the system block: `{{system}}`, `{{wiBefore}}`, `{{generalDescription}}`, `{{appearance}}`, `{{corePersonality}}`, `{{behaviorRules}}`, `{{speechStyle}}`, `{{backgroundHistory}}`, `{{worldSetting}}`, `{{dialogueExamples}}`, `{{wiAfter}}`, with `{{if x}}…{{/if}}` conditionals (comparisons, `&&`, `||`, and `{{.messageCount}}` for "drop this once the chat gets going"). Leave it blank to use the built-in layout. Your **persona is always its own system message** and can't be placed in the template.
 - **Start reply with**: seeds every reply with text the model continues from, e.g. an opening quote to force a format. **Off by default**, and only applied to full replies, not to Continue or Impersonate. Some backends dislike a non-user final message — clear it if replies stop working.
-- **Include names**: tags each turn with the speaker's name in the request (the OpenAI `name` field) rather than altering the text. Some weaker models keep speakers straighter this way. Ignored in group chats, which already label every turn.
-- **Group chat prompt**: the system instruction telling the responder who else is present and to stay in their own character. `{{names}}` = participants, `{{char}}` = the responder. Empty sends nothing.
+- **Send speaker names**: tags each turn with the speaker's name in the request (the OpenAI `name` field) rather than altering the text. Some weaker models keep speakers straighter this way. Ignored in group chats, which already label every turn.
+- **Group prompt**: the system instruction telling the responder who else is present and to stay in their own character. `{{names}}` = participants, `{{char}}` = the responder. Empty sends nothing.
 
 **The utility prompts** — one per button, all editable on a duplicated config:
 
@@ -80,7 +80,7 @@ Shape how the model behaves, globally and per chat. The system-prompt side lives
 
 **Game Mode GM prompt** (a card on the prompt config, editable on a duplicate) is what Game Mode teaches the game master, in three layers. **Core** is the part the app's own parsers read, so it's always sent and can't be edited. **Ruleset** is how a roll is read (targets, modifiers, damage dice, rests, hp at zero) and **GM style** is how the game is run (when to roll, pacing, judging spoken words, using the campaign plan). **Load default text** puts the built-in wording in the box to edit, and **Reset to default** goes back to it. A Game Mode card can override either layer for itself; see Writing a Game Mode card.
 
-**Response language** (its own card in Settings → System Prompts) is added to every AI request, whichever prompt config is active: chat, summaries, scene notes, chat titles, lorebook entries and Card Forge. Leave *Language* blank and the AI writes in the interface's language; fill it in (Japanese, 简体中文, Brazilian Portuguese) to use another. It covers lorebook keywords too, since an English keyword never fires in a chat written in another language. Turn off *Character replies too* to keep the roleplay itself in the card's own language while everything else follows the setting.
+**Response language** (at the bottom of the Prompt configs list in Settings → System Prompts) is added to every AI request, whichever prompt config is active: chat, summaries, scene notes, chat titles, lorebook entries and Card Forge. Leave it blank and the AI writes in the interface's language; fill it in (Japanese, 简体中文, Brazilian Portuguese) to use another. It covers lorebook keywords too, since an English keyword never fires in a chat written in another language. Turn off *Character replies too* to keep the roleplay itself in the card's own language while everything else follows the setting.
 
 **Response length** and the auto-continue / auto-swipe behaviors are covered under Sampling & generation settings.
 

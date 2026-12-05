@@ -1,12 +1,12 @@
 # Backup, Export, Account Security and Privacy
 
-> Read this on [rin.chat](https://rin.chat/guide/backup-and-privacy/), with screenshots. Generated from the guide in Rin Chat 1.1.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/backup-and-privacy/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
 
 ## Export, import & backup
 
 **Make backups.** The app is local-only: if this computer dies and you have no backup, your recovery kit gets you a working — but empty — vault. The key and the library are two separate things to save.
 
-**Full backup** — Settings → Data & Backup → Export full backup writes a `.rcbak` file to your **Downloads** folder containing every card (with its art and edit history), every chat, lorebooks, folders, and your settings. Large libraries make large files. If anything can't be read — during export or restore — it's skipped and listed for you rather than failing the whole job.
+**Full backup** — Settings → Data & Backup → Export full backup writes a `.rcbak` file to your export folder (**Downloads** unless you picked another in Settings → Import & Export) containing every card (with its art and edit history), every chat, lorebooks, folders, and your settings. Large libraries make large files. If anything can't be read — during export or restore — it's skipped and listed for you rather than failing the whole job.
 
 While a backup runs you can keep using the app. Its progress shows what it is on and the file it is writing;**Cancel** stops it and removes the unfinished file. When it finishes, the file's name and size stay on screen with **Show in folder** until you close them. A restore is all or nothing: it reads the whole file before it saves anything, so cancelling it, or a restore that fails, leaves your library exactly as it was. If the app closes during either one, it says so the next time you sign in, and each run is noted in the debug log (Settings → Diagnostics).
 
@@ -73,6 +73,8 @@ Your library is encrypted on this device. Card and chat files are **AES-256-GCM*
 - **Use recovery phrase**: paste the 24 words *or* load the recovery file, then choose a new username and password for this device.
 - **Reset with your AICC account**: only if you linked one *while unlocked*. Sign in through your browser and set a new local password.
 - **Neither?** Then the data cannot be recovered — not by us, not by support, not by anyone. There is no master key and no reset link. This is the cost of a vault nobody else can open.
+
+**Your Rin Chat account** (optional, in Settings → Account & Security, desktop app only) is what hosting multiplayer through rin.chat and restoring this vault on another device need. **Create account** takes an email, a password of at least 10 characters that isn't your email, and an optional display name, and asks you to agree to rin.chat's Terms and Privacy Policy. rin.chat then emails you a confirmation link: open it, come back, and press **I've confirmed it** to sign in. **Resend** sends the link again, and **Change address** fixes a typo. An account whose email isn't confirmed can still sign in, but can't host multiplayer until it is. **Sign in** takes the same email and password; **Forgot password?** opens rin.chat's reset page, and **Sign in with browser** signs in through rin.chat instead, so the app never sees your password. Either way, your password is sent once to rin.chat and never saved on this device; the app keeps only the sign-in session, inside your encrypted vault.
 
 **Linking your aicharactercards.com account** (optional, in onboarding or Settings → Account & Security) — done **through your browser**, so the app never handles your website password and Google/Discord sign-in works. Be clear about what it does before you turn it on:
 
