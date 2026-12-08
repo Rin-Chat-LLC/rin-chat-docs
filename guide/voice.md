@@ -1,6 +1,6 @@
 # Voice: Text to Speech and Dictation
 
-> Read this on [rin.chat](https://rin.chat/guide/voice/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/voice/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
 
 ## Voice: text to speech & dictation
 
@@ -17,6 +17,7 @@ Chats can **talk** — text to speech reads messages aloud — and **listen**: d
 - **Chatterbox (local voice cloning)**: speaks in any voice from a short clip of it, on your own graphics card. Desktop only, and it needs an NVIDIA card with at least 4 GB of memory. Setup is below.
 - **OpenAI-compatible API / local server**: point the base URL at OpenAI, or at a local TTS server (Kokoro-FastAPI, openedai-speech, LM Studio) and leave the key blank. Long replies are cut at about 4,000 characters.
 - **NanoGPT**: the model and voice boxes offer NanoGPT's own catalog with prices. Cut at about 3,000 characters per message.
+- **ofox** and **Mordiem**: paste the service's key; the address is filled in. With Mordiem, leave the model on `auto` and the voice blank and Mordiem picks both, or pick a model from the list. Dictation through Mordiem uses `openai/whisper-large-v3-turbo` unless you name another model.
 
 > **Tip:** The first run of a bundled engine downloads tens of megabytes with only a status line to show for it. Press **Test voice** in the provider editor once and let it finish before you judge whether it works.
 

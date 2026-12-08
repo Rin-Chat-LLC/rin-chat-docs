@@ -1,6 +1,6 @@
 # Troubleshooting Rin Chat
 
-> For AI models and tools that help someone set up Rin Chat or fix a problem with it. Generated from the app's own Guide on every release (this copy is version 1.1.1), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that help someone set up Rin Chat or fix a problem with it. Generated from the app's own Guide on every release (this copy is version 1.1.2), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - Ask which provider and model they use and the exact error text before guessing. Most problems are the provider's key, credit, model name or limits.
 - Rin Chat stores chats and keys on the person's computer. Never ask them to paste an API key, password or recovery key into a chat.
@@ -93,6 +93,8 @@ A **provider** is the AI that writes the replies. Rin Chat doesn't ship a model 
 - **OpenRouter**: `https://openrouter.ai/api/v1`, key from openrouter.ai → Keys. Hundreds of hosted models.
 - **NanoGPT**, **OpenAI**, **DeepSeek**, **Grok (xAI)**, **ofox** — pick the preset and paste your key; the URL is filled in for you.
 - **Z.AI**: the same, and it has three models that are free to use. See *Free models on Z.AI* at the end of this section.
+- **NovelAI**: pick the preset and paste the **Persistent API Token** from NovelAI's Account settings. The model list offers `glm-4-6` (GLM 4.6) and `xialong-v1` (Xialong, a GLM 4.6 finetune that needs an **Opus** subscription). Only temperature (up to 1.25), Top P and Top K are sent; NovelAI has no other samplers here.
+- **Mordiem**: pick the preset and paste a key from mordiem.com/keys (sign up at mordiem.com/sign-up). A new config starts on `auto`, which sends each message to the cheapest model that can answer it; `auto:cheap` and `auto:best` lean either way, and the model list has the rest of Mordiem's models.
 
 **The Local app card.** When a provider is LM Studio, Ollama or KoboldCpp (picked as its Type, or a custom URL on that app's usual port), its page in Settings → LLM Providers gets a **Local app** card that checks this computer and shows whether the app is installed and running. From there:
 

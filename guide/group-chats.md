@@ -1,6 +1,6 @@
 # Group Chats and Story Director
 
-> Read this on [rin.chat](https://rin.chat/guide/group-chats/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/group-chats/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
 
 ## Group chats
 
@@ -11,7 +11,7 @@ Add more characters to a chat with the group (people) button in the topbar. A gr
 - **☰ Order**: **who answers your messages**: *Smart* (whoever you name — name two or more and each answers in turn — else the best fit), *Natural* (as in SillyTavern: named members plus each member's **talkativeness** roll, so one message can get several replies; set it per member there), *List* (the rotation), *Pooled* (everyone once before anyone twice) or *Manual* (only who you click). Also the rotation itself and Auto mode's pause between turns. **Set next** jumps a member to the front; the arrows reorder the rotation. **Mute** keeps a member in the group but skips them whenever the app picks who speaks — the rotation, AI picks, Auto and the Director. Their chip dims; click it to have them speak anyway. At least one member always stays unmuted.
 - **🎬 AI picks**: a director chooses who should speak next (whoever was addressed or would naturally respond). It overrides the turn order for that one turn only.
 - **▶ Auto** lets the members talk among themselves for the number of turns in the box beside it (1–50), with a pause between turns (5 seconds unless you change it in ☰ Order). **⏹ Stop** ends it early and shows progress as it runs; so does starting to type.
-- **What each reply reads:** only the speaking member's card, that character's own lorebook and the shared lorebooks linked to their card, plus the chat's lorebooks (📖 *Lorebooks for this chat*), global ones and your persona's. The other members appear by name only, and their lorebooks join in on their own turns. Lore every character should know goes on the chat. In Add to lorebook and Story so far, **Save to** picks which member's card an entry goes on.
+- **What each reply reads:** only the speaking member's card, that character's own lorebook and the shared lorebooks linked to their card, plus the chat's lorebooks (📖 *Lorebooks for this chat*), global ones and your persona's. The other members appear by name only, and their lorebooks join in on their own turns. Lore every character should know goes on the chat. In Add to lorebook and Story so far, **Save to** picks this chat's lorebook or the member's card an entry goes on.
 - **New chat with this group** (in the group window) starts over with the same members, mutes, order and per-member models. Characters with *group-only greetings* open it with one, and so does a member you add before your first message.
 
 > **Tip:** Regenerating a group reply re-rolls it as the *same* character who spoke it, using that member's own model and preset — not whoever happens to be next in the order.
@@ -25,24 +25,24 @@ It works in two layers: on start a **planner** turns your storyline into a plot 
 **Setup:**
 
 - **Storyline / direction**: describe where you want the scene to go (the arc, beats, and how it should end). The director advances it gradually rather than rushing to the finish, and starts wrapping up in the last couple of messages.
-- **Messages to play**: how many messages to generate before it stops (1–100).
+- **Messages to play**: how many messages to generate before it stops (1–100). When you write your own turns (Impersonate off in a single chat), only the character's replies count.
 - **Reply length**: applies your chosen length preset to the generated turns.
 - **Re-direct every N**: how often the director rethinks the next beat. 1 = before every message (most reactive); higher = fewer director calls and less reaction to what just happened.
 - **Mode**: **Auto** plays straight through; **Step-by-step** stops before every message so you can edit the beat and the generated text before it's committed.
-- **Delay between messages** (auto mode) — a reading pause in seconds after each message. 0 plays continuously.
-- **Impersonate**: in a single chat the director voices your character (required to keep the story moving on its own). In a group chat this is a toggle: leave it off to only drive the characters, or on to have the director speak for you too. In groups it also picks who talks next each turn.
+- **Delay between messages** (auto mode) — a reading pause in seconds after each message. 0 plays continuously. Hidden when you write your own turns, since you set the pace.
+- **Impersonate**: on (the default), the director voices your character too and the story plays on its own. Off in a single chat, the director steers only the character: after each reply it shows **Your turn** and waits, and every message you send gets a steered reply. Send with directions (Shift-click Send) and the director follows them for that one reply too, beside the beat and the direction box. Off in a group chat, it drives only the characters, back to back. In groups it also picks who talks next each turn.
 - **Advanced — director prompts**: the planner's and scene director's system prompts and user templates, with the placeholders each accepts. Edits save as you type; **Reset to defaults** puts them back.
 
 **Before it starts** you get the drafted **plot outline** to read. Edit it, hit **↻ Regenerate** for a different one, or write your own — then **Accept & start**.
 
 **While it runs** the **Story Director panel** sits on the right side of the chat (collapse it to a rail with the chevron; the rail still shows progress). It holds:
 
-- **⏸ Pause**: stops after the current message and keeps your progress; **▶ Resume** continues. **⏹ End** closes the session. In step-by-step mode the button is **▶ Next beat** instead.
+- **⏸ Pause**: stops after the current message and keeps your progress; **▶ Resume** continues. **⏹ End** closes the session. In step-by-step mode the button is **▶ Next beat** instead. While it shows **Your turn**, Pause makes your next messages ordinary chat until you resume.
 - The **direction box** — a live note to the director ("raise the stakes", "introduce a new character") that steers the upcoming turns without ending the run. Send an empty note to clear it.
 - The **plot outline**, plus the current **next beat**. While paused the outline is editable — rewriting it is the strongest way to change where the rest of the run goes.
 - During an auto-mode reading pause, a **Next in Ns** countdown with **Skip →**.
 
-**Step-by-step mode** replaces those controls with a review for each beat: the director's stage direction and the generated message, both editable, with **↻ Regenerate** and **Accept**. Nothing is committed to the chat until you accept it.
+**Step-by-step mode** replaces those controls with a review for each beat: the director's stage direction and the generated message, both editable, with **↻ Regenerate** and **Accept**. Nothing is committed to the chat until you accept it. Messages you write yourself go straight in; the character's reply to them gets the review.
 
 Paused, you can type your own messages, regenerate, or edit as usual, then resume. When it reaches the message target it pauses on its own — set a number and hit **Continue +N** to add that many more messages and keep going (repeat as often as you like). Close the chat mid-run and the session comes back *paused* when you reopen it.
 

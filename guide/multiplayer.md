@@ -1,6 +1,6 @@
 # Multiplayer: Play a Chat with Friends Online
 
-> Read this on [rin.chat](https://rin.chat/guide/multiplayer/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/multiplayer/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
 
 ## Multiplayer
 
@@ -119,7 +119,7 @@ The game is encrypted between your app and each player's app, end to end, with t
 - Six people a game, the host included.
 - A rin.chat room closes 10 hours after it opens; the panel offers **Reopen**, and invites and players carry over.
 - Each host has 1 GB of relay data a day, which resets at midnight UTC, and at most two games open through rin.chat at once.
-- The relay is free during the beta and may not stay free.
+- The relay is free for now with a Rin Chat account, but the free option may go away in the future depending on usage and hosting costs.
 
 #### What each side learns
 

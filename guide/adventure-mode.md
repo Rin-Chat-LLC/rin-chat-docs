@@ -1,6 +1,6 @@
 # Game Mode: AI Game Master, Dice and Character Sheets
 
-> Read this on [rin.chat](https://rin.chat/guide/adventure-mode/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/adventure-mode/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
 
 ## Game Mode
 

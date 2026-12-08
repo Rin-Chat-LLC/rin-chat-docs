@@ -1,6 +1,6 @@
 # Providers, API Keys and Local Models (LM Studio, Ollama)
 
-> Read this on [rin.chat](https://rin.chat/guide/providers/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/providers/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
 
 ## Providers & the LLM API
 
@@ -22,6 +22,8 @@ A **provider** is the AI that writes the replies. Rin Chat doesn't ship a model 
 - **OpenRouter**: `https://openrouter.ai/api/v1`, key from openrouter.ai → Keys. Hundreds of hosted models.
 - **NanoGPT**, **OpenAI**, **DeepSeek**, **Grok (xAI)**, **ofox** — pick the preset and paste your key; the URL is filled in for you.
 - **Z.AI**: the same, and it has three models that are free to use. See *Free models on Z.AI* at the end of this section.
+- **NovelAI**: pick the preset and paste the **Persistent API Token** from NovelAI's Account settings. The model list offers `glm-4-6` (GLM 4.6) and `xialong-v1` (Xialong, a GLM 4.6 finetune that needs an **Opus** subscription). Only temperature (up to 1.25), Top P and Top K are sent; NovelAI has no other samplers here.
+- **Mordiem**: pick the preset and paste a key from mordiem.com/keys (sign up at mordiem.com/sign-up). A new config starts on `auto`, which sends each message to the cheapest model that can answer it; `auto:cheap` and `auto:best` lean either way, and the model list has the rest of Mordiem's models.
 
 **The Local app card.** When a provider is LM Studio, Ollama or KoboldCpp (picked as its Type, or a custom URL on that app's usual port), its page in Settings → LLM Providers gets a **Local app** card that checks this computer and shows whether the app is installed and running. From there:
 

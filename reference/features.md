@@ -20,7 +20,10 @@ Bring in the cards you already have, edit every field, and keep a large library 
 - **Nothing is lost on the way in.** An imported card keeps a verbatim copy of the original, so exporting it back to its own format returns everything that came in — including the parts Rin Chat has no field for.
 - **Structured editor.** Each part of a card gets its own field: description, appearance, personality, behavior rules, speech style, background, setting, greetings and example dialogue. Older cards migrate to that shape when they load.
 - **Library.** Folders, tags, favorites, and sorting by recently updated, recently chatted, newest or name. Search covers the text inside a card, and inside a character it also searches the messages of every chat with them. Rename any chat or give it a short note for yourself from All chats; the note is never sent to the model. Chats with characters in a hidden folder stay out of All chats unless you choose to show them.
-- **Tag manager.** Rename, merge, color and delete tags across the whole library, normalize their capitalization, and review suggested merges for near-duplicate spellings.
+- **Tag manager.** Rename, merge, color and delete tags across the whole library, normalize their capitalization, and review suggested merges for near-duplicate spellings: case, spaces, hyphens and # are ignored, so #sliceoflife and Slice of Life are offered together. Find & replace changes text in every tag name at once, such as stripping # from all of them, and a result that matches a tag you already have merges into it.
+- **Choose which tags come in.** When imported cards carry tags your library doesn't have, the import lists them with how many cards carry each. Keep all, only the tags you already have, none, or tick the ones you want, and have it remember the choice.
+- **Export many cards at once.** Select cards and export each as its own file, as a Rin Chat or SillyTavern PNG or JSON, into one folder. Nothing there is overwritten; a name already taken gets a number.
+- **Find cards with matching art.** Group cards whose picture is the same image, whatever their names, even when one copy was resized or saved in another format. Other library tools find duplicate cards and the cards that share a lorebook, and the library can filter to cards that carry embedded art or generators.
 - **Covers for cards without art.** A character, lorebook or generator with no picture shows a holo card with its name, type and creator, in the style aicharactercards.com uses. Give a generator a cover of your own and it travels in its exports and posts.
 - **Post to aicharactercards.com.** Themes, document styles and generators have Post to aicharactercards.com beside Export. The app sends the file and opens the site's submit form with it attached.
 - **Version history.** The editor keeps snapshots of a card as you leave it. Open the history and restore an earlier version.
@@ -76,8 +79,22 @@ Light game mechanics inside an ordinary chat, for cards that ask for them. The m
 - **A roster of the people you meet.** The game master writes down anyone worth meeting again: how they look, what they want, how they talk and what has happened between you. It marks who is with you, who has left and who has died, so a smuggler comes back with the same grudge and a dead guard stays dead. With spoilers on you can read and edit it.
 - **Bookkeeping that catches slips.** After each reply the app checks it against the sheet and the roster and tells the game master when a dead character speaks or money is spent that you did not have. Turn on sheet sync and one short extra call also records what a reply narrated but never wrote down.
 - **Per card, not a mode you switch on.** A card declares that it wants Game Mode. Every other chat is untouched, with no extra buttons and nothing added to the prompt.
+- **A world that keeps time.** A world sim card runs an in-story clock, on real calendar dates if it likes, with places that keep their own hours on each day of the week, characters who keep schedules, events, gifts, a map and a calendar. Each morning brings the day's weather for the card's climate and season, shown above the chat and told to the AI, and each greeting can open at its own time and place.
 
 More: https://rin.chat/game-mode/
+
+## Multiplayer
+
+Play a chat together: friends join from their own copy of Rin Chat and take turns, a Game Mode table or two people sharing one story.
+
+- **Invite, and play in rounds.** Host any chat and send each friend an invite, or a short code and link when you have a Rin Chat account. Each player writes a line or passes on their turn, and the character answers once the round is done, with your provider and keys. Players need no provider of their own.
+- **Over the internet, nothing to set up.** Through rin.chat, friends anywhere can join with no router changes, and nobody at the table learns anyone else's internet address. The relay passes the game along encrypted end to end, so it can't read the chat. You can also host directly or on your own network.
+- **Game Mode for every player.** Players roll on their own screen against their own character sheet, and see the shared stats, the map, the calendar and the fight's turn order. The campaign plan, hidden countdowns and the game master's notes stay on the host's computer.
+- **You decide what players get.** Per game: whether players keep a copy of the chat, can read the character cards, may draft with your provider, see a reasoning model's thinking, or text the characters. Your own notes, folders and tags are never shared.
+- **A Party Chat and player roles.** Everyone at the table can talk outside the story in a Party Chat the AI never reads. A card can name parts for its players, and the story is told who plays what.
+- **Turn sounds and notifications.** A soft sound when someone else takes their turn, a stronger one when it is yours, and a notification if you have stepped away.
+
+More: https://rin.chat/multiplayer/
 
 ## Interactive replies
 
@@ -219,6 +236,8 @@ Desktop software you can shape to suit you — including a full theme editor, no
 - **A bell for everything it told you.** The title bar's bell keeps the last 100 messages the app showed you, from import results to errors, with where each came from and its button still working. It is never saved and is forgotten when you sign out or close the app.
 - **Report a bug from the app.** Report a bug sends a report straight to the developer, anonymous if you like, with up to five screenshots and the debug log if you choose. You can read exactly what will be sent first, and keys and tokens are removed from it.
 - **Updates in the app.** The app tells you when a new version is out, and one click installs it on the next restart. There is nothing to re-download by hand.
+- **A local API for AI tools.** Turn on Local API for tools and an AI assistant on your computer can file bug reports through Rin Chat, with the same removal of keys, passwords and email addresses as Report a bug. That is all it can do: it never sees your chats, cards, keys or settings, and it is off until you turn it on.
+- **Start in the tray.** Run Rin Chat with --tray and it starts with only its tray icon, unlocking with Remember me and serving your phone, with no window until you open one.
 
 ## Privacy and your data
 

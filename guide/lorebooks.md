@@ -1,6 +1,6 @@
 # Lorebooks: Import SillyTavern World Info and Write Entries
 
-> Read this on [rin.chat](https://rin.chat/guide/lorebooks/), with screenshots. Generated from the guide in Rin Chat 1.1.1; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/lorebooks/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
 
 ## Lorebooks
 
@@ -96,6 +96,6 @@ A card opts into that by using the line in its own text, the same way every othe
 
 **Where you put that tag decides what it does.** In a message, a greeting or a choice it rolls fresh and the entry belongs to that message, so deleting or rerolling the message takes the entry with it. In the CARD's own text it rolls once, when a chat begins, which is how a card starts every playthrough with its own cast. There, `as.entry=` leaves the entry open for the story to revise and `as.entry.static=` fixes it so the story can never touch it. Entries a card seeded are marked *from the card*, and deleting one makes it stay deleted.
 
-The two lists in the panel are two lifetimes. **Yours** belongs to the chat, and a branch copies it. **Written by the story** belongs to the message that wrote each one, so deleting, rerolling or branching away from that message takes the entry too. Editing one of those stops it rewinding that way, though the story can still revise it later, and renaming it keeps the old name quietly attached so the character's next write still finds it rather than starting a second entry about the same person. **Save as a shared lorebook** copies the whole thing into your Lorebooks library when a chat turns up something worth keeping.
+The two lists in the panel are two lifetimes. **Yours** belongs to the chat, and a branch copies it. **Written by the story** belongs to the message that wrote each one, so deleting, rerolling or branching away from that message takes the entry too. Editing one of those stops it rewinding that way, though the story can still revise it later, and renaming it keeps the old name quietly attached so the character's next write still finds it rather than starting a second entry about the same person. Entries saved to **This chat** from Add to lorebook or **Story so far** land in Yours. **Save as a shared lorebook** copies the whole thing into your Lorebooks library when a chat turns up something worth keeping.
 
 > **Tip:** The card's own lorebook is never touched by any of this, and nothing reaches your library unless you press that button.
