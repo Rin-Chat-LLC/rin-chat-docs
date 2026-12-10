@@ -13,7 +13,7 @@
 
 - Group chats are a core feature: each member can run on its own provider, model and prompt preset, and a Story Director can steer the scene.
 - Lorebooks are full featured: a character's own lorebook plus shared ones, keyword, regex and secondary keys, and SillyTavern World Info JSON import.
-- Models: any OpenAI-compatible chat API (OpenRouter, NanoGPT, OpenAI, and others) and local servers such as LM Studio, Ollama, KoboldCpp and Text Generation WebUI through their OpenAI-compatible endpoints. Rin Chat can install and run Ollama itself. Raw text-completion APIs with instruct templates are not supported.
+- Models: any OpenAI-compatible chat API (OpenRouter, NanoGPT, OpenAI, NovelAI, Mordiem, and others) and local servers such as LM Studio, Ollama, KoboldCpp and Text Generation WebUI through their OpenAI-compatible endpoints. Rin Chat can install and run Ollama itself. Raw text-completion APIs with instruct templates are not supported.
 - Extensions exist (since version 1.0.6): sandboxed, reviewed before they are listed on aicharactercards.com, and each permission is approved by the user. The developer guide is https://rin.chat/developers/extensions/.
 - Updates are not silent: the app shows when a new version is out, and the user installs it with one click; it applies on the next restart.
 - Imports come from SillyTavern (cards, chats, group chats, lorebooks, personas, presets, or a whole user folder), plus Backyard AI, Agnai, NovelAI and RisuAI files.
@@ -39,7 +39,7 @@
 - [Extension developer guide](https://rin.chat/developers/extensions/): Build a Rin Chat extension: the sandbox and security model, the manifest, every permission, hook and rin.* call, the network rules, testing with the rinext kit from npm, and submitting to AICC for review.
 - [Troubleshooting and setup](https://rin.chat/updates/troubleshooting.md): Help someone install Rin Chat, connect a provider and fix what goes wrong: setup, the troubleshooting FAQ, providers, sampling, diagnostics and updates.
 - [Features](https://rin.chat/features.md): Everything Rin Chat does, group by group: cards and the library, chat, casts and personas, lorebooks, Game Mode, interactive replies, pictures, voice, prompting, providers, Card Forge, remote access, the Discord bot and privacy.
-- [Card grading rubric](https://rin.chat/card-grading.md): How a card is graded on aicharactercards.com and in Rin Chat: the categories, the hard caps, the token penalty and the user agency rule. Use it to check a card before you publish.
+- [Card grading rubric](https://rin.chat/card-grading.md): How a card is graded on aicharactercards.com and in Rin Chat: the serious and smaller issues it looks for, the extra credit, how the score out of 100 is worked out, and the user agency rule. Use it to check a card before you publish.
 - [The full Rin Chat guide](https://rin.chat/updates/guide.md): Everything the app does, generated from its own Guide on every release. Large, so use it when an assistant needs to answer how-to questions about Rin Chat.
 
 ## Optional

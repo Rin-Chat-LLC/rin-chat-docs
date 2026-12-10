@@ -1,6 +1,6 @@
 # Macros and Regex Scripts
 
-> Read this on [rin.chat](https://rin.chat/guide/macros/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/macros/), with screenshots. Generated from the guide in Rin Chat 1.1.3; changes made here are overwritten by the next release.
 
 ## Macros
 

@@ -1,6 +1,6 @@
 # Providers, API Keys and Local Models (LM Studio, Ollama)
 
-> Read this on [rin.chat](https://rin.chat/guide/providers/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/providers/), with screenshots. Generated from the guide in Rin Chat 1.1.3; changes made here are overwritten by the next release.
 
 ## Providers & the LLM API
 
@@ -44,7 +44,7 @@ The preset only prefills the URL — every field stays editable, so a non-standa
 
 **Test** (in the provider form) asks the endpoint for its model list and reports what came back — the fastest way to tell a wrong URL from a wrong key. An endpoint that publishes no list still works; you just type the model id yourself.
 
-**Choosing a model** happens in Settings → Generation Configs, on the config you are editing. There are two boxes. The top one is the **model id actually sent** — type any id the endpoint accepts. The **search box under it** browses the list fetched from the config's provider; picking an entry fills the id in. The list loads by itself and the ↻ button re-fetches and reports errors. An empty list isn't fatal — plenty of endpoints don't publish one, so just type the id. ⭐ marks models included in your NanoGPT subscription (no per-token cost).
+**Choosing a model** happens in Settings → Generation Configs, on the config you are editing. There are two boxes. The top one is the **model id actually sent** — type any id the endpoint accepts. The **search box under it** browses the list fetched from the config's provider; picking an entry fills the id in. The list loads by itself and is reused for a minute; the ↻ button always fetches it again and reports errors. An empty list isn't fatal — plenty of endpoints don't publish one, so just type the id. ⭐ marks models included in your NanoGPT subscription (no per-token cost).
 
 **The rest of the config's model settings:**
 
@@ -72,7 +72,7 @@ The preset only prefills the URL — every field stays editable, so a non-standa
 
 > **Tip:** Keys are stored **encrypted in your vault** and redacted in the debug log and Session Info, so sharing a log never leaks them.
 
-**The active generation config** — provider, model and samplers together — answers every chat, except where something explicitly overrides it: a chat given its own config (below), a group member, the impersonation model in Settings → System Prompts, the summary and embedding models in Settings → Memory & Context, the Card Forge, and Direct chat.
+**The active generation config** — provider, model and samplers together — answers every chat, except where something explicitly overrides it: a chat given its own config (below), a group member, the impersonation model in Settings → System Prompts, the summary and embedding models in Settings → Memory & Context, the Card Forge, and Direct chat. Deleting a config asks first, and when it is the active one, says which config new replies switch to.
 
 **A config for one chat.** Click the model name in a chat's top bar and turn on **This chat only**: the config you pick then belongs to that chat, and switching to another chat switches back. Changing your default leaves it alone, and a small pin beside the model name says so. Its replies, regenerations, suggestions, Story Director and messages sent while you are away all use it; a group member with a model of their own still uses theirs. Turn the switch off to follow your default again. A branch keeps the chat's config; an exported chat file does not carry it, since it names a config on this computer. If the config is deleted, the chat says so once and goes back to your default.
 
@@ -109,6 +109,8 @@ Z.AI, the company behind the GLM models, offers three models that cost nothing t
 Everything about *what* answers and *how* lives in Settings → Generation Configs, as named **configs** you keep several of and switch between. A config is a complete setup: its **provider**, its **model** (plus fallback, tool calling, context and reasoning), and the samplers below them — so switching config switches the model and its settings together, in one click, from the chat header. **A blank sampler is left off the request entirely**, so the server uses its own default and unsupported knobs are simply ignored — that's the right state for anything you aren't deliberately tuning.
 
 **Share a config as a file.** **Export**, at the top of a config, saves it as a small file named after it: the model, samplers, stop sequences and reasoning settings, plus the name of the provider it runs on. Your API key, the provider's address and everything else about the connection stay out of it. **Import config**, under the list, adds a file as a new config and never replaces one you have; a name you already use gets `(copy)`. If you have no provider by the name in the file, the config comes in without one and you're told which provider it was made for, so you can pick yours under Model. A Rin Chat preset exports too, and comes back as an ordinary config you can edit, the same as Duplicate.
+
+**Extra request fields**, under the samplers, take a JSON object that is added to every request the config sends, for a parameter your provider supports that Rin Chat has no control for. For example `{"id_slot":0}` keeps a local llama.cpp server's chats on one slot, so they stop evicting the cache of its other slots. A field named like a sampler replaces that sampler's value, but `model`, `messages`, `prompt` and `stream` are always Rin Chat's own and are ignored. Text that isn't a JSON object is not saved; a provider that doesn't accept a field says so when you send. The fields stay out of an exported config file, a Rin Chat subscription config has none, and **Exchanges** in **Session info** shows them in the request.
 
 **The two that matter most** (top of the panel):
 

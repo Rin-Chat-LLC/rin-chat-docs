@@ -1,6 +1,6 @@
 # Getting Started with Rin Chat
 
-> Read this on [rin.chat](https://rin.chat/guide/getting-started/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/getting-started/), with screenshots. Generated from the guide in Rin Chat 1.1.3; changes made here are overwritten by the next release.
 
 ## Getting started
 
@@ -8,7 +8,7 @@ Rin Chat is a local-first roleplay chat app. Your characters, chats and API keys
 
 **The app at a glance.** Everything is reached from the title bar: **Library** (your characters, and where chats start; its **Personas** row is who *you* are. Tabs along its top hold **Lorebooks** for reusable lore, **Generators**, **Document styles** and, with a linked account, **My listings**), **All chats** (every chat with every character in one list, newest first), **Tools** (tabs for **Card Forge**, which builds a character, a lorebook, a generator or a document style by talking it through, **Image Studio**, **Story Maker** and **Direct Chat**; hover either button to jump straight to a tab), and **Guide** (this page). To their right: the **☰** menu, the **gear** for Settings, a **phone** icon for reading chats on your phone, the **bell**, and a **search** button — `Ctrl`+`K` from anywhere.
 
-**The bell.** Every message the app shows you, like an import's result, a saved file, an error in a chat or an extension's note, is also kept under the bell, newest first, with where it came from and when (hover the time for the exact one). A number on it counts the ones you have not seen, red when one is an error; opening it marks them seen. Where a message had a button, such as Show in folder, Copy, Open chat or an import's Show what's inside, it is there too. It keeps the last 100 and forgets them when you sign out or close Rin Chat, since they can quote your chats; Clear all empties it sooner.
+**The bell.** Every message the app shows you, like an import's result, a saved file, an error in a chat or an extension's note, is also kept under the bell, newest first, with where it came from and when (hover the time for the exact one). A number on it counts the ones you have not seen, red when one is an error; opening it marks them seen, and the ones that arrived since you last looked are marked **New**. At most four stay on screen at once; the rest go straight to the bell. Where a message had a button, such as Show in folder, Copy, Open chat or an import's Show what's inside, it is there too. It keeps the last 100 and forgets them when you sign out or close Rin Chat, since they can quote your chats; Clear all empties it sooner.
 
 **Basic and advanced settings.** Settings starts in Basic on a new install: the essentials for setting up a provider, chatting and making things look the way you like. Turn on **Show advanced settings**, under the search box at the top of the Settings list, to see everything, from sampler tuning to regex scripts. Search and Ask Rin always find every setting, and opening an advanced one turns advanced settings on. An advanced setting you changed stays visible in Basic, marked *changed*, so a tweak is never hidden.
 

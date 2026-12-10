@@ -1,12 +1,14 @@
 # Lorebooks: Import SillyTavern World Info and Write Entries
 
-> Read this on [rin.chat](https://rin.chat/guide/lorebooks/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/lorebooks/), with screenshots. Generated from the guide in Rin Chat 1.1.3; changes made here are overwritten by the next release.
 
 ## Lorebooks
 
 A **lorebook** injects extra context only when it's relevant. Each entry has keywords; when a keyword appears in recent messages, the entry's content is added to the prompt. Edit a card's own entries in its editor, or build reusable books on the Library's **Lorebooks** tab.
 
 **Other names for the same thing.** Every app calls this something different, and they all mean these keyword-triggered entries: SillyTavern says **World Info** (and *Character Lore* for a card's own), NovelAI and Chub say **Lorebook** (Chub calls a card's own a *Characterbook*), Agnai says **Memory Book**, and the character-card format stores it as `character_book`. Rin Chat says **lorebook** throughout. Books exported from any of them import here as-is.
+
+With an aicharactercards.com account linked, **Find more on aicharactercards.com** under the Lorebooks tab's list opens Browse AICC on the site's lorebooks; **Add to library** there adds one to this tab.
 
 > **Tip:** **Keyword matching only reads the last 4 messages.** That's the answer to almost every "my lore stopped applying" — the keyword simply left the scan window. Change the window for every book in Settings → Lorebook Activation, or let one entry widen or narrow it for itself with its own **Scan depth**.
 

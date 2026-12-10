@@ -1,6 +1,6 @@
 # Use Rin Chat from Your Phone's Browser
 
-> Read this on [rin.chat](https://rin.chat/guide/phone-remote/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/phone-remote/), with screenshots. Generated from the guide in Rin Chat 1.1.3; changes made here are overwritten by the next release.
 
 ## Phone remote access
 
@@ -16,6 +16,7 @@ Rin Chat can serve its own chat page to a phone or tablet. Turn it on in Setting
 - Per message: swipe between alternates, **Retry** the last reply, **Edit**, and **Delete** (tap once to confirm).
 - **Hold the Send button** for *Suggest replies*, *Impersonate* (it drafts your next message — type instructions first if you like), and *Continue the reply*. With a hardware keyboard, `Ctrl`/`⌘`+`Enter` sends.
 - Group chats get a cast row for "have this one respond now"; pictures generated in the chat show up too. **Aa** in the header cycles the text size, and **pull down** anywhere to reload.
+- The phone's **Back** closes whatever is open on top first, such as a message's actions, the **Sort and filter** menu, an enlarged picture, search or the menu from the top bar, before it leaves the screen.
 
 **"Why does my browser say the connection isn't private?"** That's expected and it isn't a fault. The connection *is* encrypted; the certificate is one the app made for itself, which browsers can't verify because a verifiable one needs a public web address and your home network hasn't got one. Choose **Advanced → Proceed**. If you want proof you're talking to your own computer, compare the certificate's fingerprint with the one shown in Settings → Remote Access.
 

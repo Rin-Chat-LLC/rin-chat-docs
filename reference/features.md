@@ -13,7 +13,7 @@ Bring in the cards you already have, edit every field, and keep a large library 
 - **Import existing cards.** Rin Chat reads the V1, V2 and V3 character card formats, including cards embedded in a PNG image, as well as Backyard AI archives (.byaf), Agnai characters, Pygmalion and TavernAI JSON, text-generation-webui YAML characters and older RisuAI cards with their pictures. Import one, or a whole folder at once.
 - **See an import before it happens.** Importing many files at once lists them first: what each one will become, a new card, one you already have, a match for one of yours, or why it will not import. Import brings them in, Cancel leaves your library exactly as it was.
 - **Import from a link.** Paste a character's page link from Chub, RisuRealm, Pygmalion, Perchance or aicharactercards.com and the card arrives with its art. It remembers where it came from, on your computer only.
-- **Browse aicharactercards.com.** With your aicharactercards.com account linked, the Library has a Browse AICC tab: search the site's cards, filter by tag, sort by newest, rating, trending or most downloaded, and open a card's page right in the app. Add to library brings it in like any card you import, and a card you already have says when the site has a newer version. Cards you have uploaded to the site carry its badge on their Library tile, which opens the listing.
+- **Browse aicharactercards.com.** With your aicharactercards.com account linked, the Library has a Browse AICC tab: search the site's cards, filter by tag, sort by newest, rating, trending or most downloaded, and open a card's page right in the app. Add to library brings it in like any card you import, and a card you already have says when the site has a newer version. Cards you have uploaded to the site carry its badge on their Library tile, which opens the listing. Hide the tags you never want to see, and cards carrying them stay out of every search.
 - **Bundles up to 250 MB.** Export a card with its pictures, sounds and the shared lorebooks it uses as one bundle file of up to 250 MB. GIFs are converted to animated WebP with every frame kept, so cards and bundles take a fraction of the room. Past 25 MB, the most aicharactercards.com takes, the app tells you the bundle cannot be posted there.
 - **A card format that does not trap you.** Rin Chat has its own card format for the things older ones cannot express — but it never becomes a one-way door. Export back out as a standard character card any time, as JSON or as an embedded PNG, and other apps read it.
 - **Forward and backward compatible.** Fields a future version adds ride along untouched instead of being stripped, so a card made in a newer build still opens here. Exports carry a classic-format mirror and write both PNG character chunks, so older apps still read them.
@@ -34,7 +34,7 @@ Bring in the cards you already have, edit every field, and keep a large library 
 A writing surface built for iteration, not a single take.
 
 - **Several chats at once.** Open as many conversations as you like and switch between them. A chat you leave stays exactly where it was and keeps running in the background, so a long reply finishes while you are somewhere else.
-- **Streaming replies.** Text arrives token by token, so you can read a reply as it is written.
+- **Streaming replies.** Text arrives token by token, so you can read a reply as it is written. Or turn that off: the character's typing dots show, and the whole reply appears when it is done.
 - **Swipes and regenerate.** Ask for another reply, or steer the retry with one-click dials for length, pace, tone and repetition. You can also write your own direction for the retry.
 - **Edit, delete and branch.** Change any message in place, remove it, or branch the chat from a message to explore a different direction while the original stays intact.
 - **Continue and impersonate.** Extend the last reply with more text, or have the model draft your own next line into the input box, where you read and edit it before it sends.
@@ -92,6 +92,7 @@ Play a chat together: friends join from their own copy of Rin Chat and take turn
 - **Game Mode for every player.** Players roll on their own screen against their own character sheet, and see the shared stats, the map, the calendar and the fight's turn order. The campaign plan, hidden countdowns and the game master's notes stay on the host's computer.
 - **You decide what players get.** Per game: whether players keep a copy of the chat, can read the character cards, may draft with your provider, see a reasoning model's thinking, or text the characters. Your own notes, folders and tags are never shared.
 - **A Party Chat and player roles.** Everyone at the table can talk outside the story in a Party Chat the AI never reads. A card can name parts for its players, and the story is told who plays what.
+- **See who is typing.** A line in the multiplayer bar says who is writing their turn, and the Party Chat does the same for its own box, so you know who is about to post.
 - **Turn sounds and notifications.** A soft sound when someone else takes their turn, a stronger one when it is yours, and a notification if you have stepped away.
 
 More: https://rin.chat/multiplayer/
@@ -125,7 +126,7 @@ More: https://rin.chat/developers/extensions/
 Draw the story as you play it, on a hosted image service or your own graphics card. Every picture is kept, and any of them can become the card's art.
 
 - **Hosted, or on your own GPU.** Use NanoGPT, OpenAI, Grok, OpenRouter image models or any OpenAI-style image API, or your own Automatic1111, Forge, SwarmUI or ComfyUI server at no cost per picture. ComfyUI runs your own workflow.
-- **Pictures in the chat.** Press Image to picture the character, their face, your persona, the last message, the whole story or the background. Your text model writes the prompt and you can edit it first. Rerolls sit side by side like swipes.
+- **Pictures in the chat.** Press Image to picture the character, their face, your persona, the last message, the whole story or the background. Your text model writes the prompt and you can edit it first. Rerolls sit side by side like swipes. Ask for several at once: they wait their turn and draw one at a time while you keep chatting. Any picture can become the card art for just that chat.
 - **Characters who send pictures.** Turn it on and a reply can arrive with a fresh picture under it, at most one per reply, with a wait between pictures that you set.
 - **The same face every time.** A card carries its own image prompt prefix, the stable look of the character, so every picture of them matches. Add a default style and your persona's look on top.
 - **Image Studio.** A full workspace for pictures: presets, wildcards, image to image, a generation queue, sweeps, side-by-side comparison with a slider, and free 2x or 4x upscaling on your PC.
@@ -138,7 +139,7 @@ Characters can read their replies aloud in a voice of their own, and you can tal
 - **Read aloud.** A speaker button on every message, or auto-read for a whole chat. Your persona can have a voice too.
 - **Voices that come with the app.** System voices, plus bundled Piper (about 123 voices in many languages), Kokoro and Pocket TTS, all running on your own computer.
 - **A voice for each character.** Give a character a clip of about ten seconds in its card and it speaks in that voice, with Pocket TTS or with Chatterbox on an NVIDIA graphics card.
-- **Cloud voices.** Or use an OpenAI-compatible voice API, a local voice server, or NanoGPT.
+- **Cloud voices.** Or use an OpenAI-compatible voice API, a local voice server, NanoGPT or Mordiem.
 - **Dictation that stays on your PC.** Press the mic beside Send and speak. Whisper runs offline, so your voice never leaves the computer. The Windows recognizer and online services are there too.
 
 ## Prompting and memory
@@ -148,7 +149,7 @@ The controls that decide what the model receives, and what it still knows fifty 
 - **System prompt presets.** Save system prompts and switch between them, along with the context template that assembles the character block.
 - **Author's Note.** Hold a standing instruction near the end of the prompt, where the model weighs it most. Set a default, override it per chat, and choose its depth and role.
 - **Context budgeting.** History is trimmed to the token budget you set. The system block and the newest message are always kept.
-- **Summary and memory.** Condense earlier turns into a running summary, on demand or automatically. Pin any message so its content is injected on every turn.
+- **Summary and memory.** Condense earlier turns into a running summary, on demand or automatically. Pin any message so its content is injected on every turn. Story so far and Add to lorebook save to the character's lorebook or to the chat's own, so one story's events stay in that chat.
 - **Scene tracker.** A tracked note of the current scene — place, time, who is present, the mood — injected as its own block so those details stay consistent.
 - **Web search.** Before a reply, a small model can decide whether a web search would help, and the results go into that one reply's prompt without being saved into the chat. Search with your own NanoGPT, Serper or Brave key or your own SearXNG server, check a character's canon on Wikipedia or their Fandom wiki, and links you paste into a message are read. A reply that searched lists its sources.
 - **Regex scripts.** Ordered find-and-replace passes over message text. Choose whether each one affects the prompt, the display or both, and try it on sample text first.
@@ -170,7 +171,7 @@ Optional assists that run on the provider you already selected.
 - **Suggested replies.** Get candidate replies for yourself when you do not know what to write next.
 - **Rewrite a section.** Highlight part of any message, add an instruction, and have only that part rewritten with the rest of the chat as context.
 - **Chat titles.** Name a chat from its opening exchange, on request or automatically.
-- **Story director.** Give it a storyline. A planner turns it into an outline you edit, regenerate or reject, then a second pass writes the direction for each beat. Run it beat by beat with a review step, or let it play with a pause for reading.
+- **Story director.** Give it a storyline. A planner turns it into an outline you edit, regenerate or reject, then a second pass writes the direction for each beat. Run it beat by beat with a review step, or let it play with a pause for reading. In a single chat it can steer only the character and leave your turns to you.
 - **Card tools.** Summarize a card into a private note, rewrite a single field from an instruction, and restructure a flat imported card into the structured fields.
 - **Editable prompts.** The quick prompts behind the AI edit buttons and the director's own planner prompts are yours to change.
 
@@ -182,9 +183,10 @@ Guided character creation for when you have an idea but not a card. Talk it thro
 - **Guides with their own voice.** Pick the collaborator you want to work with, or write your own. A guide changes how the conversation feels without changing what a finished card has to contain.
 - **Edit by asking.** Ask for a shorter description or a different speech style and the change is applied to the card itself, field by field, rather than buried in a wall of regenerated text.
 - **Clean up a card.** Ask the guide to merge redundant lorebook entries or drop a duplicate greeting. The kept entry and each removal arrive as separate rows, nothing is removed until you accept it, and undo puts an entry back exactly as it was.
+- **Look it up on the web.** Turn on web search for a session and the guide can look up a character with no wiki page to attach. Each reply that used it lists its sources.
 - **It lands in your library.** The result is an ordinary card. Open it in the editor, chat with it, or export it like any other — nothing about it is locked to the Forge.
 - **Sessions are kept.** Forge conversations are saved, so you can leave a character half-built and come back to it later.
-- **Grade before you publish.** Grade a card on the scale aicharactercards.com uses: five categories, a total out of 105 and a letter from S to F. Free checks run after every change, and each problem has a Fix button that shows the change before it lands.
+- **Grade before you publish.** Grade a card by the rules aicharactercards.com uses: what must be fixed, what is worth improving and what works, with a score out of 100 and a letter from S to F. Free checks run after every change, and each problem has a Fix button that shows the change before it lands.
 - **Design document styles.** Describe a style and Card Forge designs it, then checks it at phone and desktop width and offers a fix if it overflows.
 
 More: https://rin.chat/card-forge/

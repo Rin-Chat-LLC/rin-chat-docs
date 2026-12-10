@@ -1,6 +1,6 @@
 # Chatting in Rin Chat: Swipes, Personas and Direct Chat
 
-> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.1.3; changes made here are overwritten by the next release.
 
 ## Chatting: the essentials
 
@@ -8,7 +8,7 @@ Type and press `Enter` to send (`Shift`+`Enter` for a newline — flip this in S
 
 You can keep typing while a reply streams; only *sending* waits for it to finish.
 
-The **📓 Notes** button in the chat topbar opens a scratchpad that belongs to this chat — your own notes, never sent to the model.
+The **📓 Notes** button in the chat topbar opens a scratchpad that belongs to this chat — your own notes, never sent to the model. They save as you type; if a save fails, the panel says your notes couldn't be saved (the bell keeps it too), and if they can't be loaded it says so and changes nothing.
 
 **Attachments** (📎 beside the message box): **images** go to the model as real vision input (downscaled automatically; needs a vision-capable model — with a text-only one the app resends the turn without images and tells you). **Documents** — pdf, docx, odt, epub — are converted to text on your machine, and plain text files (md, txt, json, csv, code…) attach directly. Attachments stay on their message, are re-sent with the history every turn, and file contents can't trigger macros or generators. The same paperclip lives in Direct Chat and the Card Forge.
 
@@ -44,6 +44,7 @@ Each message shows its number (`#12`) and an icon for what the model can see: an
 
 - **Length**: Auto / Short (~80 words) / Medium (~240) / Long (~650). It *asks* the model for that length and caps the reply to match. If a thinking model spends the whole cap reasoning, see Sampling & generation settings.
 - **Send with directions**: **Shift-click Send** (or `Ctrl`+`Shift`+`Enter`) to tell the model what its next reply should do ("keep it short", "have her admit the truth"). They go in right after your message for that one reply, aren't saved to the chat, and that reply's Regenerate reuses them. The wording that introduces them is the prompt profile's regenerate nudge. To redo a reply with directions, Shift-click its Regenerate; on a phone, tap **+** by the message box, then **Regenerate with directions**.
+- **Send as a character**: write the character's next message yourself, with no AI call. Type it in the box, then **right-click Send** (on a touch screen, press and hold Send) and pick **Send as** a character; in a group chat every member is listed, muted ones too. Or type `/as Name your text` (`/sendas` works too): after `/as`  the box offers the names, and a name with spaces is typed whole. It posts as an ordinary message from that character (it counts in the story, triggers lorebook entries and is read aloud like a reply), then it's your turn: nothing replies to it. Its time shows "Written by you" on hover, and Chat statistics counts it apart from the model's replies. **Undo** takes it back into the box; **Regenerate** on it writes an AI version beside it as a swipe. Not offered in Game Mode, or to a player who joined someone else's multiplayer game.
 - **Continue**: extends the last reply from where it stopped. Shift-click, or type `/continue your notes`, to steer how. Don't like where it went? **Undo** puts the reply back as it was before the Continue.
 - **Impersonate**: the AI drafts *your* next message straight into the box (which goes read-only while it streams) so you can edit before sending. Shift-click (or `/impersonate …`) opens a bigger editor where you can page back through earlier drafts and highlight part of one to rewrite just that part.
 - **Undo**: drops the last exchange and puts your message back in the box. If you've already started typing something else, your draft is kept instead.

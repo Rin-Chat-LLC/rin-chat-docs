@@ -1,6 +1,6 @@
 # Themes, Colors and Backgrounds
 
-> Read this on [rin.chat](https://rin.chat/guide/appearance/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/appearance/), with screenshots. Generated from the guide in Rin Chat 1.1.3; changes made here are overwritten by the next release.
 
 ## Appearance, themes & backgrounds
 
@@ -8,7 +8,7 @@ Looks are split across three leaves under **Customization**: Theme & Colors (the
 
 **Finding your way around Settings.** The **search box** above the section list matches sections *and* individual rows, so typing "enter to send" lands on the row itself. **Pop out** (top of the panel) opens Settings in its own window so you can keep chatting while you tune. Inside Settings your mouse's back button (or `Alt`+`←`) steps back through the sections you've visited before it closes the panel.
 
-**Themes.** The app ships two built-ins, **Dark** and **Light**. Both are read-only — to change anything, pick one and choose **Duplicate** from the `⋯` menu, or press **New theme** to name the look you have now. From then on every color you touch *auto-saves into the selected theme*; there is no save button. The `⋯` menu also holds Rename, Delete, and **Import / Export .rctheme**.
+**Themes.** The app ships two built-ins, **Dark** and **Light**. Both are read-only — to change anything, pick one and choose **Duplicate** from the `⋯` menu, or press **New theme** to name the look you have now. From then on every color you touch *auto-saves into the selected theme*; there is no save button. The `⋯` menu also holds Rename, Delete, and **Import / Export .rctheme**. With an aicharactercards.com account linked, **Find more on aicharactercards.com** under the preview opens Browse AICC on the site's themes; one you add there joins your themes here, ready to pick.
 
 - **The palette** is twenty-three colors in four groups: surfaces, ink (text and borders), accent and status. Any color you change grows a *reset* link back to that mode's default, and one button resets them all. **Button borders** outlines buttons apart from the panels' **Borders**; until you set it, it follows Buttons & accents. **Highlight** is the color of selected text and of settings search matches, with the selected text drawn in whatever reads on it. Until you set it, it is a tint of Buttons & accents, made lighter where a dark accent would hide it; once you set it, find matches in a chat and in Find & replace use it too instead of the Action buttons color. **Button glow** adds a lit edge and a soft halo to the filled buttons.
 - **Chat message colors** are separate: quoted speech, italic narration, bold, and body text, with a live preview above them. Leave body text and bold at their defaults and they follow the theme automatically, so a light theme stays readable; pick a color and you get exactly that color in both modes.
@@ -29,9 +29,9 @@ Looks are split across three leaves under **Customization**: Theme & Colors (the
 - **Thinking display**: whether a reasoning model's Thinking block starts expanded. Only how the block displays is set here; whether it's parsed at all belongs to the generation config.
 - **Characters**: whether a chat calls a character by its Name or its Display name (*Chat shows*), and *Always open the card panel for editing*, which skips the card panel's read-only view in a chat.
 
-**Card Library** (Card Library) is the library's own settings. **Notes**: which notes your library tiles show and whether they fall back to the other kind, which note a card editor opens on, and *Always render HTML in notes*. **Library**: *Library shows* (the Name or the Display name on tiles, lists, search and pickers), whether All chats leaves out chats with characters in a hidden folder, and, if you deleted a card that came with Rin Chat (Rin herself, say), *Restore built-in cards*, which puts it back as it shipped, under its own id, so Rin keeps her Guide answers and her outfits.
+**Reset chat appearance to defaults**, at the bottom of Chat Display, puts back only the choices on that page. UI scale, message font size, header buttons, message colors and the scene tracker live on other pages and keep yours. (The scene tracker's switches are in Settings → Memory & Context.)
 
-**Reset chat appearance to defaults**, at the bottom, puts the chat appearance choices back to their defaults. (The scene tracker's switches live in Settings → Memory & Context, not here.)
+**Card Library** (Card Library) is the library's own settings. **Notes**: which notes your library tiles show and whether they fall back to the other kind, which note a card editor opens on, and *Always render HTML in notes*. **Library**: *Library shows* (the Name or the Display name on tiles, lists, search and pickers), whether All chats leaves out chats with characters in a hidden folder, and, if you deleted a card that came with Rin Chat (Rin herself, say), *Restore built-in cards*, which puts it back as it shipped, under its own id, so Rin keeps her Guide answers and her outfits.
 
 **Import & Export** (Import & Export, under System) is what happens to things coming into Rin Chat and leaving it:
 

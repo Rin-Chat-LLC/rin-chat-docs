@@ -1,6 +1,6 @@
 # Rin Chat Troubleshooting and FAQ
 
-> Read this on [rin.chat](https://rin.chat/guide/troubleshooting/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/troubleshooting/), with screenshots. Generated from the guide in Rin Chat 1.1.3; changes made here are overwritten by the next release.
 
 ## Troubleshooting & FAQ
 
@@ -55,6 +55,7 @@ Two pages for checking on the app itself: Settings → Diagnostics and Settings 
 
 - **Card health check**: the tips at the top of the card editor. *Show health check tips* turns them on or off, and *Dismissed tips* brings back the ones you hid.
 - **Debug log**: records the last ~300 exchanges with your AI provider, plus errors, and expires them after 24 hours. *Export the log* writes a plain-text file that includes your prompts and chat content (keys redacted), so only share it with someone you trust. *Clear the log* discards everything recorded, and *Get help* opens the community Discord, which is the support channel. More in Export, import & backup.
+- **Database**: *Compact database* rebuilds the encrypted database file to give back the space deleted data leaves inside it, such as old Chat Inspect exchanges once they are trimmed; Rin Chat pauses while it runs, and it needs about as much free disk space as the database.
 - **Local API for tools**: lets a program on this computer file bug reports; see below.
 - **Apply a settings fix**: for a fix code from the developer; see Troubleshooting & FAQ.
 - **Models that fit this computer**: measures this computer's RAM and graphics memory, lists GGUF models on Hugging Face (search them with the box), and shows the largest version of each one that fits: *Fits on the graphics card*, *Partly in RAM, slower*, or *Too big*. Sizes include about 1.5 GB for the conversation, so treat the verdict as a guide. Rin Chat runs none of these itself; each row hands the model to an app that does.
@@ -109,7 +110,7 @@ The **Session info** button in the chat topbar opens the inspector. Clicking it 
 
 [Screenshot] Hovering **Session info** (the magnifier in the chat topbar).
 
-- **Exchanges & budget:** the exact request/response sent to the model (with your API key redacted), and a token breakdown of what's filling the context window.
+- **Exchanges & budget:** the exact request/response sent to the model (with your API key redacted), and a token breakdown of what's filling the context window. Each chat keeps up to 5 MB of these, and older ones keep their reply text but not the raw response stream; **Settings → Diagnostics → Chat Inspect** changes both.
 - **Lorebook:** which world-info entries are active right now.
 - **Variables:** the chat's local and global macro variables, with a 🎲 to reroll one — or **Reroll all**.
 - **Generators:** what the card's inline `[Create …]` generators rolled, and what they produced.

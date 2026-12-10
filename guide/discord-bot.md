@@ -1,6 +1,6 @@
 # Rin Chat Discord Bot
 
-> Read this on [rin.chat](https://rin.chat/guide/discord-bot/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/discord-bot/), with screenshots. Generated from the guide in Rin Chat 1.1.3; changes made here are overwritten by the next release.
 
 ## Discord bot
 
@@ -14,7 +14,7 @@ A character can answer in your Discord server. You make the bot in Discord, past
 
 1. In the Discord developer portal, create a **New Application**.
 2. Under **Bot**, turn on **Message Content Intent**. Without it Discord refuses the connection, and the settings panel says so.
-3. Choose **Reset Token**, copy the token and paste it into the panel. It is checked with Discord, then stored encrypted; the app never shows it again, only its last four characters.
+3. Choose **Reset Token**, copy the token and paste it into the panel. It is checked with Discord, then stored encrypted; the app never shows it again, only its last four characters. **Show** lets you check what you pasted before saving. To use a new token later, **Replace** takes it without removing the old one first: the saved token keeps running until the new one is checked.
 4. Once it connects, the panel shows an **invite link** that asks for exactly seven permissions: View Channel, Send Messages and Read Message History to talk, Change Nickname and Manage Webhooks to look like the character, Embed Links and Attach Files to show expression pictures. Open it and add the bot to a server you manage. A bot invited before it asked for some of these can be given them by opening the link again.
 5. Back in the panel, every text channel the bot can see is listed by server. Turn a channel on, pick the character it answers as, and when it answers.
 

@@ -1,6 +1,6 @@
 # Memory, Context and Prompting
 
-> Read this on [rin.chat](https://rin.chat/guide/memory-and-prompting/), with screenshots. Generated from the guide in Rin Chat 1.1.2; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/memory-and-prompting/), with screenshots. Generated from the guide in Rin Chat 1.1.3; changes made here are overwritten by the next release.
 
 ## Memory & context
 
@@ -60,7 +60,7 @@ Shape how the model behaves, globally and per chat. The system-prompt side lives
 
 > **Tip:** The **Default** config is read-only: it's the baseline, so it can't drift. Hit **Duplicate** to get an editable copy — that's the answer to "why is everything grayed out?". The one exception is the Author's Note, which you can edit on Default too, because it's your content.
 
-**Export**, at the top of a prompt config, saves it as a file you can share, and **Import config**, under the list, adds one as a new config beside yours. The impersonation model choice stays behind, since it points at a config on your own machine.
+**Export**, at the top of a prompt config, saves it as a file you can share, and **Import config**, under the list, adds one as a new config beside yours. The impersonation model choice stays behind, since it points at a config on your own machine. Deleting a prompt config asks first, and when it is the active one, says which config new replies switch to.
 
 - **Main system prompt**: the baseline instruction the model receives. Supports `{{char}}` / `{{user}}`. *Prefer a character's own system prompt* (on by default) lets a card that ships one override this.
 - **Jailbreak**: appended *after* the chat history every turn. **Empty by default**; most modern and open-source models don't need one. Only reach for it if you're getting refusals. A card's own post-history instructions are sent first and the jailbreak after them. Turn on *Prefer a character's own post-history instructions* (off by default) and a card that ships them sends those instead of the jailbreak, as SillyTavern does; a card that writes `{{original}}` in them still gets the jailbreak, placed there.
@@ -76,7 +76,7 @@ Shape how the model behaves, globally and per chat. The system-prompt side lives
 - **Continue nudge**: appended when the **Continue** button extends the last reply.
 - **Regenerate nudge**: prepended to your directions when you Shift-click **Regenerate**, pick a quick dial, or give a group member directions. Your text follows it.
 
-**Quick dials** are the one-click buttons in that regenerate-directions box. The built-in ten are Shorter, Longer, More action, Slower, Spicier, Lighter, Funnier, Darker, More dialogue and Less repetitive. Edit them, reorder them, add your own, or bring the ten back with **Reset to defaults**, all in the **Regenerate quick prompts** card of Settings → Quick Actions. A dial with empty directions is hidden.
+**Quick dials** are the one-click buttons in that regenerate-directions box. The built-in ten are Shorter, Longer, More action, Slower, Spicier, Lighter, Funnier, Darker, More dialogue and Less repetitive. Edit them, reorder them, add your own, or bring the ten back with **Reset to defaults** (it asks first, since it replaces your whole list), all in the **Regenerate quick prompts** card of Settings → Quick Actions. A dial with empty directions is hidden.
 
 **Game Mode GM prompt** (a card on the prompt config, editable on a duplicate) is what Game Mode teaches the game master, in three layers. **Core** is the part the app's own parsers read, so it's always sent and can't be edited. **Ruleset** is how a roll is read (targets, modifiers, damage dice, rests, hp at zero) and **GM style** is how the game is run (when to roll, pacing, judging spoken words, using the campaign plan). **Load default text** puts the built-in wording in the box to edit, and **Reset to default** goes back to it. A Game Mode card can override either layer for itself; see Writing a Game Mode card.
 

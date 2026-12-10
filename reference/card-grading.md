@@ -4,9 +4,9 @@ Source: https://rin.chat/card-grading/
 
 This is the Markdown copy of the card grading rubric, for AI models and tools. Use it to check a card before it is graded; write cards with https://rin.chat/card-format.md.
 
-Cards on aicharactercards.com get a letter grade from S to F, and Rin Chat can grade a card on your own machine with the same rubric and the same scale, so its grade predicts the site's. This page publishes that rubric: what each category rewards, the hard caps, the token penalty, the user agency rule, and the reasoning behind every choice.
+Cards on aicharactercards.com get a letter grade from S to F, and Rin Chat can grade a card on your own machine with the same rules and the same scale, so its grade predicts the site's. This page publishes those rules: what counts as a serious issue, what counts as a smaller one, what earns extra credit, how the score is worked out, and the reasoning behind every choice.
 
-The grade measures one thing: whether a card is structurally sound and ready to roleplay. It is not a measure of taste, and it never scores content.
+The grade answers one question: does this card work in roleplay? It is not a measure of taste, and it never scores content.
 
 Writing a card from scratch? Start with [The AICC card format guide](https://rin.chat/card-format/)
 
@@ -16,94 +16,111 @@ Both graders read a card the way SillyTavern lays it out, as seven fields: `name
 
 Nothing else is scored. The system prompt, post-history instructions, depth prompt, lorebook, generators, regex scripts, images and metadata do not raise or lower a grade. Rin Chat shows whether a card has a system prompt, post-history instructions or a lorebook beside the grade, for information only.
 
-The judge is a language model reading the card against the rubric below. On [aicharactercards.com](https://aicharactercards.com/) that model is GLM 4.7. In Rin Chat it is the model you choose.
+The judge is a language model, and it never picks a number. It reports issues from a fixed list, and code turns that list into the score, so every point gained or lost traces back to a named issue. On [aicharactercards.com](https://aicharactercards.com/) the model is GLM 4.7. In Rin Chat it is the model you choose.
 
-## The scale
+## How a card is judged
 
-| Part | Points | Measures |
-| --- | --- | --- |
-| Field Appropriateness & Structure | 0 to 20 | Each field used for its own job. |
-| Character Coherence & Identity | 0 to 20 | One consistent character across the fields. |
-| Roleplay Utility & Immersion | 0 to 20 | Whether a user can start roleplaying right away. |
-| Creativity & Originality | 0 to 20 | A fresh, clever concept, on a card that works. |
-| Polish & Technical Clarity | 0 to 20 | Grammar, readability, formatting, information in the right place. |
-| Alternate greetings bonus | 0 to 5 | Varied, clear roleplay entry points. |
-| Token penalty | 0 or less | Permanent context that is too large. |
-| **Total** | **out of 105** | The five categories, plus the bonus, minus the penalty. |
+1. **The model names what kind of card it is:** one character, a fixed cast of several, a narrator who voices whoever the scene needs, a world to explore, or a game or tool with rules to run.
+2. **It says who the card is built for,** in one sentence: what the card delivers and to whom, for example a slow-burn story with a reluctant mentor. The card is judged against that goal, not against an ideal card. A bleak card is not marked down for being bleak, and a light comedy is not marked down for being light.
+3. **It reports only clear problems,** and only from the list below. Each finding is one sentence that names the field and quotes or points to the exact place. A finding that does not say where it is gets dropped.
+4. **Code adds what it can measure:** the length of the opening, the size of the card, the size of the text sent on every turn, and whether there is example dialogue.
+5. **Code works out the score** from the findings, as shown under [the score](https://rin.chat/card-grading/#scale).
 
-| Grade | Total | Meaning |
-| --- | --- | --- |
-| S | 90 and up | Elite: nearly flawless, immersive, usable and creatively excellent. |
-| A | 80 to 89 | Excellent: fully functional and polished, ready to roleplay out of the box. |
-| B | 60 to 79 | Good: a solid card with small structural or creative gaps. |
-| C | 40 to 59 | Average: functional but missing polish, hooks or immersion. |
-| D | 30 to 39 | Weak: incomplete or structurally flawed; needs editing to be usable. |
-| F | Below 30 | Broken: non-functional or unusable for roleplay. |
+## The issue list
 
-> **B is the Verified Creator bar** On aicharactercards.com, B or better is the grade the Verified Creator program counts. A B card works well as it is; the climb from B to A is mostly polish, greeting variety and placing every sentence in the right field.
+### Must fix: serious issues
 
-## The five categories
-
-Each category is scored by the model's judgment, with hard caps for the failures that break a card no matter how good the rest is. A cap is a ceiling: a card that hits one cannot score above it in that category.
-
-### 1. Field Appropriateness & Structure
-
-- **Earns points:** every field doing its own job. The name is only the name; the description holds looks and background; the personality holds inner traits; the scenario sets the situation; the first message opens the roleplay; the examples show back-and-forth exchanges.
-- **Loses points:** blank fields, and fields used for the wrong thing.
-- **Cap:** several fields blank or misused: under 10.
-- **Cap:** everything stuffed into one field: under 5.
-- Short is fine. A brief field that does its job is not penalized; a missing or misused one is.
-
-### 2. Character Coherence & Identity
-
-- **Earns points:** the fields describe one person. Looks, traits, history and voice agree with each other, and the greeting sounds like the character the other fields describe.
-- **Loses points:** contradictions between fields, a voice in the greeting that the personality does not support.
-- **Cap:** missing scenario or first message: at most 8.
-
-### 3. Roleplay Utility & Immersion
-
-- **Earns points:** a user can start playing immediately. The first message or the alternate greetings establish context, tone, setting or relationship, and leave the user something to respond to.
-- **Loses points:** a greeting that could open any card, missing key fields, and writing for the user (see [user agency](https://rin.chat/card-grading/#agency)).
-- **Cap:** generic greetings or missing key fields: under 10.
-
-### 4. Creativity & Originality
-
-- **Earns points:** a concept that is unique or clever, with specific details that only this character has.
-- **Loses points:** stock archetypes with nothing added. Creativity is rewarded only when structure and immersion are solid, so a brilliant idea in a broken card still scores low here.
-- **Deduction:** 5 points if the character is named Elara.
-
-### 5. Polish & Technical Clarity
-
-- **Earns points:** clean grammar, readable text, consistent formatting.
-- **Loses points:** typos, walls of text, inconsistent markup, and information placed in the wrong field.
-- **Cap:** misplaced information: under 12.
-
-### Bonus: alternate greetings
-
-Up to 5 extra points when the alternate greetings give clear, varied entry points into roleplay: different situations, moods or stages of the relationship. A card with no alternate greetings gets no bonus, and loses nothing for it.
-
-## The token penalty
-
-Permanent tokens are the card text sent to the model on every turn of a chat: name, description, personality and scenario, as the grader sees them. Because a native card is folded first, appearance, behavior rules, speech style and background all count toward this figure. The greetings and example dialogue do not.
-
-Rin Chat measures the card itself and applies the penalty in code:
-
-| Measured (estimated tokens) | Penalty |
+| Issue | What it means |
 | --- | --- |
-| Permanent tokens over 2,500 | -3 |
-| Permanent tokens over 4,000 | -5 (instead of -3) |
-| Permanent tokens over 6,000 | -8 (instead of -5) |
-| Description alone over 1,500 | -1 more |
-| First message over 1,200 | -1 more |
-| Largest possible penalty | -10 |
+| Nothing to play from | For one character: no personality, look or voice. For a cast: the characters are not told apart. For a narrator: no setting, premise or voice. For a world: no places, rules or factions. For a game: no rules or loop to run. |
+| The opening cannot start a roleplay | The first message is empty or a few words, is meta text or instructions to the user, or is a backstory or summary with no present scene. Code also flags any first message under about 12 tokens. |
+| Speaks for the user | The greetings heavily decide what the user does, says or feels. See [user agency](https://rin.chat/card-grading/#agency). |
+| Too thin | The card as a whole has too little to play from. Code also flags a card under about 130 tokens across description, personality, scenario and first message. One short or empty field never counts on its own. |
+| Stuffed | Everything crammed into one field in a way that hurts use, such as the opening message written inside the description. |
+| Incoherent | The character or premise contradicts itself across fields. |
+| No example dialogue | Measured by code. Applies to character, cast and narrator cards; a world or game card does not need examples. |
+| Bloated | Measured by code: the description, personality and scenario together come to more than about 6,000 tokens. |
 
-On aicharactercards.com the token penalty is left to the grading model. The rubric has a place for it but sets no tiers, so whether a long card is penalized, and by how much, is the model's call there. Staying under the tiers above is the safest way to avoid it on both.
+An opening that puts the character in a present scene, even with a single line, is never the serious version. If the scene gives the user nothing to answer, that is a generic opening, a smaller issue. On a game card, a weak opening is always the smaller issue.
+
+### Worth improving: smaller issues
+
+| Issue | What it means |
+| --- | --- |
+| Typos | Spelling or grammar errors. Costs more when they recur throughout the card. |
+| Broken formatting | Broken roleplay markdown, such as an unclosed `*` or mixed action and dialogue marks. |
+| Misplaced | Information clearly in the wrong field. |
+| No `<START>` tags | Example dialogue exists but its exchanges are not separated with `<START>`. |
+| Generic opening | The opening is in a scene but gives the user nothing specific to answer, or the situation could open any card. |
+| Mild user agency | One or two small moments of acting for the user. Not counted when the heavy version is already reported. |
+| Weak examples | Example dialogue that does not show the voice: one line, narration only, or acting for the user. |
+| Long | Measured by code: the description, personality and scenario together come to between about 3,000 and 6,000 tokens. |
+
+### What works: extra credit
+
+| Strength | Up to | What earns it |
+| --- | --- | --- |
+| Varied greetings | 6 | Alternate greetings that open genuinely different situations. |
+| Strong examples | 5 | Example dialogue that teaches the character's voice and reactions. |
+| Real choices | 4 | Hooks and choices for the user that change where the story goes. |
+| Fresh concept | 3 | A concept or angle that genuinely stands out. Most cards get none. |
+
+### Never marked down
+
+- Whitespace, blank lines or indentation.
+- The choice of format, whether prose, W++, PList or lists, as long as it is readable and consistent.
+- The point of view or tense of the opening, unless it acts for the user.
+- Content rating, themes or ethics.
+- An empty personality or scenario field when that information lives in another field.
+- Having no alternate greetings.
+- Length, except through the measured rules above.
+
+## The score
+
+The score is out of 100. The number of serious issues sets the letter's range; smaller issues and extra credit move the score inside it. An opening that cannot start a roleplay, or a card with nothing to play from, counts as two serious issues, because the card cannot start at all.
+
+| Serious issues | Score | Letter |
+| --- | --- | --- |
+| None | 85, minus smaller issues, plus extra credit; never below 80 | A, or S at 90 and up |
+| One | 79, minus smaller issues; extra credit can win back points lost but not pass 79; never below 60 | B |
+| Two | 59, minus smaller issues, the same way; never below 30 | C or D |
+| Three | 29 at most | F |
+| Four or more | The ceiling drops 5 points for each one past three | F |
+
+- Each smaller issue costs 2 points; typos that recur throughout cost 3. Each kind counts once, however many times it appears.
+- Extra credit adds at most 16 points in all.
+- So a card with no serious issues is an A, each serious one drops a letter, and only a clean card can reach S, by earning more extra credit than its smaller issues cost.
+
+| Grade | Score | Meaning |
+| --- | --- | --- |
+| S | 90 and up | Follows every convention and adds something extra: varied greetings, strong examples, a fresh concept or real choices. |
+| A | 80 to 89 | Follows the conventions with no serious issues. Ready to play. |
+| B | 60 to 79 | One serious issue, often missing example dialogue or a thin card. Usually still plays fine. |
+| C | 40 to 59 | Two serious issues, or an opening that does not start a scene. |
+| D | 30 to 39 | Two serious issues plus several smaller ones. |
+| F | Below 30 | Three or more serious issues. Expect to fix it before playing. |
+
+> **B is the Verified Creator bar** On aicharactercards.com, B or better is the grade the Verified Creator program counts. A B card has at most one serious issue and usually plays fine; fixing that issue is what lifts it to A.
+
+## Card size
+
+Permanent tokens are the card text sent to the model on every turn of a chat: the description, personality and scenario, as the grader sees them. Because a native card is folded first, appearance, behavior rules, speech style and background all count toward this figure. The greetings and example dialogue do not.
+
+| Measured (estimated tokens) | Result |
+| --- | --- |
+| Permanent text up to about 3,000 | Nothing |
+| Permanent text over about 3,000, up to 6,000 | A smaller issue (Long) |
+| Permanent text over about 6,000 | A serious issue (Bloated) |
+| First message under about 12 | A serious issue: the opening cannot start a roleplay |
+| Description, personality, scenario and first message together under about 130 | A serious issue: too thin |
+
+Both graders measure these in code, the same way, so the model never judges length. The estimate counts about four characters of English text per token, and one per Chinese, Japanese or Korean character.
 
 ## User agency (puppeteering)
 
-A card puppeteers when it writes the user's part for them. Both graders judge this in the first message and the alternate greetings only. Example dialogue is exempt, because it writes `{{user}}` turns by design. `{{user}}`, second-person 'you' and the user's persona all count as the same person.
+A card puppeteers when it writes the user's part for them. Both graders judge this in the first message and the alternate greetings only. Example dialogue is exempt from this rule, because it writes `{{user}}` turns by design, though examples that act for the user can still count as weak examples. `{{user}}`, second-person 'you' and the user's persona all count as the same person.
 
-The test is grammatical: who performs the action or has the feeling? When the user is the **subject** acting, speaking, deciding, thinking or feeling, that is puppeteering. When the user is the **object** of someone else's action, is being placed in the scene, or is told what they see or hear, it is not. When in doubt, the verdict is no puppeteering, and a penalty needs a quote in which the user is the one acting or feeling.
+The test is grammatical: who performs the action or has the feeling? When the user is the **subject** acting, speaking, deciding, thinking or feeling, that is puppeteering. When the user is the **object** of someone else's action, is being placed in the scene, or is told what they see or hear, it is not. When in doubt, the verdict is no puppeteering.
 
 **Counts as puppeteering:**
 
@@ -123,22 +140,28 @@ The test is grammatical: who performs the action or has the feeling? When the us
 > "You hear music drifting from upstairs."
 > "What do you think?" she asks.
 
-| Verdict | What it looks like | Penalty (Roleplay Utility & Immersion) |
+| Verdict | What it looks like | Counts as |
 | --- | --- | --- |
-| Minor | One or two small instances, such as a single emotional reaction ('you blush'). | 2 to 4 points off. |
-| Heavy | Speaks for the user, makes their decisions, or recurs across several greetings. | Capped at 10. |
-
-Rin Chat enforces this in code: any heavy verdict, or minor verdicts in two or more greetings, caps the category at 10, and a single minor verdict caps it at 18. It also checks the quoted evidence, and drops a verdict whose quote only shows the user as the object of an action or in an opening frame. On aicharactercards.com the same rule is applied by the grading model, for grades made from November 14, 2026 on; earlier grades were not re-run under it.
+| Mild | One or two small instances, such as a single emotional reaction ('you blush'). | A smaller issue |
+| Heavy | The greetings heavily decide the user's actions, words or feelings. | A serious issue |
 
 ## Why the rubric works this way
 
-### Structure is weighted equally with creativity
+### Issues, not category scores
 
-A model performs a character from the text it is given. If looks, traits and rules are tangled together, it has to guess which sentence is which, and it guesses differently from reply to reply. A well-structured card is one the model can read consistently, which is what makes the character feel the same on turn fifty as on turn one. An original idea that the model cannot read reliably does not survive a long chat, so structure and originality carry the same weight.
+Asking a model for a number out of 20 invites drift: the same card lands a few points apart from run to run, and nobody can say where the points went. Asking it for named problems, each pointing at a place in the card, gives a result you can check and act on. Code then does the arithmetic the same way every time.
 
-### Brevity is not penalized, misplacement is
+### Judged against its own goal
 
-A short field costs nothing if it does its job, and a lean card leaves more room in the context for the actual conversation. Misplaced text does real harm: a backstory in the personality field reads as a trait, a rule in the description reads as flavor, and a description in the greeting gets copied into every reply. The rubric rewards the right text in the right place, not more text.
+A grim survival card and a light comedy succeed at different things. Naming who a card is built for first keeps the grader from marking a card down for being what its author meant it to be.
+
+### Serious issues set the letter
+
+A card that cannot start, has nothing to play from, or writes the user's part fails in play no matter how polished the rest is. Letting a serious issue cost a whole letter means good prose cannot average its way past a broken card. Smaller issues and extra credit only move a card within its letter, and an opening that cannot start counts double because nothing else on the card matters until it does.
+
+### Format and brevity are free
+
+W++, PList and plain prose all work, and a short field that does its job costs nothing. A lean card leaves more room in the context for the conversation itself. What does harm is information in the wrong place: a backstory in the personality reads as a trait, and an opening inside the description gets copied into replies.
 
 ### The grade is content-neutral
 
@@ -148,46 +171,36 @@ SFW or NSFW, gentle or dark, ethical or not: none of it is scored. A grade answe
 
 The opening message is the first and most direct example of a reply that the model sees, and models imitate it. A greeting that writes what the user does or feels teaches the model that writing the user's turn is part of the job, and it will keep doing it. That takes the one thing roleplay depends on away from the user. Scene-setting stays allowed because placing the user somewhere is how an opening works.
 
-### Tokens matter
+### Example dialogue matters
 
-Permanent text is paid for on every single reply, for the whole length of the chat. A bloated card fills context that the conversation needs, so the chat forgets its own history sooner. It also dilutes the card itself: when a few key traits sit among thousands of words of detail, the model gives each one less weight. The penalty pushes situational detail into a lorebook, where it costs tokens only when the scene needs it.
+Examples are how a model learns how a character talks and reacts. Without them it falls back on a generic voice. That is why missing examples are a serious issue for characters, casts and narrators, and why strong ones earn extra credit.
 
-### Alternate greetings earn a bonus
+### Size matters
 
-Varied greetings make one card replayable: different openings, different moods, different points in a relationship. Each one is also another demonstration of the character's voice in action. Because they cost nothing on later turns, more good greetings is an improvement with no downside, so they add points rather than being required.
+Permanent text is paid for on every reply, for the whole length of the chat. A bloated card fills context that the conversation needs, so the chat forgets its own history sooner, and a few key traits buried among thousands of words get less weight. The limits are generous on purpose: a large card is a smaller issue, and only a very large one is serious. Situational detail belongs in a lorebook, where it costs tokens only when the scene needs it.
 
-### The Elara deduction
+### Extra credit only for what adds play
 
-Elara is overused in the community. It is a name models tend to default to when asked to invent a character, so on a card it often signals a name nobody chose. The deduction is small and specific: it nudges authors toward a name they chose rather than one a model defaulted to.
-
-### Caps exist
-
-Without caps, a card with brilliant prose and no first message could still average its way to a good grade, and a user would download it and find it does not start. Caps make sure a structural failure shows in the letter. A strong category cannot hide a broken card.
+Varied greetings make one card replayable, strong examples teach the voice, and real choices give the user a hand in the story. None of these are required, so leaving them out costs nothing, but a card that does them well is better to play, and S is reserved for that.
 
 ## Where the two graders differ
 
-Rin Chat uses the site's rubric and scale, so its grade predicts the site's. The difference is that Rin Chat measures what code can measure and enforces the caps itself, while the site leaves every rule to the grading model.
+Rin Chat uses the site's grader rule for rule: the same issue list, the same measurements and the same arithmetic. The differences are in which model judges and what you get around the grade.
 
 |  | aicharactercards.com | Rin Chat |
 | --- | --- | --- |
-| Grading model | GLM 4.7 | The model you pick in Settings, Card Forge, Card grading |
-| Blank fields and one-field stuffing caps | Applied by the model | Measured and enforced in code |
-| Missing scenario or first message (coherence at most 8) | Applied by the model | Enforced in code |
-| Missing first message or description | Applied by the model (utility under 10) | Enforced in code (utility at most 9) |
-| Misused fields, misplaced information, generic greetings | Judged by the model | Judged by the model |
-| Elara deduction | Applied by the model | Applied in code |
-| Token penalty | Left to the model, no tiers | Code tiers, shown above |
-| Bonus with no alternate greetings | Up to the model | Always 0 |
-| Puppeteering | Greetings only, subject versus object test, applied by the model | Same rule; evidence checked in code; two minor verdicts count as heavy; one minor caps utility at 18 |
-| Personality notes in the description | The field guide asks the description to avoid in-depth personality | Some personality in the description is not treated as a fault on its own |
-| What you get back | A total and one paragraph of feedback | Per-category notes, specific findings with suggested fixes, and a verdict for each greeting |
+| Grading model | GLM 4.7 | The model you pick in Settings, Card Forge, Card grading; a note says so when it is not GLM 4.7 |
+| Issue list, measurements and score | As described on this page | The same |
+| What you see | Who the card is built for, then Must fix, Worth improving and What works, each a one-sentence note, and a short paragraph | The same lists, each finding with a Fix that rewrites the field it points at, or asks in the chat when it covers the whole card |
+| Free checks | None | The Grade button shows what code can measure without calling a model, plus a note when the same passage is pasted into several fields; that note is never scored |
+| Grades kept | Saved with the card | Kept only while the app is open |
 
 ## Limits of a grade
 
-- **It is model-judged.** Different models grade differently, and the same model can score the same card differently on two runs. A grade from another model in Rin Chat is a prediction of the site's GLM 4.7 grade, not a copy of it.
-- **Rin Chat's grade is steadier,** because its main caps, the Elara deduction and the token penalty come from code rather than from the model's reading. A card that breaks one of those rules lands under its cap every time, whichever model grades it.
-- **It measures structure and roleplay readiness,** not whether you will like the character. A B card you love is still a card you love.
-- **Writing to the rubric reads flat.** A card tuned to tick boxes, with every field filled in by formula, tends to lose the voice that makes people want to talk to it. Write for play first; the rubric mostly rewards what good play needs anyway.
+- **It is model-judged.** The score is worked out in code, but which issues get reported is the model's call. Different models report differently, and the same model can report differently on two runs. A grade from another model in Rin Chat is a prediction of the site's GLM 4.7 grade, not a copy of it.
+- **The measured rules are steady.** A first message that is too short, a card that is too thin, oversized permanent text or missing examples are found by code, so they show up every time, whichever model grades.
+- **It measures whether a card works in roleplay,** not whether you will like the character. A B card you love is still a card you love.
+- **Writing to the rubric reads flat.** A card tuned to tick boxes tends to lose the voice that makes people want to talk to it. Write for play first; the rubric mostly rewards what good play needs anyway.
 
 ### Getting a grade
 
@@ -196,12 +209,11 @@ Rin Chat uses the site's rubric and scale, so its grade predicts the site's. The
 
 ## How to raise your grade
 
-- Fill the core fields: description, personality, scenario, a first message and at least one example exchange. Blank fields trigger the hardest caps.
-- Put each sentence where it belongs: looks in appearance or description, traits in personality, the situation in the scenario. In an AICC card, the separate fields do this sorting for you.
-- Make the first message a specific scene that shows the character's voice and leaves the user an opening.
+- Write a first message that puts the character in a present scene and gives the user something specific to answer.
+- Add example dialogue that shows how the character talks and reacts, with each exchange starting with `<START>`.
+- Give the model enough to play from: who the character is, how they act and talk, and the situation. Any format works.
 - Read every greeting for the user as the subject. Rewrite any line where they act, speak, decide or feel.
-- Add two or more alternate greetings, each a different situation.
-- Keep permanent text under about 2,500 tokens. Move places, factions and side characters into lorebook entries.
-- Give the character a specific, chosen name and at least one detail no other card has.
-- Proofread, and keep formatting consistent between the greetings and the examples.
+- Put each piece of information in the field it belongs in, and make sure the fields agree with each other.
+- Keep the description, personality and scenario under about 3,000 tokens together. Move places, factions and side characters into lorebook entries.
+- For S: add alternate greetings that open different situations, give the user real choices, and proofread.
 - Grade it in Rin Chat, fix the findings it lists, and grade again.
