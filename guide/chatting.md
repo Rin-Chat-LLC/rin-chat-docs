@@ -1,6 +1,6 @@
 # Chatting in Rin Chat: Swipes, Personas and Direct Chat
 
-> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.1.3; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.1.4; changes made here are overwritten by the next release.
 
 ## Chatting: the essentials
 
@@ -10,7 +10,7 @@ You can keep typing while a reply streams; only *sending* waits for it to finish
 
 The **📓 Notes** button in the chat topbar opens a scratchpad that belongs to this chat — your own notes, never sent to the model. They save as you type; if a save fails, the panel says your notes couldn't be saved (the bell keeps it too), and if they can't be loaded it says so and changes nothing.
 
-**Attachments** (📎 beside the message box): **images** go to the model as real vision input (downscaled automatically; needs a vision-capable model — with a text-only one the app resends the turn without images and tells you). **Documents** — pdf, docx, odt, epub — are converted to text on your machine, and plain text files (md, txt, json, csv, code…) attach directly. Attachments stay on their message, are re-sent with the history every turn, and file contents can't trigger macros or generators. The same paperclip lives in Direct Chat and the Card Forge.
+**Attachments** (📎 beside the message box): **images** go to the model as real vision input (downscaled automatically; needs a vision-capable model — with a text-only one the app resends the turn without images and tells you). **Documents** — pdf, docx, odt, epub — are converted to text on your machine, and plain text files (md, txt, json, csv, code…) attach directly. Attachments stay on their message, are re-sent with the history every turn, and file contents can't trigger macros or generators. You can also drag files from your file manager onto the message box. The same paperclip lives in Direct Chat and the Card Forge.
 
 [Screenshot] Hovering a message reveals its actions — **copy**, **edit**, **exclude from context**, **pin**, **bookmark**, **branch**, **delete**. The header carries the message number (`#7`) and the icon for what the model can see.
 

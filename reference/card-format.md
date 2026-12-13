@@ -16,7 +16,7 @@ This is the Markdown copy of the AICC card format guide, for AI models and tools
 
 AICC (exported as `AICC-Chat`) is the native character card format of Rin Chat. It is also the format aicharactercards.com publishes cards in. Where a SillyTavern card keeps a character in a few large text fields, an AICC card gives each part of the character its own field: what they look like, who they are, the rules they keep, how they talk, where they come from and where the story is set.
 
-This guide walks through every field in the order an export writes them, explains how each one reaches the model, and makes the case for writing cards this way. It ends with a complete example card, a reference table and a compatibility chart.
+This guide walks through every field in the order an export writes them, explains how each one reaches the model, and makes the case for writing cards this way. It ends with a complete example card, a reference table, a compatibility chart and the layout of a `.aicc` bundle.
 
 Using an AI to write cards? Give it [card-format.md](https://rin.chat/card-format.md), a Markdown copy of this guide with rules for models at the top. Every file for AI models is listed under [For AI Agents](https://rin.chat/llms).
 
@@ -448,7 +448,7 @@ Nothing in `metadata` is sent to the chat model except through features that say
 
 `assets` holds Character Card V3 asset objects: `{ "type", "uri", "name", "ext" }`, with an optional `description`. Rin Chat uses `icon` (the card art), `emotion` (expression sprites named after a feeling, such as `joy`), `x_gallery` (pictures a reply can show; the `description` says what each one shows), `background` and `x_voice` (a voice reference clip).
 
-Images you add in the app live in its own store, so they travel only inside a bundle (`.aicc` or `.charx`). Rin Chat reads and writes bundles of up to 250 MB; aicharactercards.com accepts bundles of up to 25 MB. A single JSON or PNG file carries text only (and the PNG carries the art). An `https://` asset entry is kept in every format, and Rin Chat offers a button to save those images into the card. `doc_styles`, an optional list of styles for Rin Chat's document blocks, travels the same way as the rest of `data`. So does `chat_style`, an optional `{ css }` object of up to 65,536 characters that restyles the card's chat window in Rin Chat; the fonts it uses are `assets` entries of type `x_font`, so they travel only inside a bundle.
+Images you add in the app live in its own store, so they travel only inside a bundle (`.aicc` or `.charx`; see [Bundles](https://rin.chat/card-format/#bundles)). Rin Chat reads and writes bundles of up to 250 MB; aicharactercards.com accepts bundles of up to 25 MB. A single JSON or PNG file carries text only (and the PNG carries the art). An `https://` asset entry is kept in every format, and Rin Chat offers a button to save those images into the card. `doc_styles`, an optional list of styles for Rin Chat's document blocks, travels the same way as the rest of `data`. So does `chat_style`, an optional `{ css }` object of up to 65,536 characters that restyles the card's chat window in Rin Chat; the fonts it uses are `assets` entries of type `x_font`, so they travel only inside a bundle.
 
 ## What the model sees, and what it costs
 
@@ -821,8 +821,8 @@ Paths are relative to `data` unless they start with the envelope. Missing fields
 | Expressions, pictures, backgrounds, voice clip | No | No | Yes | Yes | No |
 
 - **Native JSON and PNG** carry the whole card. The PNG holds the same JSON inside the image. A native PNG is not a SillyTavern card; for SillyTavern, use the SillyTavern export.
-- **Bundles** (`.aicc`) hold the native card plus its images and voice clip, and can include shared lorebooks the card uses.
-- **.charx** is a one-card bundle that also carries a Character Card V3 copy (`card.json`), which other apps that read CharX use. Rin Chat reads the native copy.
+- **Bundles** (`.aicc`) hold the native card plus its images, sounds and voice clip, and can include shared lorebooks, document styles, generators and several cards. The [bundle section](https://rin.chat/card-format/#bundles) documents the layout.
+- **.charx** is RisuAI's CharX: a ZIP with a Character Card V3 `card.json` and its files. Rin Chat reads CharX files, and a one-card `.aicc` bundle uses the same layout, so it also carries a V3 copy for apps that read CharX. Rin Chat itself reads the native copy.
 - **Chats, variables, private notes, folders, favorites and your settings** are never part of a card export.
 
 ### How the SillyTavern export folds fields
@@ -853,3 +853,91 @@ Patterns: calls {{user}} 'passenger' until she trusts them, ..."
 ```
 
 Folding is one-way: importing that file back gives a card with the merged text in the flat fields, and the separate fields start empty. Rin Chat's AI Restructure can split the text back out, and the fields you never folded (generators, the display name, image prefixes) are best kept by exporting in the native format alongside the SillyTavern copy.
+
+## Bundles (.aicc)
+
+A `.aicc` bundle is a ZIP file holding one or more AICC cards plus everything that travels with them: card art, expression sprites, gallery pictures, backgrounds, sounds, fonts, a voice clip, shared lorebooks, document styles and generators. This is format version 1. Rin Chat reads and writes bundles of up to 250 MB; aicharactercards.com accepts bundles of up to 25 MB. Chats, variables, private notes, folders, favorites and settings are never put in a bundle.
+
+**Inside a bundle**
+
+```
+manifest.json                            what the bundle is and holds
+cards/<slug>/aicc.json                   the native AICC card (lossless)
+cards/<slug>/card.json                   the same card as Character Card V3
+card.json                                one-card bundles only: a copy of the V3 form
+assets/<type>/<kind>/<name>.<ext>        a one-card bundle's files
+assets/<type>/<kind>/<slug>/<name>.<ext> a multi-card bundle's files, per card
+lorebooks/<slug>.json                    shared lorebooks (SillyTavern World Info JSON)
+doc-styles/<name>.json                   document styles
+generators/<slug>.json                   generators
+```
+
+- **Slugs** are lowercase ASCII: the card's name with every run of other characters turned into `-`, at most 40 characters, with `-2`, `-3` added on a clash. Every entry name in the ZIP is ASCII, as the CharX spec requires.
+- **`<type>`** is the Character Card V3 asset type, and **`<kind>`** its media folder. Rin Chat writes `images` for pictures, `audio` for `wav`, `mp3`, `ogg`, `flac`, `m4a` and `opus`, and `fonts` for `woff`, `woff2`, `ttf` and `otf`. It reads any of `images`, `audio`, `video`, `l2d`, `3d`, `ai`, `fonts`, `code` and `other`.
+- **`<name>`** is the asset's name: the file name without its extension. A second file of the same type and name gets `-2` added.
+- Files a reader does not recognize are kept, so a re-export never strips someone else's data.
+
+### One card, several, or none
+
+- **One card** (`"kind": "card"`): assets sit directly in `assets/<type>/<kind>/`, the art is `assets/icon/images/main.<ext>`, and a root `card.json` holds a copy of the card's V3 form. That makes the file CharX-shaped. Rin Chat still always names it `.aicc`.
+- **Several cards** (`"kind": "collection"`): each card's files sit under its slug, `assets/<type>/<kind>/<slug>/`, and there is no root `card.json`, since CharX has no place for more than one character. Rin Chat imports a collection into a new library folder named after the bundle.
+- **No cards** (`"kind": "collection"`, `"cards": []`): only lorebooks, generators or styles, at least one of them.
+
+### manifest.json
+
+**manifest.json**
+
+```json
+{
+  "aicc_bundle": 1,
+  "kind": "card",
+  "name": "Rin's Arcade",
+  "created": "2026-12-11T20:15:00.000Z",
+  "app": { "name": "Rin Chat", "version": "1.1.4" },
+  "cards": [
+    { "slug": "rin", "id": "...", "name": "Rin", "creator": "Route404", "version": "1.2", "primary": true }
+  ],
+  "lorebooks": [{ "slug": "forge-lore", "name": "Forge Lore" }],
+  "docStyles": ["paper-noir"],
+  "generators": ["patrons"],
+  "notes": "Optional description of the bundle.",
+  "integrity": { "alg": "sha256", "files": { "cards/rin/aicc.json": "<sha256 hex>" } }
+}
+```
+
+- `aicc_bundle` is the format version. A ZIP with it is a `.aicc` bundle; one without it is read as a CharX or a sprite pack.
+- `primary` marks the main card: the first one listed, the one mirrored to the root `card.json`, and the one whose creator notes a collection shows after import. `creator` and `version` are copied from the card so a listing can show them without opening it.
+- `integrity` is optional: the sha256 of every file's bytes except `manifest.json`, so a reader can tell whether the files are exactly what the app wrote. It hashes file contents, never the ZIP container. A bundle without it is normal.
+
+### How an asset's file is found
+
+**Rin Chat finds a card's files by their path in the ZIP, not by the `uri` in the card.** On import, every file under `assets/` becomes one of the card's assets: its type is the folder after `assets/`, its name is the file name without the extension, and in a multi-card bundle the `<slug>` folder says which card it belongs to. Each file is stored in the app's own image store and the card gets a fresh asset entry pointing at it. The card art is the `icon` named `main`.
+
+- In `cards/<slug>/card.json` (V3) and the root `card.json`, each bundled file is listed in `data.assets` the V3 way, so other apps can find it: `{ "type": "emotion", "name": "joy", "ext": "webp", "uri": "embeded://assets/emotion/images/joy.webp" }`. `embeded://` is the V3 spec's spelling, with one `d`, and the path after it is the entry's path in the ZIP.
+- In `cards/<slug>/aicc.json`, `data.assets` may still hold the exporting machine's `rinchat-asset://` URIs. They mean nothing on another machine: importers drop them and use the files. An entry's `description` (what a gallery picture shows) is kept, matched by type and name.
+- `https://` asset entries are kept as they are.
+- To write a bundle by hand or from a tool: put each file at its path, list it in `card.json` with an `embeded://` URI, and leave asset URIs out of `aicc.json`.
+
+**Expression outfits.** In a bundle with an AICC manifest, one folder deeper is an outfit: `assets/emotion/images/swimsuit/joy.webp` is the expression `joy` of the outfit `swimsuit` (named `swimsuit/joy`), and `assets/emotion/images/rin/swimsuit/joy.webp` is the same for the card `rin` in a multi-card bundle. In a plain CharX the extra folder is just a folder.
+
+| Asset type | What it is | Folder |
+| --- | --- | --- |
+| `icon` | The card art, named `main` | `assets/icon/images/` |
+| `emotion` | Expression sprites, named for the feeling (`joy`, `angry`) | `assets/emotion/images/` |
+| `x_gallery` | Pictures a reply can show; `description` says what each one shows | `assets/x_gallery/images/` |
+| `background` | Chat backgrounds | `assets/background/images/` |
+| `x_audio` | Ambience and sound effects | `assets/x_audio/audio/` |
+| `x_voice` | A voice reference clip | `assets/x_voice/audio/` |
+| `x_font` | Fonts the card's `chat_style` uses | `assets/x_font/fonts/` |
+
+### Lorebooks, styles and generators
+
+- `lorebooks/<slug>.json`: shared lorebooks in SillyTavern World Info JSON. A card's own lorebook is inside the card, not here. On import, a lorebook whose name matches one of yours with different content is never overwritten without asking.
+- `doc-styles/<name>.json`: a document style, `{ "name", "frame", "line", "css" }` plus optional `use` and `sample`. Older bundles held `doc-styles/<name>.css`, which is still read.
+- `generators/<slug>.json`: a generator as Rin Chat stores it. Its `id` is its identity: one already in the library with the same `id` is not added again.
+
+### Other ZIP files Rin Chat reads
+
+- **CharX** (no manifest, a root `card.json`): one card, with every file under `assets/` attached to it by path.
+- **SillyTavern sprite pack** (only images, such as `joy.png`; a folder is an outfit): attached to a card you pick.
+- **Backyard AI archive** (`.byaf`).

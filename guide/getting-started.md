@@ -1,6 +1,6 @@
 # Getting Started with Rin Chat
 
-> Read this on [rin.chat](https://rin.chat/guide/getting-started/), with screenshots. Generated from the guide in Rin Chat 1.1.3; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/getting-started/), with screenshots. Generated from the guide in Rin Chat 1.1.4; changes made here are overwritten by the next release.
 
 ## Getting started
 
@@ -69,7 +69,7 @@ Rin Chat checks for a new version once when it starts, and shows a strip at the 
 - `Enter` send · `Shift`+`Enter` newline. Flip this in Settings → Chat Display and `Ctrl`+`Enter` sends instead.
 - `Ctrl`+`Shift`+`Enter` send with directions for the reply (the same as Shift-clicking Send).
 - `Ctrl`+`I` italics · `Ctrl`+`B` bold · `Ctrl`+`Q` quotes · `Ctrl`+`E` inline code — they wrap whatever is selected, in the message box, a message editor, or the full-screen editor. Change them, or add your own wrappers, in the **Text formatting shortcuts** card of Settings → Shortcuts; they're in the right-click menu too, and a wrapper with no key is menu-only.
-- Type `/` for slash commands, `{{` for macros, `[` for tags. `↑`/`↓` to move, `Tab` or `Enter` to accept, `Esc` to dismiss.
+- Type `/` for slash commands, `{{` for macros, `[` for tags, and a colon with two letters for emoji by their Discord codes (`:smile`; a whole `:fire:` turns into the emoji). `↑`/`↓` to move, `Tab` or `Enter` to accept, `Esc` to dismiss.
 - `Ctrl`+`Shift`+`V` opens the clipboard-history picker (arrows + `Enter` to pick), a reliable alternative to Windows' `Win`+`V`, which doesn't paste into the app on some PCs. It's also *Paste from history* in the right-click menu. Rebind it, or switch the built-in picker off, in the **Clipboard history** card of Settings → Shortcuts.
 - `Ctrl`+`Enter` confirms the Regenerate / Continue / Impersonate directions boxes.
 - The **function keys** jump to a screen from anywhere. Out of the box: `F1` Guide, `F2` Settings (again to close), `F3` the Library's Characters, `F4` its Lorebooks, `F5` its Generators, `F12` sign out (locks the vault). In Settings → Shortcuts → Function keys you can move each one to another key or combination, switch any of them off, or turn the whole row off. Desktop only.

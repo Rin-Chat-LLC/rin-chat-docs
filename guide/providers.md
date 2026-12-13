@@ -1,6 +1,6 @@
 # Providers, API Keys and Local Models (LM Studio, Ollama)
 
-> Read this on [rin.chat](https://rin.chat/guide/providers/), with screenshots. Generated from the guide in Rin Chat 1.1.3; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/providers/), with screenshots. Generated from the guide in Rin Chat 1.1.4; changes made here are overwritten by the next release.
 
 ## Providers & the LLM API
 
@@ -24,6 +24,7 @@ A **provider** is the AI that writes the replies. Rin Chat doesn't ship a model 
 - **Z.AI**: the same, and it has three models that are free to use. See *Free models on Z.AI* at the end of this section.
 - **NovelAI**: pick the preset and paste the **Persistent API Token** from NovelAI's Account settings. The model list offers `glm-4-6` (GLM 4.6) and `xialong-v1` (Xialong, a GLM 4.6 finetune that needs an **Opus** subscription). Only temperature (up to 1.25), Top P and Top K are sent; NovelAI has no other samplers here.
 - **Mordiem**: pick the preset and paste a key from mordiem.com/keys (sign up at mordiem.com/sign-up). A new config starts on `auto`, which sends each message to the cheapest model that can answer it; `auto:cheap` and `auto:best` lean either way, and the model list has the rest of Mordiem's models.
+- **A model server on your Android phone** (an app that runs a model and offers an OpenAI-compatible server, such as llama.cpp's `llama-server` in Termux): use the address it shows, such as `http://127.0.0.1:8080/v1`, no key. Android stops an app it thinks is idle, and then every request fails: turn off battery optimization for the server app, or keep it running in the foreground with its notification showing. A computer on the same Wi-Fi works too, at its address (`http://192.168.1.20:1234/v1`), once its server is set to listen on the network.
 
 **The Local app card.** When a provider is LM Studio, Ollama or KoboldCpp (picked as its Type, or a custom URL on that app's usual port), its page in Settings → LLM Providers gets a **Local app** card that checks this computer and shows whether the app is installed and running. From there:
 
@@ -68,7 +69,7 @@ The preset only prefills the URL — every field stays editable, so a non-standa
 - **"Don't think" tag** and **Also send `chat_template_kwargs`**: two more off-switches, for models that ignore `reasoning_effort` (see the tip in Prompting & steering).
 - **Thinking prefix / suffix**: the markers used to split thinking out, default `<think>` / `</think>`. Leave the suffix blank and the block is treated as never-closing, which also stops the message editor splitting it into its own box.
 
-**Learned fixes** get their own card right after the Reasoning section once a model has rejected something. Reasoning rows show the tier a model turned out to accept (or "no reasoning fields sent"); prompt-shape rows list models whose chat template only takes one system message (the app merges them there). The current config's model is listed first and marked, the rest fold away. **Clear** forgets it, and the next request tries your setting again — do that if a gateway changed upstream and the entry has gone stale. These are learned *per model* and shared by every config using that model, so one config's discovery spares the others the same rejected call.
+**Learned fixes** get their own card right after the Reasoning section once a model has rejected something. Reasoning rows show the tier a model turned out to accept (or "no reasoning fields sent"); prompt-shape rows list models whose chat template only takes one system message, or insists on user and assistant taking turns (the app merges and reorders the messages there). The current config's model is listed first and marked, the rest fold away. **Clear** forgets it, and the next request tries your setting again — do that if a gateway changed upstream and the entry has gone stale. These are learned *per model* and shared by every config using that model, so one config's discovery spares the others the same rejected call.
 
 > **Tip:** Keys are stored **encrypted in your vault** and redacted in the debug log and Session Info, so sharing a log never leaks them.
 
