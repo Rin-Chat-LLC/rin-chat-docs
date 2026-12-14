@@ -1,6 +1,6 @@
 # Chatting in Rin Chat: Swipes, Personas and Direct Chat
 
-> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.1.4; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.1.5; changes made here are overwritten by the next release.
 
 ## Chatting: the essentials
 
@@ -11,6 +11,8 @@ You can keep typing while a reply streams; only *sending* waits for it to finish
 The **📓 Notes** button in the chat topbar opens a scratchpad that belongs to this chat — your own notes, never sent to the model. They save as you type; if a save fails, the panel says your notes couldn't be saved (the bell keeps it too), and if they can't be loaded it says so and changes nothing.
 
 **Attachments** (📎 beside the message box): **images** go to the model as real vision input (downscaled automatically; needs a vision-capable model — with a text-only one the app resends the turn without images and tells you). **Documents** — pdf, docx, odt, epub — are converted to text on your machine, and plain text files (md, txt, json, csv, code…) attach directly. Attachments stay on their message, are re-sent with the history every turn, and file contents can't trigger macros or generators. You can also drag files from your file manager onto the message box. The same paperclip lives in Direct Chat and the Card Forge.
+
+**Know when a reply is done:** **Settings → Notifications** plays a sound when a reply finishes in a chat or in Card Forge (each switched on separately; off by default) while you are in another window, and, if you turn on *Also while you're in Rin Chat*, for a chat or forge that isn't the one on screen. Either way, a reply that finishes where you aren't looking puts a red count on the open-chats button and a red dot on that chat in its list, which moves to the top until you open it. Pick a built-in sound or your own Ogg, Opus or MP3 file. On a computer it can also flash the taskbar button and put a red dot on the app's taskbar icon until you come back.
 
 [Screenshot] Hovering a message reveals its actions — **copy**, **edit**, **exclude from context**, **pin**, **bookmark**, **branch**, **delete**. The header carries the message number (`#7`) and the icon for what the model can see.
 
@@ -23,7 +25,7 @@ The **📓 Notes** button in the chat topbar opens a scratchpad that belongs to 
 - **Speak aloud**: reads the message out, when a voice is set up in Settings → Voice Providers.
 - **Delete**: removes that message. **Shift-click** removes it *and everything after it*.
 - **Exclude from context** (eye): keeps a message on screen but stops sending it to the model.
-- **Pin to memory** (pin): always kept in context — see Memory below.
+- **Pin to memory** (pin): always kept in context — see Memory below. With text selected in the message, it pins only the selection.
 - **Bookmark** (ribbon): a place-marker you can jump back to. It changes nothing about the prompt. Once anything is bookmarked, a bookmark button appears in the topbar to jump between them.
 - **Add to lorebook** (book-plus): *make it canon*. Select the text that matters (or take the whole message) and a review window lets you edit the entry, set keywords, and pick under **Save to** where it goes: **this chat's own lorebook**, read only in this chat, or the **character's built-in lorebook**, active in every chat with them from then on. It starts on whichever you used last, this chat at first. The Memory window's **Story so far** tab does the same at scale: pick how many entries (1, 3, 5, 10, 15 or 20; 3 by default) and what to read, **Recent messages** (the last 40) or **Whole chat** (read in parts that fit the model, with a count and Cancel while it works), then press **Draft entries from this chat**. The AI writes up to that many, one per distinct fact with its own keywords, and is shown both lorebooks so it skips what is already there; a draft titled like an entry already in the book it is headed for starts unticked, marked **Already in the lorebook**. They are shown together for review: accept or reject each, pick each one's book (or all at once, beside Reject all), restructure any with AI, then save the keepers in one go.
 - **Branch** (git-branch): forks a new chat from that point, named `Original (Branch #1)`, leaving this one intact.
@@ -61,6 +63,7 @@ You can keep up to **five** chats open simultaneously — same or different char
 
 - Open another chat from the library or a card; it opens as its own session.
 - The **stacked chip** (right end of the reply-tools row, or floating bottom-right when you're not in a chat) shows a count and opens a list of the other open chats — each with its character's avatar and a pulsing dot while it's generating. Click to jump; × to close.
+- Prefer tabs? Settings → Sizing & Layout → Header buttons → **Open chats** set to **Tabs** puts every open chat and Card Forge session on the title bar as a tab, in the order you opened them, with the one you're in highlighted, the same pulsing and red unread dots, and an × (or a middle click) to close. Closing the tab you're in moves to the one beside it. Tabs that don't fit fold into a **+N** button that lists the rest, and the stacked chip is hidden. The title bar's empty space still moves the window. On a phone, the phone remote and a very narrow window it's always the stacked chip.
 - At five open, opening another closes the least-recently-used *idle* one. If all five are generating, nothing is closed — you're told to close one yourself.
 
 > **Tip:** Send in chat A, switch to chat B and read/reply, then jump back — A's response will be waiting.

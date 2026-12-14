@@ -1,6 +1,6 @@
 # Writing a game for Rin Chat's Game Mode
 
-> For AI models and tools that write Game Master cards for Rin Chat's Game Mode. Generated from the app's own Guide on every release (this copy is version 1.1.4), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write Game Master cards for Rin Chat's Game Mode. Generated from the app's own Guide on every release (this copy is version 1.1.5), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 How to write the card file:
 
@@ -57,6 +57,12 @@ Game Mode turns a chat into a game-mastered adventure: the character (written as
 **Making your own?** See Writing a Game Mode card.
 
 > **Tip:** Game Mode chats work best with a model that follows instructions well — the app referees the mechanics, but the storytelling is all the model's.
+
+#### Companions
+
+Add characters to a Game Master card's chat with the group button and they play beside you as **companions**. The Game Master card stays the game master: a companion says what it tries and the game master settles it. A companion never moves your sheet, offers choices or asks for rolls; any it writes are dropped from its reply. After your message the game master answers last, under any reply order but Manual, so its rolls and choices land on the newest reply; a roll result goes to the game master alone. When it calls a roll for a companion, the button is yours to press for them.
+
+- **Companions use sheets** (dice button, in the sidebar) is off for a new chat: companions play from their cards alone, with no extra model calls. Turn it on and each one is seated with a character sheet the way *I’m the DM* seats a party: a card that carries its own sheet uses it (the row says *the card’s own sheet*), any other is written once by the AI and remembered for that character’s next chat. Every number is editable in the sidebar, and a roll the game master calls for a companion reads that companion’s sheet.
 
 #### Being the DM yourself
 

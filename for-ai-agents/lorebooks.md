@@ -1,6 +1,6 @@
 # Writing Rin Chat lorebooks
 
-> For AI models and tools that write and tune Rin Chat lorebooks. Generated from the app's own Guide on every release (this copy is version 1.1.4), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write and tune Rin Chat lorebooks. Generated from the app's own Guide on every release (this copy is version 1.1.5), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - A lorebook can be its own file or embedded in a card as `character_book`. Its entry fields: https://rin.chat/card-format.md
 - "Memory & context" and "Prompting & steering" are included because they decide where lore lands in the prompt and what it competes with for space.
@@ -113,7 +113,7 @@ A model only sees a limited window of text. Rin gives you five separate tools fo
 
 > **Tip:** **Some blocks are never trimmed.** The character block, your persona, pinned facts, the chat summary, the scene note and the recall block are each sent as their own system message and always survive. They don't get dropped — they shrink the room left for actual conversation. That's why a chat with a big lorebook and a long summary can feel like it forgets quickly.
 
-- **Pinned facts**: short statements injected into *every* turn. Add them in the Memory modal, or click **📌** on any message to pin its text (📌 turns orange; click again to unpin). Best for rules and relationships, not events.
+- **Pinned facts**: short statements injected into *every* turn. Add them in the Memory modal, or click **📌** on any message to pin its text (📌 turns orange; click again to unpin). To keep only the part that matters, select it first: **📌**, or right-click and **Pin selection to memory**, pins just that text, and one message can give several. Best for rules and relationships, not events.
 - **Chat memory (summary)**: a rolling prose summary of the story so far, kept in its own system message. Write or edit it from the **Summarize** button in the chat's context bar. It **does not update on its own** unless you tick *Rewrite automatically* (off by default, then every **10** messages). You can point it at a cheaper model and rewrite the prompt it uses.
 - **Scene tracker**: an AI-maintained note of where you are right now. On by default; see the **Scene tracker** section of this guide.
 - **Drop first messages**: excludes the oldest N messages from what's sent while leaving them visible. Summarize first, or you lose them.
