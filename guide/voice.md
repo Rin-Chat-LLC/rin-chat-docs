@@ -1,6 +1,6 @@
 # Voice: Text to Speech and Dictation
 
-> Read this on [rin.chat](https://rin.chat/guide/voice/), with screenshots. Generated from the guide in Rin Chat 1.1.5; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/voice/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
 
 ## Voice: text to speech & dictation
 

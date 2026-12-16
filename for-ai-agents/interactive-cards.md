@@ -1,6 +1,6 @@
 # Writing interactive Rin Chat cards
 
-> For AI models and tools that write interactive Rin Chat cards: choice buttons, forms, living worlds, document styles, macros, generators and regex scripts. Generated from the app's own Guide on every release (this copy is version 1.1.5), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write interactive Rin Chat cards: choice buttons, forms, living worlds, document styles, macros, generators and regex scripts. Generated from the app's own Guide on every release (this copy is version 1.1.6), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - A card is an AICC character card. Its full shape and rules: https://rin.chat/card-format.md
 - The markup below is written in the card's text (greetings, description, system prompt) or taught to the model there, so the model writes it in its replies and the app renders it.
@@ -8,9 +8,15 @@
 
 ## Choices & interactive replies
 
+1. Open the card in the card editor: click it in the **Library**.
+2. In a greeting, example dialogue, system prompt or lorebook entry, type `[[` and pick an element from the list.
+3. Fill it in, on a line of its own, such as `[[choice: Search the cellar]]`.
+4. Put a few in the greeting and the example dialogue, so the model picks up the pattern.
+5. Start a new chat to try them, or paste text into the **Playground** tab of Session info to see how it renders.
+
 Any card can give the player buttons, inputs and other interactive bits in a reply — not just Game Mode cards. These are a Rin Chat feature written into the card's text (part of the AICC format); in other apps the lines just show as plain text. Each element goes on a line of its own. In the card editor, type `[[` in a greeting, example dialogue, system prompt or lorebook entry for a list of every element with a short note on each; pick one and it drops in ready to fill.
 
-**Clickable choices**
+#### Clickable choices
 
 A line that holds only `[[choice: …]]` shows as a button right where you wrote it, and clicking it sends that text as the player's message. Put a few in your greeting and example dialogues and the model picks up the pattern; you can group them under headings to make a menu:
 
@@ -29,7 +35,9 @@ A line that holds only `[[choice: …]]` shows as a button right where you wrote
 - A choice has to be on a line of its own. `[[choice: …]]` in the middle of a sentence stays as text, so you can still write about the syntax.
 - A choice can roll one of the card's generators when it's picked: `[[choice: Draw a card | gen Tarot]]`. Stat changes and dice need a Game Mode card (Writing a Game Mode card).
 
-**More interactive elements** — same rule, each on a line of its own, on any card:
+#### More interactive elements
+
+Same rule, each on a line of its own, on any card:
 
 - **Timed choice**: `[[choice: Freeze | timer 15]]` puts a countdown under the reply; if you don't pick in time, *that* choice is sent for you. The clock only starts once the choices are on screen, adds time for how long the reply is to read, and pauses while you type or with its Pause button. Don't want it? Settings → Chat Display → Timed choices.
 - **Reactions**: the smiley button under the newest reply puts one emoji on it, and the character is told once, on its next turn ("Sam reacted 😂 to your last reply."). Tap it again to take it back; a regenerated reply starts with none. They are off until you turn them on for every chat in Settings → Chat Display → Reactions, or a card turns them on for itself with `"reactions": true` in its features (the card editor's Game features section has a switch for it, under Play), or picks its own few with `"reactions": { "set": ["🔥", "🌙"] }`. A card's `"reactions": false` keeps them off in its chats whatever the setting says.
@@ -67,7 +75,9 @@ A line that holds only `[[choice: …]]` shows as a button right where you wrote
 
 Choices, asks and picks can sit inside a reveal, as long as the reveal ends with its own `[[/reveal]]`: they appear when it's opened. A document can't hold them, though: a choice inside a `[[doc:]]` ends the document there.
 
-**Documents** show a block as a real object: `paper`, `newspaper`, `terminal`, `sms` or another built-in style (Document styles, below, lists them all), with an optional title after a `|`. In `sms`, `social-thread`, `stream-chat` and `phone-messages`, write one `Name: message` per line; your own lines are set apart.
+#### Documents
+
+Documents show a block as a real object: `paper`, `newspaper`, `terminal`, `sms` or another built-in style (Document styles, below, lists them all), with an optional title after a `|`. In `sms`, `social-thread`, `stream-chat` and `phone-messages`, write one `Name: message` per line; your own lines are set apart.
 
 ```
 [[doc: sms | Kisa]]
@@ -79,7 +89,7 @@ Kisa: come outside. look up.
 
 You can make your own document styles (how, with examples: Document styles) in Document styles, a Library tab: HTML with placeholders for where the text goes ({{title}}, {{content}}, and a line template for message threads), plus CSS for that style alone. Duplicate a built-in to start from its real template. A card can carry its own styles too, in the card editor's Document styles section, and they work in its chats. A style nobody has shows plain. Reveal and documents also work in your own messages; the other elements only in replies.
 
-**Menus**
+#### Menus
 
 A menu is a set of choice lines written once in the card editor's **Menus** section: a shop, places to travel, people to talk to. The AI is told each menu's name and offers one by writing `[[menu: shop]]` on a line of its own, and the chat draws your lines in its place exactly as written, so prices and conditions never drift:
 
@@ -97,7 +107,7 @@ A menu is a set of choice lines written once in the card editor's **Menus** sect
 - **Size**: up to 32 menus a card, 4,000 characters each. A longer menu is cut at its last line break before that; one with no line break there isn't used, and its `[[menu:]]` line shows as written.
 - Menus travel with the card in every export, SillyTavern files included. On Discord a menu's choices are listed like any others, though macros inside a menu aren't filled in there.
 
-**Action bar**
+#### Action bar
 
 Buttons that stay above the message box for the whole chat, written once in the card editor's **Action bar** section, one `[[choice: …]]` line per button:
 
@@ -110,7 +120,7 @@ Buttons that stay above the message box for the whole chat, written once in the 
 - They follow the rules of choices in a reply: `if`, `hint`, `hide`, `once`, `set`, `ask`, `insert` and `tone` all work, and a locked button opens the moment the story sets what it needs. `[[menu: name]]` puts one of the card's menus in the bar. A `timer` does nothing there, and lines that aren't choices are ignored.
 - The bar is grayed out while a reply is being written or a roll is waiting, isn't shown in DM mode, and is never sent to the AI. In a group chat it's the main card's.
 
-**Status panel**
+#### Status panel
 
 A panel above the message box, and above the action bar, that redraws whenever a variable changes. Write it in the card editor's **Status panel** section with document blocks, `[[bar:]]` gauges and `{{getvar::…}}`, up to 4,000 characters (`status-window` is one of the document style starters):
 
@@ -123,7 +133,7 @@ Gold: {{getvar::gold}}
 
 Choices in it show as plain text, so put buttons in the action bar. It shows in DM mode too, uses the main card's panel in a group chat, and is never sent to the AI.
 
-**Status bars**
+#### Status bars
 
 A small gauge, drawn wherever you write it. It's the only element that doesn't need a line of its own, so it can sit in a sentence or at the end of a status line. Either side can be a number or the name of a story variable, so both ends can move as the story goes:
 
@@ -144,6 +154,13 @@ For a status line under every reply rather than one the card writes by hand, the
 > **Tip:** For the logic behind these — variables, `{{if}}`, `{{calc}}`, `{{switch}}` and meters — see Variables & macros.
 
 ## World sim: clock, places and relationships
+
+1. Open the card in the card editor (click it in the **Library**) and go to its **Game features** section.
+2. Press **Dating sim**.
+3. In **Places and travel**, rename the example places to your own.
+4. In **Relationships**, give the meter a name, such as Trust.
+5. In **Dates and events**, write one event: a *Title* and *What happens*.
+6. Save the card and start a chat with it.
 
 A card can give its chats a living world: an in-story clock with a calendar, places to go, characters with routines, relationship meters, gifts, dated events, an end-of-day diary, texting between scenes and endings to collect. Each is a card feature that works in any chat, with or without Game Mode or the visual novel stage. The app keeps the world's state, tells the AI where things stand every turn and undoes it with the reply: swipe, delete, regenerate or branch, and the clock, place and meters go back too. A card that uses none of it behaves exactly as before. In a group chat the main card's world runs the chat.
 
@@ -166,14 +183,6 @@ Each control shows only when the card uses that feature. On desktop the world to
 The card editor's **Game features** section has one switch per feature, in groups: **World** (clock, places, character schedules, events, map), **People** (relationships, gifts, texting), **Story** (diary, endings, achievements, gallery, outfits) and **Play** (Story and See buttons, Emoji reactions, on-screen stats). Each row says in one sentence what the player gets, and a quiet line says when it needs another feature to work, such as a diary without the in-story clock or a map without places.
 
 **Presets only add.** **Dating sim**, **Life sim** and **Game Mode** each turn on their own features and leave everything else as it is, so they stack (on a world card, Game Mode adds a game master and keeps the world). A preset shows pressed while all of its features are on, and a short note under the row names what it changed. **Clear all**, at the end of the row, turns every feature off, Game Mode included; Story and See buttons and Emoji reactions go to Default, which can still show them, and Always off hides them. A feature turned off keeps its settings in the card, so turning it back on brings them back. The game master, dice and on-screen stats are in Game Mode.
-
-**A first world in five steps:**
-
-1. Press **Dating sim**.
-2. In **Places and travel**, rename the example places to your own.
-3. In **Relationships**, give the meter a name, such as Trust.
-4. In **Dates and events**, write one event: a *Title* and *What happens*.
-5. Save the card and start a chat with it.
 
 The ids that conditions and directives use are under **More** in each entry; a new entry takes its id from its name the first time you leave it, and keeps it when you rename it later.
 
@@ -538,6 +547,11 @@ Give the character a dream, once:
 ```
 
 ## Macros
+
+1. Click into the message box, a card field or a lorebook entry.
+2. Type `{{`, or press `Ctrl`+`Space`, and pick a macro from the list.
+3. Fill in what it needs, such as `{{getvar::hp}}` for a chat variable.
+4. Try it in the **Macro playground** card of Settings → Macros & Regex, whose **Output** shows what the model would be sent.
 
 Macros are `{{...}}` tokens expanded when text is sent. Type `{{` — in the message box, a card field or a lorebook entry — for a list of macros to pick from, or press `Ctrl`+`Space` to open it anywhere. Macro names are case-insensitive, and macros resolve innermost-first — `{{getvar::{{.which}}}}` works. Every macro is listed, with an example, in the Macro reference.
 

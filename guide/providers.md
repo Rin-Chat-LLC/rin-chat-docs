@@ -1,6 +1,6 @@
 # Providers, API Keys and Local Models (LM Studio, Ollama)
 
-> Read this on [rin.chat](https://rin.chat/guide/providers/), with screenshots. Generated from the guide in Rin Chat 1.1.5; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/providers/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
 
 ## Providers & the LLM API
 
@@ -76,6 +76,8 @@ The preset only prefills the URL — every field stays editable, so a non-standa
 **The active generation config** — provider, model and samplers together — answers every chat, except where something explicitly overrides it: a chat given its own config (below), a group member, the impersonation model in Settings → System Prompts, the summary and embedding models in Settings → Memory & Context, the Card Forge, and Direct chat. Deleting a config asks first, and when it is the active one, says which config new replies switch to.
 
 **A config for one chat.** Click the model name in a chat's top bar and turn on **This chat only**: the config you pick then belongs to that chat, and switching to another chat switches back. Changing your default leaves it alone, and a small pin beside the model name says so. Its replies, regenerations, suggestions, Story Director and messages sent while you are away all use it; a group member with a model of their own still uses theirs. Turn the switch off to follow your default again. A branch keeps the chat's config; an exported chat file does not carry it, since it names a config on this computer. If the config is deleted, the chat says so once and goes back to your default.
+
+**Run background jobs on a cheaper model.** Besides your replies, the app calls a model for smaller jobs: naming chats, suggested replies, impersonation, the web search planner, image prompts, summaries and the scene tracker, index summaries for recall, new Card Forge sessions, smart commands and card grading. Settings → Task Models lists every job on its own row with a model picker, so a small fast model can do the busywork while a big one writes the story. Each row is the same setting as on the job's own page, and **Go to setting** opens it there; a job whose feature is off is not listed. A group chat's members can each have a model too, set from the group's member list.
 
 **Troubleshooting:**
 

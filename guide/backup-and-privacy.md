@@ -1,6 +1,6 @@
 # Backup, Export, Account Security and Privacy
 
-> Read this on [rin.chat](https://rin.chat/guide/backup-and-privacy/), with screenshots. Generated from the guide in Rin Chat 1.1.5; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/backup-and-privacy/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
 
 ## Export, import & backup
 
@@ -110,7 +110,9 @@ The full Terms of Service and Privacy Policy live online at rin.chat. This page 
 
 **Your responsibilities.** You bring your own AI provider: the account, its costs, and compliance with that provider's own terms are between you and them. You are responsible for the content you create and import, and for complying with the laws that apply to you.
 
-**Privacy.** Rin Chat is local-first: your characters, chats, and API keys are stored encrypted on your device and are never uploaded to us. The complete list of what does leave your machine is in Getting started, and every field of the anonymous usage ping — the one mandatory transmission, which identifies an install, never a person — is documented in Usage statistics, alongside the optional categories and their switches. We have no account of yours to hold data against unless you link an AICC account, and no ability to read what the app encrypts.
+**Privacy.** Rin Chat is local-first: your characters, chats, and API keys are stored encrypted on your device and are never uploaded to us. Every field of the anonymous usage ping (the one mandatory transmission, which identifies an install, never a person) is documented in Usage statistics, alongside the optional categories and their switches. We have no account of yours to hold data against unless you link an AICC account, and no ability to read what the app encrypts.
+
+**What leaves your machine.** The requests you send to *your* AI provider; anonymous usage counts (Usage statistics lists every field); a version check against `rin.chat` at launch; and, only when you use the feature that needs it: card downloads from aicharactercards.com (importing by ID or link); with a linked aicharactercards.com account and your yes, a daily check of the cards you got from there (card IDs and a fingerprint of each card's name, description, personality and scenario) for updates, ratings and reviews; voice runtime files from `rin.chat` and voice/embedding models from `huggingface.co` (first time you enable text-to-speech or vector memory); and the webpage you paste into the forge's attach-a-page. None of these carry your chats, cards or keys.
 
 **Windows crash reports.** On Windows, Rin Chat's screens run in Microsoft's WebView2, the browser engine built into Windows. If it crashes, it writes a crash report that can hold a slice of what was open, and Windows may send it to Microsoft depending on your diagnostic data setting. Rin Chat deletes these reports the next time it starts, but it can't stop Windows from sending one first. To keep them on your PC, turn off optional diagnostic data: on Windows 11, **Settings → Privacy & security → Diagnostics & feedback**, then turn off **Send optional diagnostic data**; on Windows 10, **Settings → Privacy → Diagnostics & feedback**, then choose **Required diagnostic data**. This also applies to Edge and other parts of Windows.
 

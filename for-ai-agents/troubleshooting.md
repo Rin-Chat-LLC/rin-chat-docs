@@ -1,6 +1,6 @@
 # Troubleshooting Rin Chat
 
-> For AI models and tools that help someone set up Rin Chat or fix a problem with it. Generated from the app's own Guide on every release (this copy is version 1.1.5), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that help someone set up Rin Chat or fix a problem with it. Generated from the app's own Guide on every release (this copy is version 1.1.6), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - Ask which provider and model they use and the exact error text before guessing. Most problems are the provider's key, credit, model name or limits.
 - Rin Chat stores chats and keys on the person's computer. Never ask them to paste an API key, password or recovery key into a chat.
@@ -8,23 +8,37 @@
 
 ## Getting started
 
-Rin Chat is a local-first roleplay chat app. Your characters, chats and API keys are stored **encrypted on this device** and are never uploaded. What does leave your machine: the requests you send to *your* AI provider; anonymous usage counts (Usage statistics lists every field); a version check against `rin.chat` at launch; and — only when you use the feature that needs it — card downloads from aicharactercards.com (importing by ID or link); with a linked aicharactercards.com account and your yes, a daily check of the cards you got from there (card IDs and a fingerprint of each card's name, description, personality and scenario) for updates, ratings and reviews; voice runtime files from `rin.chat` and voice/embedding models from `huggingface.co` (first time you enable text-to-speech or vector memory), and the webpage you paste into the forge's attach-a-page. None of these carry your chats, cards or keys. You set up a local account with a password at first run; see Account & security.
+#### Three steps to your first chat
 
-**The app at a glance.** Everything is reached from the title bar: **Library** (your characters, and where chats start; its **Personas** row is who *you* are. Tabs along its top hold **Lorebooks** for reusable lore, **Generators**, **Document styles** and, with a linked account, **My listings**), **All chats** (every chat with every character in one list, newest first), **Tools** (tabs for **Card Forge**, which builds a character, a lorebook, a generator or a document style by talking it through, **Image Studio**, **Story Maker** and **Direct Chat**; hover either button to jump straight to a tab), and **Guide** (this page). To their right: the **☰** menu, the **gear** for Settings, a **phone** icon for reading chats on your phone, the **bell**, and a **search** button — `Ctrl`+`K` from anywhere.
+1. Connect a provider. First-run setup already offers this as its **Connect to an AI/LLM Provider** step (NanoGPT, OpenAI, OpenRouter, LM Studio, Ollama, KoboldCpp or any OpenAI-compatible URL, with an optional model); if you filled it in, this step is done. Otherwise add one in Settings → LLM Providers with its URL and API key, then pick your **model** in Settings → Generation Configs, which is where a provider and a model are paired up.
+2. Go to the **Library**. A few characters are already there to try (see **The built-in cards** below). Add your own by importing a card (drag in a `.json`/`.png`, or use Import) or creating one with **New character** (the first button of the library toolbar).
+3. Open the character → **New chat** → type a message and press `Enter`.
+
+> **Tip:** No provider yet? A local one like LM Studio or Ollama needs no API key — just point the URL at it and pick a model.
+
+Rin Chat is a local-first roleplay chat app. Your characters, chats and API keys are stored **encrypted on this device** and are never uploaded; everything that does leave your machine is listed in Terms of use & privacy. You set up a local account with a password at first run; see Account & security. For a list of common tasks, see How do I.
+
+#### The built-in cards
+
+Your library starts with these, each a card like any other:
+
+- **Rin's Arcade**: six mini-games in one card, hosted by Rin. The showcase for interactive replies (choice buttons, picks, timed choices and reveals), with a document style of its own. A good first chat.
+- **Belden Falls 4:17**: a small mystery in a living town. The showcase for the world sim: a clock with timed events, places with opening hours and travel, a map, relationship meters, gifts, texting, a calendar, endings, achievements and a gallery, with its own chat style and pictures.
+- **Game Mode DM — Game Master**: a Game Master card for Game Mode, a fantasy adventure with choice buttons, dice and a character sheet. Nothing to configure.
+- **Jinx Wilder**: an ordinary character card, a young witch whose spells rarely go to plan. Plain roleplay, no game features.
+- **Rin**: Rin herself, to hang out with, with her outfit pictures. Not in the Android app.
+
+New here? Start with **Rin's Arcade** or **Belden Falls 4:17** to see what a card can do beyond text. Changed one and want it back? *Tools → Restore as shipped* in its editor puts it back field by field, saving your version to History first. Deleted one? Settings → Card Library → Restore built-in cards brings it back as it shipped.
+
+#### Finding your way around
+
+**The app at a glance.** Everything is reached from the title bar: **Library** (your characters, and where chats start; its **Personas** row is who *you* are. Tabs along its top hold **Lorebooks** for reusable lore, **Generators**, **Document styles**, **Bundles**, **Multiplayer** for games with friends and, with a linked aicharactercards.com account, **My listings** and **Browse AICC**), **All chats** (every chat with every character in one list, newest first), **Tools** (tabs for **Card Forge**, which builds a character, a lorebook, a generator or a document style by talking it through, **Image Studio**, **Story Maker** and **Direct Chat**; hover either button to jump straight to a tab), and **Guide** (this page). To their right: the **☰** menu, the **gear** for Settings, a **phone** icon for reading chats on your phone, the **bell**, and a **search** button — `Ctrl`+`K` from anywhere.
 
 **The bell.** Every message the app shows you, like an import's result, a saved file, an error in a chat or an extension's note, is also kept under the bell, newest first, with where it came from and when (hover the time for the exact one). A number on it counts the ones you have not seen, red when one is an error; opening it marks them seen, and the ones that arrived since you last looked are marked **New**. At most four stay on screen at once; the rest go straight to the bell. Where a message had a button, such as Show in folder, Copy, Open chat or an import's Show what's inside, it is there too. It keeps the last 100 and forgets them when you sign out or close Rin Chat, since they can quote your chats; Clear all empties it sooner.
 
 **Basic and advanced settings.** Settings starts in Basic on a new install: the essentials for setting up a provider, chatting and making things look the way you like. Turn on **Show advanced settings**, under the search box at the top of the Settings list, to see everything, from sampler tuning to regex scripts. Search and Ask Rin always find every setting, and opening an advanced one turns advanced settings on. An advanced setting you changed stays visible in Basic, marked *changed*, so a tweak is never hidden.
 
-▶ Take the app tour — the two-minute look around, whenever you want it.
-
-**Three steps to your first chat:**
-
-1. Add a provider in Settings → LLM Providers — an OpenAI-compatible endpoint (LM Studio, Ollama, KoboldCpp, OpenRouter, NanoGPT, etc.) with its URL and API key. Then pick your **model** in Settings → Generation Configs, which is where a provider and a model are paired up.
-2. Go to the **Library**. Two characters are already there to try — **Jinx Wilder** and the **Game Mode Narrator**. Add your own by importing a card (drag in a `.json`/`.png`, or use Import) or creating one with **+ New**.
-3. Open the character → **New chat** → type a message and press `Enter`.
-
-> **Tip:** No provider yet? A local one like LM Studio or Ollama needs no API key — just point the URL at it and pick a model.
+▶ Take the app tour the quick look around, whenever you want it.
 
 **Questions, bug reports, or just want to hang out?** Join the community Discord: discord.rin.chat.
 
@@ -147,6 +161,8 @@ The preset only prefills the URL — every field stays editable, so a non-standa
 **The active generation config** — provider, model and samplers together — answers every chat, except where something explicitly overrides it: a chat given its own config (below), a group member, the impersonation model in Settings → System Prompts, the summary and embedding models in Settings → Memory & Context, the Card Forge, and Direct chat. Deleting a config asks first, and when it is the active one, says which config new replies switch to.
 
 **A config for one chat.** Click the model name in a chat's top bar and turn on **This chat only**: the config you pick then belongs to that chat, and switching to another chat switches back. Changing your default leaves it alone, and a small pin beside the model name says so. Its replies, regenerations, suggestions, Story Director and messages sent while you are away all use it; a group member with a model of their own still uses theirs. Turn the switch off to follow your default again. A branch keeps the chat's config; an exported chat file does not carry it, since it names a config on this computer. If the config is deleted, the chat says so once and goes back to your default.
+
+**Run background jobs on a cheaper model.** Besides your replies, the app calls a model for smaller jobs: naming chats, suggested replies, impersonation, the web search planner, image prompts, summaries and the scene tracker, index summaries for recall, new Card Forge sessions, smart commands and card grading. Settings → Task Models lists every job on its own row with a model picker, so a small fast model can do the busywork while a big one writes the story. Each row is the same setting as on the job's own page, and **Go to setting** opens it there; a job whose feature is off is not listed. A group chat's members can each have a model too, set from the group's member list.
 
 **Troubleshooting:**
 

@@ -1,6 +1,6 @@
 # Writing a game for Rin Chat's Game Mode
 
-> For AI models and tools that write Game Master cards for Rin Chat's Game Mode. Generated from the app's own Guide on every release (this copy is version 1.1.5), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write Game Master cards for Rin Chat's Game Mode. Generated from the app's own Guide on every release (this copy is version 1.1.6), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 How to write the card file:
 
@@ -14,7 +14,7 @@ How to write the card file:
 
 Game Mode turns a chat into a game-mastered adventure: the character (written as a GM) offers **choice buttons**, demands **dice rolls**, and keeps a live **character sheet** the story updates as you play. The app referees — it rolls the dice and applies the stat changes; the model only ever asks. Works with any model — how well it plays GM depends on the model.
 
-> **Tip:** Quickest way to try it: your library already contains the **Game Mode Narrator**, a card built for this. Start a chat with it — nothing to configure.
+> **Tip:** Quickest way to try it: your library already contains **Game Mode DM — Game Master**, a card built for this. Start a chat with it; there is nothing to configure.
 
 **Turning it on:** it's carried by the *card*, not a setting. Game Master cards enable it automatically for their own chats; flag any card yourself by setting its **Card type** (the dropdown in the card editor's header) to *Game Master*. Ordinary cards carry none of it.
 
@@ -66,7 +66,7 @@ Add characters to a Game Master card's chat with the group button and they play 
 
 #### Being the DM yourself
 
-The same machinery runs backwards: **you** game-master, and the AI characters are the players. Open any chat that has a character in it, click the **dice button** in the sidebar, and turn on **I’m the DM**. No game-master card is needed — a one-on-one chat works (a party of one), and so does a group.
+The same machinery runs backwards: **you** game-master, and the AI characters are the players. It is the reverse of a Game Master card, where the AI referees: here nothing is narrated, rolled or triggered unless you do it. Open any chat that has a character in it, click the **dice button** in the sidebar, and turn on **I’m the DM**. No game-master card is needed — a one-on-one chat works (a party of one), and so does a group.
 
 - **Everyone at the table gets a sheet.** The app stats each character up from their card — or reads the sheet the card already carries (card editor → *Game features → Game character sheet*). Every number is yours to edit in the sidebar: abilities, HP, level, XP, inventory, and stats you invent yourself — HP and XP take `-6` or `+50` as well as a plain number. Award enough XP and a **level-up** button appears, which adds the level and its hit points and leaves the ability points to you.
 - **Players state attempts, never outcomes.** A character reaching for something they could fail at ends their message with an attempt, and a roll box appears under it. You pick the ability and difficulty (or, for a game with its own dice, whatever its sheet says a check is made of: see Building your own game), optionally write *what happens if they succeed* and *if they fail* — before rolling, which is the point — and press Roll. Only the branch that actually happened is sent. Your choices stay on that message, so deleting the result and rolling again finds them still there.
@@ -165,6 +165,12 @@ What you cannot replace is the part the app's own parsers read: the directives, 
 > **Tip:** Check it landed before you play: open the prompt inspector on a reply and confirm your own words are in there and the default ruleset is not. The context meter is not that check, because its Game ruleset row looks identical whether the text is yours or the built-in one.
 
 ## Building your own game (step by step)
+
+1. In the **Library**, make a new character (**New character**) and set **Card type**, at the top of the card editor, to **Game Master**.
+2. In the card's **Game features** section, under Rules, write your rules in **Ruleset**, **GM style** and **Extra GM guidance**, or start from the **Start from a system** list.
+3. Describe your sheet and how checks roll in the **Character sheet template** box, under the ruleset.
+4. Add lore to the card's own lorebook, and write a greeting with `[[character: Make your character]]`.
+5. Play a few turns in a new chat with it, then share it: select the cards in the library and press **Export bundle**.
 
 Everything you need to turn a tabletop system, a published one or your own, into a game anyone can import and play. It goes in order: make the game master, teach it your rules, describe your character sheet, choose how checks roll, add lore, write the opening, make ready-made characters, test it, and share it. Finished examples for five common kinds of system are at the end, then answers to the questions people run into.
 
@@ -434,9 +440,15 @@ The app judges at or under. Read the bands yourself: under half is a hard succes
 
 ## Choices & interactive replies
 
+1. Open the card in the card editor: click it in the **Library**.
+2. In a greeting, example dialogue, system prompt or lorebook entry, type `[[` and pick an element from the list.
+3. Fill it in, on a line of its own, such as `[[choice: Search the cellar]]`.
+4. Put a few in the greeting and the example dialogue, so the model picks up the pattern.
+5. Start a new chat to try them, or paste text into the **Playground** tab of Session info to see how it renders.
+
 Any card can give the player buttons, inputs and other interactive bits in a reply — not just Game Mode cards. These are a Rin Chat feature written into the card's text (part of the AICC format); in other apps the lines just show as plain text. Each element goes on a line of its own. In the card editor, type `[[` in a greeting, example dialogue, system prompt or lorebook entry for a list of every element with a short note on each; pick one and it drops in ready to fill.
 
-**Clickable choices**
+#### Clickable choices
 
 A line that holds only `[[choice: …]]` shows as a button right where you wrote it, and clicking it sends that text as the player's message. Put a few in your greeting and example dialogues and the model picks up the pattern; you can group them under headings to make a menu:
 
@@ -455,7 +467,9 @@ A line that holds only `[[choice: …]]` shows as a button right where you wrote
 - A choice has to be on a line of its own. `[[choice: …]]` in the middle of a sentence stays as text, so you can still write about the syntax.
 - A choice can roll one of the card's generators when it's picked: `[[choice: Draw a card | gen Tarot]]`. Stat changes and dice need a Game Mode card (Writing a Game Mode card).
 
-**More interactive elements** — same rule, each on a line of its own, on any card:
+#### More interactive elements
+
+Same rule, each on a line of its own, on any card:
 
 - **Timed choice**: `[[choice: Freeze | timer 15]]` puts a countdown under the reply; if you don't pick in time, *that* choice is sent for you. The clock only starts once the choices are on screen, adds time for how long the reply is to read, and pauses while you type or with its Pause button. Don't want it? Settings → Chat Display → Timed choices.
 - **Reactions**: the smiley button under the newest reply puts one emoji on it, and the character is told once, on its next turn ("Sam reacted 😂 to your last reply."). Tap it again to take it back; a regenerated reply starts with none. They are off until you turn them on for every chat in Settings → Chat Display → Reactions, or a card turns them on for itself with `"reactions": true` in its features (the card editor's Game features section has a switch for it, under Play), or picks its own few with `"reactions": { "set": ["🔥", "🌙"] }`. A card's `"reactions": false` keeps them off in its chats whatever the setting says.
@@ -493,7 +507,9 @@ A line that holds only `[[choice: …]]` shows as a button right where you wrote
 
 Choices, asks and picks can sit inside a reveal, as long as the reveal ends with its own `[[/reveal]]`: they appear when it's opened. A document can't hold them, though: a choice inside a `[[doc:]]` ends the document there.
 
-**Documents** show a block as a real object: `paper`, `newspaper`, `terminal`, `sms` or another built-in style (Document styles, below, lists them all), with an optional title after a `|`. In `sms`, `social-thread`, `stream-chat` and `phone-messages`, write one `Name: message` per line; your own lines are set apart.
+#### Documents
+
+Documents show a block as a real object: `paper`, `newspaper`, `terminal`, `sms` or another built-in style (Document styles, below, lists them all), with an optional title after a `|`. In `sms`, `social-thread`, `stream-chat` and `phone-messages`, write one `Name: message` per line; your own lines are set apart.
 
 ```
 [[doc: sms | Kisa]]
@@ -505,7 +521,7 @@ Kisa: come outside. look up.
 
 You can make your own document styles (how, with examples: Document styles) in Document styles, a Library tab: HTML with placeholders for where the text goes ({{title}}, {{content}}, and a line template for message threads), plus CSS for that style alone. Duplicate a built-in to start from its real template. A card can carry its own styles too, in the card editor's Document styles section, and they work in its chats. A style nobody has shows plain. Reveal and documents also work in your own messages; the other elements only in replies.
 
-**Menus**
+#### Menus
 
 A menu is a set of choice lines written once in the card editor's **Menus** section: a shop, places to travel, people to talk to. The AI is told each menu's name and offers one by writing `[[menu: shop]]` on a line of its own, and the chat draws your lines in its place exactly as written, so prices and conditions never drift:
 
@@ -523,7 +539,7 @@ A menu is a set of choice lines written once in the card editor's **Menus** sect
 - **Size**: up to 32 menus a card, 4,000 characters each. A longer menu is cut at its last line break before that; one with no line break there isn't used, and its `[[menu:]]` line shows as written.
 - Menus travel with the card in every export, SillyTavern files included. On Discord a menu's choices are listed like any others, though macros inside a menu aren't filled in there.
 
-**Action bar**
+#### Action bar
 
 Buttons that stay above the message box for the whole chat, written once in the card editor's **Action bar** section, one `[[choice: …]]` line per button:
 
@@ -536,7 +552,7 @@ Buttons that stay above the message box for the whole chat, written once in the 
 - They follow the rules of choices in a reply: `if`, `hint`, `hide`, `once`, `set`, `ask`, `insert` and `tone` all work, and a locked button opens the moment the story sets what it needs. `[[menu: name]]` puts one of the card's menus in the bar. A `timer` does nothing there, and lines that aren't choices are ignored.
 - The bar is grayed out while a reply is being written or a roll is waiting, isn't shown in DM mode, and is never sent to the AI. In a group chat it's the main card's.
 
-**Status panel**
+#### Status panel
 
 A panel above the message box, and above the action bar, that redraws whenever a variable changes. Write it in the card editor's **Status panel** section with document blocks, `[[bar:]]` gauges and `{{getvar::…}}`, up to 4,000 characters (`status-window` is one of the document style starters):
 
@@ -549,7 +565,7 @@ Gold: {{getvar::gold}}
 
 Choices in it show as plain text, so put buttons in the action bar. It shows in DM mode too, uses the main card's panel in a group chat, and is never sent to the AI.
 
-**Status bars**
+#### Status bars
 
 A small gauge, drawn wherever you write it. It's the only element that doesn't need a line of its own, so it can sit in a sentence or at the end of a status line. Either side can be a number or the name of a story variable, so both ends can move as the story goes:
 

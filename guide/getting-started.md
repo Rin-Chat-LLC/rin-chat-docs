@@ -1,28 +1,77 @@
 # Getting Started with Rin Chat
 
-> Read this on [rin.chat](https://rin.chat/guide/getting-started/), with screenshots. Generated from the guide in Rin Chat 1.1.5; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/getting-started/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
 
 ## Getting started
 
-Rin Chat is a local-first roleplay chat app. Your characters, chats and API keys are stored **encrypted on this device** and are never uploaded. What does leave your machine: the requests you send to *your* AI provider; anonymous usage counts (Usage statistics lists every field); a version check against `rin.chat` at launch; and — only when you use the feature that needs it — card downloads from aicharactercards.com (importing by ID or link); with a linked aicharactercards.com account and your yes, a daily check of the cards you got from there (card IDs and a fingerprint of each card's name, description, personality and scenario) for updates, ratings and reviews; voice runtime files from `rin.chat` and voice/embedding models from `huggingface.co` (first time you enable text-to-speech or vector memory), and the webpage you paste into the forge's attach-a-page. None of these carry your chats, cards or keys. You set up a local account with a password at first run; see Account & security.
+#### Three steps to your first chat
 
-**The app at a glance.** Everything is reached from the title bar: **Library** (your characters, and where chats start; its **Personas** row is who *you* are. Tabs along its top hold **Lorebooks** for reusable lore, **Generators**, **Document styles** and, with a linked account, **My listings**), **All chats** (every chat with every character in one list, newest first), **Tools** (tabs for **Card Forge**, which builds a character, a lorebook, a generator or a document style by talking it through, **Image Studio**, **Story Maker** and **Direct Chat**; hover either button to jump straight to a tab), and **Guide** (this page). To their right: the **☰** menu, the **gear** for Settings, a **phone** icon for reading chats on your phone, the **bell**, and a **search** button — `Ctrl`+`K` from anywhere.
+1. Connect a provider. First-run setup already offers this as its **Connect to an AI/LLM Provider** step (NanoGPT, OpenAI, OpenRouter, LM Studio, Ollama, KoboldCpp or any OpenAI-compatible URL, with an optional model); if you filled it in, this step is done. Otherwise add one in Settings → LLM Providers with its URL and API key, then pick your **model** in Settings → Generation Configs, which is where a provider and a model are paired up.
+2. Go to the **Library**. A few characters are already there to try (see **The built-in cards** below). Add your own by importing a card (drag in a `.json`/`.png`, or use Import) or creating one with **New character** (the first button of the library toolbar).
+3. Open the character → **New chat** → type a message and press `Enter`.
+
+> **Tip:** No provider yet? A local one like LM Studio or Ollama needs no API key — just point the URL at it and pick a model.
+
+Rin Chat is a local-first roleplay chat app. Your characters, chats and API keys are stored **encrypted on this device** and are never uploaded; everything that does leave your machine is listed in Terms of use & privacy. You set up a local account with a password at first run; see Account & security. For a list of common tasks, see How do I.
+
+#### The built-in cards
+
+Your library starts with these, each a card like any other:
+
+- **Rin's Arcade**: six mini-games in one card, hosted by Rin. The showcase for interactive replies (choice buttons, picks, timed choices and reveals), with a document style of its own. A good first chat.
+- **Belden Falls 4:17**: a small mystery in a living town. The showcase for the world sim: a clock with timed events, places with opening hours and travel, a map, relationship meters, gifts, texting, a calendar, endings, achievements and a gallery, with its own chat style and pictures.
+- **Game Mode DM — Game Master**: a Game Master card for Game Mode, a fantasy adventure with choice buttons, dice and a character sheet. Nothing to configure.
+- **Jinx Wilder**: an ordinary character card, a young witch whose spells rarely go to plan. Plain roleplay, no game features.
+- **Rin**: Rin herself, to hang out with, with her outfit pictures. Not in the Android app.
+
+New here? Start with **Rin's Arcade** or **Belden Falls 4:17** to see what a card can do beyond text. Changed one and want it back? *Tools → Restore as shipped* in its editor puts it back field by field, saving your version to History first. Deleted one? Settings → Card Library → Restore built-in cards brings it back as it shipped.
+
+#### Finding your way around
+
+**The app at a glance.** Everything is reached from the title bar: **Library** (your characters, and where chats start; its **Personas** row is who *you* are. Tabs along its top hold **Lorebooks** for reusable lore, **Generators**, **Document styles**, **Bundles**, **Multiplayer** for games with friends and, with a linked aicharactercards.com account, **My listings** and **Browse AICC**), **All chats** (every chat with every character in one list, newest first), **Tools** (tabs for **Card Forge**, which builds a character, a lorebook, a generator or a document style by talking it through, **Image Studio**, **Story Maker** and **Direct Chat**; hover either button to jump straight to a tab), and **Guide** (this page). To their right: the **☰** menu, the **gear** for Settings, a **phone** icon for reading chats on your phone, the **bell**, and a **search** button — `Ctrl`+`K` from anywhere.
 
 **The bell.** Every message the app shows you, like an import's result, a saved file, an error in a chat or an extension's note, is also kept under the bell, newest first, with where it came from and when (hover the time for the exact one). A number on it counts the ones you have not seen, red when one is an error; opening it marks them seen, and the ones that arrived since you last looked are marked **New**. At most four stay on screen at once; the rest go straight to the bell. Where a message had a button, such as Show in folder, Copy, Open chat or an import's Show what's inside, it is there too. It keeps the last 100 and forgets them when you sign out or close Rin Chat, since they can quote your chats; Clear all empties it sooner.
 
 **Basic and advanced settings.** Settings starts in Basic on a new install: the essentials for setting up a provider, chatting and making things look the way you like. Turn on **Show advanced settings**, under the search box at the top of the Settings list, to see everything, from sampler tuning to regex scripts. Search and Ask Rin always find every setting, and opening an advanced one turns advanced settings on. An advanced setting you changed stays visible in Basic, marked *changed*, so a tweak is never hidden.
 
-▶ Take the app tour — the two-minute look around, whenever you want it.
-
-**Three steps to your first chat:**
-
-1. Add a provider in Settings → LLM Providers — an OpenAI-compatible endpoint (LM Studio, Ollama, KoboldCpp, OpenRouter, NanoGPT, etc.) with its URL and API key. Then pick your **model** in Settings → Generation Configs, which is where a provider and a model are paired up.
-2. Go to the **Library**. Two characters are already there to try — **Jinx Wilder** and the **Game Mode Narrator**. Add your own by importing a card (drag in a `.json`/`.png`, or use Import) or creating one with **+ New**.
-3. Open the character → **New chat** → type a message and press `Enter`.
-
-> **Tip:** No provider yet? A local one like LM Studio or Ollama needs no API key — just point the URL at it and pick a model.
+▶ Take the app tour the quick look around, whenever you want it.
 
 **Questions, bug reports, or just want to hang out?** Join the community Discord: discord.rin.chat.
+
+## How do I
+
+Common tasks, each with the section that explains it and, where there is one, the Settings page it is done on.
+
+- Connect an AI provider or a local model: Providers & the LLM API, Settings → LLM Providers
+- Change which model writes the replies: Providers & the LLM API, Settings → Generation Configs
+- Run background jobs on a cheaper model: Providers & the LLM API, Settings → Task Models
+- Change the system prompt: Prompting & steering, Settings → System Prompts
+- Import a character card: Characters & the library, Settings → Import & Export
+- Move everything over from SillyTavern: Import from SillyTavern
+- Make a character by talking it through: Card Forge, Settings → Card Forge
+- Edit a character card: The card editor
+- Set who I am in a chat: Personas (who you are), Settings → Personas
+- Add lore the model sees only when it matters: Lorebooks, Settings → Lorebook Activation
+- Keep a long chat on track: Memory & context, Settings → Memory & Context
+- Regenerate, swipe or steer a reply: Chatting: the essentials
+- Find or replace text in a chat: Chatting: the essentials, Settings → Shortcuts
+- Get a sound or notification when a reply is done: Chatting: the essentials, Settings → Notifications
+- Chat with several characters at once: Group chats
+- Play a game with dice and a character sheet: Game Mode
+- Let replies look things up on the web: Web search, Settings → Web Search
+- Make pictures in a chat: Image generation in chats, Settings → Image Providers
+- Have replies read aloud, or dictate: Voice: text to speech & dictation, Settings → Voice Providers
+- See exactly what was sent to the model: Session info (debug inspector)
+- Use Rin Chat from my phone's browser: Phone remote access, Settings → Remote Access
+- Keep my phone and computer in sync: Sync between your devices, Settings → Account & Security
+- Play a chat with friends online: Multiplayer, Settings → Multiplayer
+- Put a character in my Discord server: Discord bot, Settings → Discord bot
+- Install an extension: Extensions, Settings → Extensions
+- Back up or restore everything: Export, import & backup, Settings → Data & Backup
+- Change the theme, colors or background: Appearance, themes & backgrounds, Settings → Theme & Colors
+- Rebind a keyboard shortcut: Shortcuts & tips, Settings → Shortcuts
+- Get back in if I forget my password: Account & security, Settings → Account & Security
+- Report a bug: Troubleshooting & FAQ, Settings → Diagnostics
 
 ## Ask Rin (pop out, float, size)
 
@@ -55,12 +104,13 @@ Rin Chat checks for a new version once when it starts, and shows a strip at the 
 
 [Screenshot] Settings → Shortcuts — every in-chat shortcut, rebindable, with *not while typing* marking the ones suppressed while your cursor is in a text box.
 
-**In a chat**, these act on the *last* message. All of them can be rebound or switched off in the **In-chat shortcuts** card of Settings → Shortcuts, which also has **Reset to defaults**.
+**In a chat**, most of these act on the *last* message. All of them can be rebound or switched off in the **In-chat shortcuts** card of Settings → Shortcuts, which also has **Reset to defaults**.
 
 - `Ctrl`+`R` Regenerate last reply.
 - `←` Previous swipe / `→` Next swipe / new one: step through that reply's alternates, and `→` past the last one generates a new alternate.
 - `E` Edit last message · `C` Continue last reply.
 - `/` Jump to composer (the message box) · `?` Show shortcuts (this list, in the chat).
+- `Ctrl`+`F` Find in chat: searches every message, with find and replace (see Chatting: the essentials).
 
 > **Tip:** A shortcut with **no modifier** (←, →, E, C, /, ?) is ignored while your cursor is in a text box — otherwise typing "certainly" would fire Continue. Click away from the message box, or use the buttons.
 

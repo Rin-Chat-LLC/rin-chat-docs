@@ -1,8 +1,14 @@
 # Build Your Own Game for Game Mode
 
-> Read this on [rin.chat](https://rin.chat/guide/build-a-game/), with screenshots. Generated from the guide in Rin Chat 1.1.5; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/build-a-game/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
 
 ## Building your own game (step by step)
+
+1. In the **Library**, make a new character (**New character**) and set **Card type**, at the top of the card editor, to **Game Master**.
+2. In the card's **Game features** section, under Rules, write your rules in **Ruleset**, **GM style** and **Extra GM guidance**, or start from the **Start from a system** list.
+3. Describe your sheet and how checks roll in the **Character sheet template** box, under the ruleset.
+4. Add lore to the card's own lorebook, and write a greeting with `[[character: Make your character]]`.
+5. Play a few turns in a new chat with it, then share it: select the cards in the library and press **Export bundle**.
 
 Everything you need to turn a tabletop system, a published one or your own, into a game anyone can import and play. It goes in order: make the game master, teach it your rules, describe your character sheet, choose how checks roll, add lore, write the opening, make ready-made characters, test it, and share it. Finished examples for five common kinds of system are at the end, then answers to the questions people run into.
 

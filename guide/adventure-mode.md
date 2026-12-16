@@ -1,12 +1,12 @@
 # Game Mode: AI Game Master, Dice and Character Sheets
 
-> Read this on [rin.chat](https://rin.chat/guide/adventure-mode/), with screenshots. Generated from the guide in Rin Chat 1.1.5; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/adventure-mode/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
 
 ## Game Mode
 
 Game Mode turns a chat into a game-mastered adventure: the character (written as a GM) offers **choice buttons**, demands **dice rolls**, and keeps a live **character sheet** the story updates as you play. The app referees — it rolls the dice and applies the stat changes; the model only ever asks. Works with any model — how well it plays GM depends on the model.
 
-> **Tip:** Quickest way to try it: your library already contains the **Game Mode Narrator**, a card built for this. Start a chat with it — nothing to configure.
+> **Tip:** Quickest way to try it: your library already contains **Game Mode DM — Game Master**, a card built for this. Start a chat with it; there is nothing to configure.
 
 **Turning it on:** it's carried by the *card*, not a setting. Game Master cards enable it automatically for their own chats; flag any card yourself by setting its **Card type** (the dropdown in the card editor's header) to *Game Master*. Ordinary cards carry none of it.
 
@@ -58,7 +58,7 @@ Add characters to a Game Master card's chat with the group button and they play 
 
 #### Being the DM yourself
 
-The same machinery runs backwards: **you** game-master, and the AI characters are the players. Open any chat that has a character in it, click the **dice button** in the sidebar, and turn on **I’m the DM**. No game-master card is needed — a one-on-one chat works (a party of one), and so does a group.
+The same machinery runs backwards: **you** game-master, and the AI characters are the players. It is the reverse of a Game Master card, where the AI referees: here nothing is narrated, rolled or triggered unless you do it. Open any chat that has a character in it, click the **dice button** in the sidebar, and turn on **I’m the DM**. No game-master card is needed — a one-on-one chat works (a party of one), and so does a group.
 
 - **Everyone at the table gets a sheet.** The app stats each character up from their card — or reads the sheet the card already carries (card editor → *Game features → Game character sheet*). Every number is yours to edit in the sidebar: abilities, HP, level, XP, inventory, and stats you invent yourself — HP and XP take `-6` or `+50` as well as a plain number. Award enough XP and a **level-up** button appears, which adds the level and its hit points and leaves the ability points to you.
 - **Players state attempts, never outcomes.** A character reaching for something they could fail at ends their message with an attempt, and a roll box appears under it. You pick the ability and difficulty (or, for a game with its own dice, whatever its sheet says a check is made of: see Building your own game), optionally write *what happens if they succeed* and *if they fail* — before rolling, which is the point — and press Roll. Only the branch that actually happened is sent. Your choices stay on that message, so deleting the result and rolling again finds them still there.

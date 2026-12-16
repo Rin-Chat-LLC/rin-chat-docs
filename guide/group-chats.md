@@ -1,6 +1,6 @@
 # Group Chats and Story Director
 
-> Read this on [rin.chat](https://rin.chat/guide/group-chats/), with screenshots. Generated from the guide in Rin Chat 1.1.5; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/group-chats/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
 
 ## Group chats
 
@@ -15,6 +15,29 @@ Add more characters to a chat with the group (people) button in the topbar. A gr
 - **New chat with this group** (in the group window) starts over with the same members, mutes, order and per-member models. Characters with *group-only greetings* open it with one, and so does a member you add before your first message.
 
 > **Tip:** Regenerating a group reply re-rolls it as the *same* character who spoke it, using that member's own model and preset — not whoever happens to be next in the order.
+
+#### Running a scene with several characters
+
+1. Start a chat with one of the characters, then add the others with the group (people) button in the topbar. To start over later with the same cast, use **New chat with this group**.
+2. Put what every character should know on the chat: 📖 *Lorebooks for this chat* (below).
+3. Pick a turn order in **☰ Order** (below).
+4. Write. Click a chip to have one character answer now, or **▶ Auto** to let them talk among themselves.
+
+**One card per character, or one narrator card?** One card each gives every character a voice, a model and private knowledge of their own, and since a reply sends only the speaker's card, lean cards keep every turn small: personality, look, voice, and a line on each relationship, with the world left out. One narrator card that voices everyone suits a story told by a single voice, with the cast described in its lorebook; a group posts one member per message, so this is the way to get several characters into one message. The two mix well: lean character cards plus a narrator card that holds the scenario, the plot threads and how to run the scene. *Smart* order or **🎬 AI picks** lets the narrator step in when it fits, and **Mute** keeps it quiet for stretches of character talk.
+
+**Where shared lore goes.** A short overview of the world as one always-on entry in a shared lorebook attached to the chat, so every speaker gets it, with the details as keyword entries in the same book. What only one character knows goes in that character's own lorebook. A card never needs to point at a lorebook: entries fire on their own from keywords in the recent chat. See Lorebooks.
+
+**Which turn order.**
+
+- *Smart* for conversation: whoever you name answers, and otherwise the best fit does.
+- *Natural* for a lively scene: named members plus each one's talkativeness roll, so one message can draw several replies.
+- *List* or *Pooled* when everyone should get a turn in a fixed rotation.
+- *Manual* for full control: only the member you click answers.
+
+**Playing a game with several characters.** Two setups, and they work the opposite way:
+
+- **A Game Master card in the group** (Card type *Game Master*): the AI runs the game. Only the Game Master card referees: it narrates, calls for rolls, offers choices and moves your sheet. The other characters are **companions** in your party who say what they try, and after your message the game master answers last, under any order but Manual. They play from their cards alone unless you turn on **Companions use sheets** (dice button, in the sidebar). See Game Mode, under Companions.
+- **I’m the DM** (dice button, in any chat with characters, no Game Master card needed): *you* are the referee, and the AI characters are the players, each with a sheet. Nothing is narrated, rolled or triggered for you: you write the scene, they state what they attempt, and you roll for them. **▶ Round** gives each player a turn in order. See Game Mode, under Being the DM yourself.
 
 ## Story Director (auto-play)
 

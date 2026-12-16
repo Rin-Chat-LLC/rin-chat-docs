@@ -1,8 +1,13 @@
 # Macros and Regex Scripts
 
-> Read this on [rin.chat](https://rin.chat/guide/macros/), with screenshots. Generated from the guide in Rin Chat 1.1.5; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/macros/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
 
 ## Macros
+
+1. Click into the message box, a card field or a lorebook entry.
+2. Type `{{`, or press `Ctrl`+`Space`, and pick a macro from the list.
+3. Fill in what it needs, such as `{{getvar::hp}}` for a chat variable.
+4. Try it in the **Macro playground** card of Settings → Macros & Regex, whose **Output** shows what the model would be sent.
 
 Macros are `{{...}}` tokens expanded when text is sent. Type `{{` — in the message box, a card field or a lorebook entry — for a list of macros to pick from, or press `Ctrl`+`Space` to open it anywhere. Macro names are case-insensitive, and macros resolve innermost-first — `{{getvar::{{.which}}}}` works. Every macro is listed, with an example, in the Macro reference.
 

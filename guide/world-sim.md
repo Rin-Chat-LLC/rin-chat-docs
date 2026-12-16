@@ -1,8 +1,15 @@
 # World Sim Cards: Clock, Places, Relationships and Endings
 
-> Read this on [rin.chat](https://rin.chat/guide/world-sim/), with screenshots. Generated from the guide in Rin Chat 1.1.5; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/world-sim/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
 
 ## World sim: clock, places and relationships
+
+1. Open the card in the card editor (click it in the **Library**) and go to its **Game features** section.
+2. Press **Dating sim**.
+3. In **Places and travel**, rename the example places to your own.
+4. In **Relationships**, give the meter a name, such as Trust.
+5. In **Dates and events**, write one event: a *Title* and *What happens*.
+6. Save the card and start a chat with it.
 
 A card can give its chats a living world: an in-story clock with a calendar, places to go, characters with routines, relationship meters, gifts, dated events, an end-of-day diary, texting between scenes and endings to collect. Each is a card feature that works in any chat, with or without Game Mode or the visual novel stage. The app keeps the world's state, tells the AI where things stand every turn and undoes it with the reply: swipe, delete, regenerate or branch, and the clock, place and meters go back too. A card that uses none of it behaves exactly as before. In a group chat the main card's world runs the chat.
 
@@ -25,14 +32,6 @@ Each control shows only when the card uses that feature. On desktop the world to
 The card editor's **Game features** section has one switch per feature, in groups: **World** (clock, places, character schedules, events, map), **People** (relationships, gifts, texting), **Story** (diary, endings, achievements, gallery, outfits) and **Play** (Story and See buttons, Emoji reactions, on-screen stats). Each row says in one sentence what the player gets, and a quiet line says when it needs another feature to work, such as a diary without the in-story clock or a map without places.
 
 **Presets only add.** **Dating sim**, **Life sim** and **Game Mode** each turn on their own features and leave everything else as it is, so they stack (on a world card, Game Mode adds a game master and keeps the world). A preset shows pressed while all of its features are on, and a short note under the row names what it changed. **Clear all**, at the end of the row, turns every feature off, Game Mode included; Story and See buttons and Emoji reactions go to Default, which can still show them, and Always off hides them. A feature turned off keeps its settings in the card, so turning it back on brings them back. The game master, dice and on-screen stats are in Game Mode.
-
-**A first world in five steps:**
-
-1. Press **Dating sim**.
-2. In **Places and travel**, rename the example places to your own.
-3. In **Relationships**, give the meter a name, such as Trust.
-4. In **Dates and events**, write one event: a *Title* and *What happens*.
-5. Save the card and start a chat with it.
 
 The ids that conditions and directives use are under **More** in each entry; a new entry takes its id from its name the first time you leave it, and keeps it when you rename it later.
 

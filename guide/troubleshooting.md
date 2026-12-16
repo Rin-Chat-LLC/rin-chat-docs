@@ -1,6 +1,6 @@
 # Rin Chat Troubleshooting and FAQ
 
-> Read this on [rin.chat](https://rin.chat/guide/troubleshooting/), with screenshots. Generated from the guide in Rin Chat 1.1.5; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/troubleshooting/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
 
 ## Troubleshooting & FAQ
 
@@ -106,7 +106,7 @@ Rin Chat sends anonymous counts about how it's used, to `api.aicharactercards.co
 
 ## Session info (debug inspector)
 
-The **Session info** button in the chat topbar opens the inspector. Clicking it goes straight to Exchanges; *hovering* it gives a menu that jumps to any of the views below (**Generators** isn't on that menu — it's a tab once the panel is open):
+The **Session info** button in the chat topbar opens the inspector. Clicking it goes straight to Exchanges; *hovering* it gives a menu of the views below and of this chat's own tools (**Generators** and **Playground** aren't on that menu; they are tabs once the panel is open). Some entries only appear when they apply, as noted.
 
 [Screenshot] Hovering **Session info** (the magnifier in the chat topbar).
 
@@ -117,6 +117,13 @@ The **Session info** button in the chat topbar opens the inspector. Clicking it 
 - **Scene:** the scene tracker (edit / update / clear) — only shown when the scene tracker is enabled in Settings → Memory & Context.
 - **Statistics:** turn balance, word counts, average and longest reply, a rough token total for the whole chat, and the tokens this chat has actually used. What every chat, Card Forge session and helper call adds up to, per day, model and provider, is in Settings → Usage.
 - **Playground:** paste text and see side by side what the model would be sent and what the chat would show; nothing is saved. With **As** set to the character's reply, type values like `gold = 3, has_key = true` into **Test variables** and the choices lock, hide and open as a chat with those values would. Macros such as `{{getvar::gold}}` still read the chat's real variables.
+- **Host multiplayer:** opens this chat to friends as a multiplayer game. Desktop only, and not in a chat popped out into its own window.
+- **Story map:** the chat's path as a tree, once it has a reply. Every reply is a step with its swipes as numbered chips, a choice you clicked is marked, and other chats of this character that share its opening show as branches where they part. Click a reply to jump there (a swipe chip shows that swipe), or a branch to open that chat. Long chats show the newest part first, with **Show earlier**.
+- **Chat note:** a short note for yourself, shown under the chat's name in its chat list and never sent to the model.
+- **Use the card's art in this chat:** only while the chat has art of its own (see Image generation in chats); goes back to the card's picture.
+- **Model for this chat** and **Images for this chat:** only while the chat has its own config or image provider pinned; each opens its picker.
+- **Extensions:** which extensions run in this chat. Desktop only.
+- **Fandom wiki:** the Fandom wiki web search reads for this character's canon, by its name or address (`arcane` or `arcane.fandom.com`); empty for none. Only while Settings → Web Search is on with Fandom allowed.
 - **Feature tour:** replays the guided first-run tour of the chat controls, any time.
 
 Above the message box, the **context meter** breaks the window into one segment per thing filling it — hover a segment for its share. When older turns start being dropped it says *trimming* and shows which messages are still being sent, and dividers appear in the transcript at the cut-off points. Its count starts as an estimate; once your provider reports how many tokens a request really used, the meter scales to match and its breakdown shows that last reported count.

@@ -1,22 +1,38 @@
 # Chatting in Rin Chat: Swipes, Personas and Direct Chat
 
-> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.1.5; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
 
 ## Chatting: the essentials
+
+1. Open a character from the **Library** and choose **New chat**, or a saved chat from **All chats**.
+2. Type in the message box and press `Enter`.
+3. Hover a message for its buttons: **Regenerate** or the arrows under the last reply for another version, **Edit**, **Delete** and more.
+4. Use the row above the message box for **Continue**, **Impersonate**, **Undo** and the rest.
+5. Press `Ctrl`+`F` to find, or find and replace, text in the chat.
+
+#### Sending
 
 Type and press `Enter` to send (`Shift`+`Enter` for a newline — flip this in Settings → Chat Display, which swaps them so `Ctrl`+`Enter` sends). Clicking **Send** with an *empty* box just asks for the next reply — pressing Enter on an empty box does nothing.
 
 You can keep typing while a reply streams; only *sending* waits for it to finish.
 
+The ⤢ button opens the message box full screen — same shortcuts, its own Send, `Esc` to close. If you've set up dictation, the microphone works even while a reply is streaming, and sending while it's recording stops it and appends what you said.
+
+#### Notes and attachments
+
 The **📓 Notes** button in the chat topbar opens a scratchpad that belongs to this chat — your own notes, never sent to the model. They save as you type; if a save fails, the panel says your notes couldn't be saved (the bell keeps it too), and if they can't be loaded it says so and changes nothing.
 
 **Attachments** (📎 beside the message box): **images** go to the model as real vision input (downscaled automatically; needs a vision-capable model — with a text-only one the app resends the turn without images and tells you). **Documents** — pdf, docx, odt, epub — are converted to text on your machine, and plain text files (md, txt, json, csv, code…) attach directly. Attachments stay on their message, are re-sent with the history every turn, and file contents can't trigger macros or generators. You can also drag files from your file manager onto the message box. The same paperclip lives in Direct Chat and the Card Forge.
 
-**Know when a reply is done:** **Settings → Notifications** plays a sound when a reply finishes in a chat or in Card Forge (each switched on separately; off by default) while you are in another window, and, if you turn on *Also while you're in Rin Chat*, for a chat or forge that isn't the one on screen. Either way, a reply that finishes where you aren't looking puts a red count on the open-chats button and a red dot on that chat in its list, which moves to the top until you open it. Pick a built-in sound or your own Ogg, Opus or MP3 file. On a computer it can also flash the taskbar button and put a red dot on the app's taskbar icon until you come back.
+#### Knowing when a reply is done
+
+Settings → Notifications plays a sound when a reply finishes in a chat or in Card Forge (each switched on separately; off by default) while you are in another window, and, if you turn on *Also while you're in Rin Chat*, for a chat or forge that isn't the one on screen. Either way, a reply that finishes where you aren't looking puts a red count on the open-chats button and a red dot on that chat in its list, which moves to the top until you open it. Pick a built-in sound or your own Ogg, Opus or MP3 file. On a computer it can also flash the taskbar button and put a red dot on the app's taskbar icon until you come back.
+
+#### On each message
 
 [Screenshot] Hovering a message reveals its actions — **copy**, **edit**, **exclude from context**, **pin**, **bookmark**, **branch**, **delete**. The header carries the message number (`#7`) and the icon for what the model can see.
 
-**On each message (hover for the buttons):**
+Hover a message for its buttons:
 
 - **Regenerate**: on the *last* reply only. Plain click re-rolls it; **Shift-click** opens a directions box with one-click quick prompts (Shorter, Spicier, Darker, Less repetitive…) — edit that list in Settings → Quick Actions. Directions you give the last reply are remembered and reused by the next plain click.
 - **Swipes**: regenerating stacks alternates you can step through with `←` / `→` or the arrows under the reply. Stepping past the last one generates a fresh alternate. The trash icon deletes the alternate you're on.
@@ -30,17 +46,13 @@ The **📓 Notes** button in the chat topbar opens a scratchpad that belongs to 
 - **Add to lorebook** (book-plus): *make it canon*. Select the text that matters (or take the whole message) and a review window lets you edit the entry, set keywords, and pick under **Save to** where it goes: **this chat's own lorebook**, read only in this chat, or the **character's built-in lorebook**, active in every chat with them from then on. It starts on whichever you used last, this chat at first. The Memory window's **Story so far** tab does the same at scale: pick how many entries (1, 3, 5, 10, 15 or 20; 3 by default) and what to read, **Recent messages** (the last 40) or **Whole chat** (read in parts that fit the model, with a count and Cancel while it works), then press **Draft entries from this chat**. The AI writes up to that many, one per distinct fact with its own keywords, and is shown both lorebooks so it skips what is already there; a draft titled like an entry already in the book it is headed for starts unticked, marked **Already in the lorebook**. They are shown together for review: accept or reject each, pick each one's book (or all at once, beside Reject all), restructure any with AI, then save the keepers in one go.
 - **Branch** (git-branch): forks a new chat from that point, named `Original (Branch #1)`, leaving this one intact.
 
-**Find and replace in a chat:** `Ctrl`+`F` (or the search button in the chat's header) searches every message, including ones scrolled far out of view, with `Enter` / `Shift`+`Enter` to step and a Match case toggle. It reads every part of a message: thinking, hidden text, and the words on choice buttons, forms, rolls, reveals and documents. Matches elsewhere in the chat (Game Mode's DM stats, the player character, the party, the chat's own lorebook, memory, the Author's Note) are counted beside it. The **Replace** toggle adds a Replace with box: **Replace** changes the highlighted match and moves to the next, and **Replace all** changes every match in the whole chat at once, every swipe of every message included, and says where they were. A stat named after what you replace is renamed too ("Odette" to "Maisey" turns `odette_hp` into `maisey_hp`), along with every `[[stat:]]` and `{{getvar::}}` that names it; one whose new name is taken, or that the game's character sheet uses, is left alone and said so. Directive and tag names, option words, generator and picture names and macros are never changed, and neither is the card itself. **Undo** on the bar puts the whole replace back until you replace again or close the bar. Replace is off while a reply is being written.
-
-**Graduate an NPC into a full card:** the Memory window's **Create character** tab. Say who to extract, pick the message range they appear in (the endpoints are previewed so you know you grabbed the right scene), and a new **Card Forge** session opens seeded with that excerpt — the guide builds them from how they actually behaved, and you refine from there.
-
 > **Tip:** Everything except Copy and Speak is switched off while a reply is streaming — including the swipe arrows, which disappear entirely. Stop the reply, or let it finish, then act.
 
 On an *older* reply the arrows only **preview** its alternates (the counter says "2 / 3 · preview"). The chat still uses the version it was written against, and nothing is saved.
 
 Each message shows its number (`#12`) and an icon for what the model can see: an **eye** (sent in full), a **brain** (dropped from context, but your memory still covers it), a **crossed eye** (dropped, nothing catching it), or a **ban** sign (you excluded it).
 
-**In the reply-tools row (above the box):**
+#### The reply-tools row, above the message box
 
 [Screenshot] The reply-tools row, with the **context meter** above it — each segment is one thing filling the window, and **Summarize** appears on the right as it fills up.
 
@@ -53,9 +65,26 @@ Each message shows its number (`#12`) and an icon for what the model can see: an
 - **Suggest**: three one-line ideas for what you could say, as chips above the box. Clicking one *fills the box*; it doesn't send.
 - **Director**, **Image** and the **gallery** icon get their own sections below.
 
-**Right-click:** highlight part of any message and right-click for **✨ Regenerate this section** — the model rewrites just that span in place, with the rest of the reply as context. Right-clicking in the message box gives you spelling suggestions, cut/copy/paste, and the formatting list, including **Add to dictionary** for a word the checker flags that you spell that way on purpose. `Shift`+right-click *in a text box* gets the system menu instead. Right-click any picture, in a chat, on a card or in the image generator, for **Save image** (to your Downloads folder) and **Copy image**.
+#### Find and replace in a chat
 
-The ⤢ button opens the message box full screen — same shortcuts, its own Send, `Esc` to close. If you've set up dictation, the microphone works even while a reply is streaming, and sending while it's recording stops it and appends what you said.
+`Ctrl`+`F` (or the search button in the chat's header) searches every message, including ones scrolled far out of view, with `Enter` / `Shift`+`Enter` to step and a Match case toggle.
+
+- **What it reads:** every part of a message: thinking, hidden text, and the words on choice buttons, forms, rolls, reveals and documents. Matches elsewhere in the chat (Game Mode's DM stats, the player character, the party, the chat's own lorebook, memory, the Author's Note) are counted beside it.
+- **Replacing:** the **Replace** toggle adds a Replace with box. **Replace** changes the highlighted match and moves to the next, and **Replace all** changes every match in the whole chat at once, every swipe of every message included, and says where they were.
+- **Undo** on the bar puts the whole replace back until you replace again or close the bar. Replace is off while a reply is being written.
+
+**Renaming a character's stats.** A stat named after what you replace is renamed too: replacing "Odette" with "Maisey" turns `odette_hp` into `maisey_hp`, along with every `[[stat:]]` and `{{getvar::}}` that names it.
+
+- Left alone, and said so: a stat whose new name is taken, or that the game's character sheet uses.
+- Never changed: directive and tag names, option words, generator and picture names, macros, and the card itself.
+
+#### Right-click
+
+Highlight part of any message and right-click for **✨ Regenerate this section** — the model rewrites just that span in place, with the rest of the reply as context. Right-clicking in the message box gives you spelling suggestions, cut/copy/paste, and the formatting list, including **Add to dictionary** for a word the checker flags that you spell that way on purpose. `Shift`+right-click *in a text box* gets the system menu instead. Right-click any picture, in a chat, on a card or in the image generator, for **Save image** (to your Downloads folder) and **Copy image**.
+
+#### Making an NPC into a card
+
+**Graduate an NPC into a full card:** the Memory window's **Create character** tab. Say who to extract, pick the message range they appear in (the endpoints are previewed so you know you grabbed the right scene), and a new **Card Forge** session opens seeded with that excerpt — the guide builds them from how they actually behaved, and you refine from there.
 
 ## Multiple chats at once
 
@@ -65,6 +94,7 @@ You can keep up to **five** chats open simultaneously — same or different char
 - The **stacked chip** (right end of the reply-tools row, or floating bottom-right when you're not in a chat) shows a count and opens a list of the other open chats — each with its character's avatar and a pulsing dot while it's generating. Click to jump; × to close.
 - Prefer tabs? Settings → Sizing & Layout → Header buttons → **Open chats** set to **Tabs** puts every open chat and Card Forge session on the title bar as a tab, in the order you opened them, with the one you're in highlighted, the same pulsing and red unread dots, and an × (or a middle click) to close. Closing the tab you're in moves to the one beside it. Tabs that don't fit fold into a **+N** button that lists the rest, and the stacked chip is hidden. The title bar's empty space still moves the window. On a phone, the phone remote and a very narrow window it's always the stacked chip.
 - At five open, opening another closes the least-recently-used *idle* one. If all five are generating, nothing is closed — you're told to close one yourself.
+- **A chat in its own window** (on a computer): the window button in the chat's header, **Open in new window** when you right-click a title-bar tab or a row of the open-chats list, the window button on a chat in **All chats** or a card's **Chat** menu, or Shift+click on a chat there. Its tab here closes and the chat goes on in its window, replies, sound and all. The title-bar tabs and the open-chats list still show it, with a small window icon and its reply and unread dots; clicking it brings its window forward. **Dock** (top of that window) puts it back as a tab here; closing the window just closes the chat. Neither works while a reply is being written: finish or stop it first, and closing the window mid-reply asks first. Another chat picked in that window opens here. A chat hosting a multiplayer game stays in this window. Chat windows don't count toward the five, remember their size and place, and reopen after you unlock.
 
 > **Tip:** Send in chat A, switch to chat B and read/reply, then jump back — A's response will be waiting.
 
@@ -105,4 +135,4 @@ Small AI helpers that reduce busywork, all using your active provider:
 - **Pin the name:** the pin beside ✨ locks it so AI naming can't change it — useful for a chat you've named deliberately and keep auto-titling.
 - **Former names:** the history icon lists the last 20 names this chat has had, with how long ago each was replaced. Click one to rename back to it.
 - **Suggested replies:** the **Suggest** button offers a few things you could say next — clicking one fills the message box rather than sending it.
-- **Scene & group director:** covered in Scene tracker and Group chats above.
+- **Scene & group director:** covered in Scene tracker and Group chats.
