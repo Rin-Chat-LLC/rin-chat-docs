@@ -1,6 +1,6 @@
 # Writing a game for Rin Chat's Game Mode
 
-> For AI models and tools that write Game Master cards for Rin Chat's Game Mode. Generated from the app's own Guide on every release (this copy is version 1.1.6), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write Game Master cards for Rin Chat's Game Mode. Generated from the app's own Guide on every release (this copy is version 1.1.7), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 How to write the card file:
 
@@ -130,7 +130,7 @@ Track Kisa's affection in meter_kisa_affection, 0 to 10 (meter_kisa_affection_ma
 [[stat: meter_kisa_affection +1]]
 ```
 
-**Choose the on-screen stats.** A Game Master card's **Game features** section has an **On-screen stats** list, under Play: the stats the chat's strip shows, in your order, each with an optional label and an icon from the icon grid (*Automatic* picks one from the name). The arrows set the order, and a player can still pick their own icons and order in their sheet. Write a stat without the player's prefix, `hp` rather than `ava_hp`, and it finds each player's own; up to 12. **Leave it empty and the chat picks them from the sheet** (hp, level, XP, money and anything with a max). Meters and visible clocks are always added after your list, and players can still hide or add stats from their sheet. Each row's **More** adds named levels (like 1 to 20 Critical, 21 to 50 Wounded) and short **Raises it** / **Lowers it** lines; the player sees them on the stat's card, with the current level beside the value on the strip, and the game master is told them as well, so the story keeps to your levels and causes. Card Forge can write this list for you.
+**Choose the on-screen stats.** A Game Master card's **Game features** section has an **On-screen stats** list, under Play: the stats the chat's strip shows, in your order, each with an optional label and an icon from the icon grid (*Automatic* picks one from the name). The arrows set the order, and a player can still pick their own icons and order in their sheet. Write a stat without the player's prefix, `hp` rather than `ava_hp`, and it finds each player's own; up to 12. **Leave it empty and the chat picks them from the sheet** (hp, level, XP, money and anything with a max). Meters and visible clocks are always added after your list, and players can still hide or add stats from their sheet. Each row's **More** adds named levels (like 1 to 20 Critical, 21 to 50 Wounded) and short **Raises it** / **Lowers it** lines; the player sees them on the stat's card, with the current level beside the value on the strip, and the game master is told them as well, so the story keeps to your levels and causes. The Forge can write this list for you.
 
 **6. The campaign plan reads your card.** On the player's first action the app writes a hidden arc from your card's description, personality, behavior rules, setting, background and system prompt — but *not* from your greetings or dialogue examples (the opening scene is passed separately). If the true situation behind your opening lives only in a greeting, move it into the description or the setting so the planner can build on it.
 
@@ -206,7 +206,7 @@ A card's text beats the same boxes in Settings, so the game is self-contained: w
 
 **Start from a system.** The **Start from a system** list above the Ruleset box fills the Ruleset and Character sheet template boxes with a plain-words starting point for Powered by the Apocalypse, Fate or Cortex games: the dice, a worked roll line, what each result means, the game's resources, and a sheet to deal. It is your text from then on, so rename the stats and add your own moves, aspects or traits. If either box already holds text of your own, it asks before replacing it; GM style and Extra GM guidance are never touched.
 
-**Or ask Card Forge.** On a Game Mode card, the Forge's guide can write all four boxes (Ruleset, GM style, Extra GM guidance and Character sheet template): "use the Fate preset", "add a house rule that nobody comes back from the dead", "give the sheet Cool, Hard and Sharp". Each change is shown for review first, and a character sheet the app cannot read is flagged and never saved.
+**Or ask the Forge.** On a Game Mode card, the Forge's co-writer can write all four boxes (Ruleset, GM style, Extra GM guidance and Character sheet template): "use the Fate preset", "add a house rule that nobody comes back from the dead", "give the sheet Cool, Hard and Sharp". Each change is shown for review first, and a character sheet the app cannot read is flagged and never saved.
 
 **A ruleset that works covers these, in this order:**
 
@@ -591,11 +591,11 @@ For a status line under every reply rather than one the card writes by hand, the
 
 #### What the model sees
 
-- `[once]…[/once]`: **sent for this turn only.** A one-off nudge: a dream, a noise outside, a private instruction. It survives **rerolls, swipes and Continue** of that turn — those are all attempts at the same beat — and is deleted the moment you send your next message, so it never lingers in the context.
+- `[once]…[/once]`: **sent for this turn only.** A one-off nudge: a dream, a noise outside, a private instruction. It survives **rerolls, swipes and Continue** of that turn — those are all attempts at the same beat — and is deleted the moment you send your next message, so it never lingers in the context. It works in the model's replies too: a reply wrapped in `[once]…[/once]` is deleted the same way, so for a question that shouldn't stay in the story, ask the model to wrap its whole answer in those tags.
 - `[ooc]…[/ooc]`: out of character. Shown grayed in the chat and labeled to the model as an aside from you rather than as story.
 - `[h]…[/h]` (or `[hide]`) — **hidden from you, kept for the model.** Stage directions you don't want cluttering the transcript.
 - `[co]…[/co]` (or `[chatonly]`) — the reverse: **shown in the chat, never sent to the model.** Notes to yourself.
-- `[code]…[/code]`: **inert everywhere.** No macros run, no generator tags fire, no markdown. Use it to show a literal `{{macro}}` or `[tag]`, or to keep a block of text exactly as typed.
+- `[code]…[/code]`: **inert everywhere.** No macros run, no generator tags fire, no markdown. Use it to show a literal `{{macro}}` or `[tag]`, or to keep a block of text exactly as typed. Backticks are not the same thing: they only format the text, and a tag inside them still runs in a chat.
 
 > **Tip:** `[h]` and `[co]` don't need closing — an unclosed one applies to the end of the message. Handy, and worth knowing before you wonder where the rest of your message went.
 
@@ -833,7 +833,7 @@ Sort them into **folders** with the sidebar, the same way as shared lorebooks: d
 - **You type it:** `[Create HumanNPC]`, or with pinned fields `[Create HumanNPC Gender=Female, Hair Color=Auburn]`. It's rolled **once and frozen** into that message, so it never re-randomizes. Works in greetings, in messages you send, in quick replies, in lorebook entries, and in the model's replies. A tag inside `[code]` won't fire. Add `x3` to roll it several times in one go (`[Create HumanNPC x3]`, up to 10), or a range like `x1-3` to roll how many too, and `as=guard` to keep the result as chat variables: `{{getvar::guard}}` is the whole text, `{{getvar::guard.Hair Color}}` one field — and with a count, `{{getvar::guard.2.Hair Color}}` and `{{getvar::guard.count}}`. They last as long as the message does. Add `quiet` beside `as=` or `as.entry=` to save the roll without putting it in the message at all, for a card that reads it back from those variables anyway. Tick *No repeats in a batch* on a field (a name, say) so one `x3` never rolls the same value twice.
 - **Auto-fire**: give the generator a % chance to fire on its own each reply. Events are injected as a note at the end of the recent history, capped at two per turn, and are stable across swipes of the same turn.
 - **The model calls it**: tick *Let the model trigger this* and it becomes a tool the model can call to roll. Needs a provider with tool calling on. The tool takes no arguments on purpose: the model can ask for a roll, but it can't cherry-pick the outcome.
-- **The model offers a button** (Game Mode) — the model ends a reply with `[[gen: HumanNPC | Draw a contestant]]` and the player gets a button that fires the generator on click (the label is optional). Unlike model tool-calling this needs no tool support, so it works on **every** model — and it's more reliable than asking the model to type a bare `[Create …]` itself, which weaker models tend to narrate as prose instead of emitting. Ideal for a spin, a draw, or a random encounter the player pulls.
+- **The model offers a button** (Game Mode) — the model ends a reply with `[[gen: HumanNPC | Draw a contestant]]` and the player gets a button that fires the generator on click (the label is optional). Options from a `[Create …]` tag can follow the name: `[[gen: HumanNPC x3 | Draw three contestants]]` rolls three. Unlike model tool-calling this needs no tool support, so it works on **every** model — and it's more reliable than asking the model to type a bare `[Create …]` itself, which weaker models tend to narrate as prose instead of emitting. Ideal for a spin, a draw, or a random encounter the player pulls.
 
 > **Tip:** **Auto-fire and model tool-calling only work for generators attached to a card** (the card editor's Generators section), the character's or the persona you're chatting as. A generator sitting in the library will still expand when you type `[Create …]`, but it won't fire on its own — otherwise one character's random events would show up in every unrelated chat.
 

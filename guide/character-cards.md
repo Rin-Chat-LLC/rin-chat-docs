@@ -1,6 +1,6 @@
 # Character Cards in Rin Chat: Library, Editor and Card Format
 
-> Read this on [rin.chat](https://rin.chat/guide/character-cards/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/character-cards/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Characters & the library
 
@@ -14,7 +14,7 @@
 
 The **Library** opens on its **Characters** tab, your card library. The tabs beside it hold your **Lorebooks**, **Generators**, **Document styles**, **Bundles** (below, under Exporting), Multiplayer (joining a friend's game, and the games you joined or host; not on the phone remote) and, with a linked aicharactercards.com account, **My listings** and **Browse AICC** (Browse AICC is not on a phone). Every tab is laid out the same way, folders on the left and search and sort along the top, and each keeps its own folder, search and sort while you switch between them. The Library reopens on the tab you used last. Click a card to open its editor, or use its **Chat ▾** button to start or resume a chat without leaving the grid.
 
-[Screenshot] The library toolbar — most of it is unlabeled. Left of the search box: **New character**, **Card Forge**, **Import cards**. Right of **Sort order & filters**: the three view modes — **grid**, **list** and **field checklist** (which fields each card fills in) — then **save this view**, **library statistics**, **library tools** (find duplicates / placeholder art), and **select multiple cards** for bulk actions.
+[Screenshot] The library toolbar — most of it is unlabeled. Left of the search box: **New character**, **Forge**, **Import cards**. Right of **Sort order & filters**: the three view modes — **grid**, **list** and **field checklist** (which fields each card fills in) — then **save this view**, **library statistics**, **library tools** (find duplicates / placeholder art), and **select multiple cards** for bulk actions.
 
 #### Getting cards in
 
@@ -78,7 +78,7 @@ Do it again with the *same* card later and the app opens the **edit form for the
 
 #### Working with many cards
 
-**Right-click a card** for New chat, Edit, **Edit in Card Forge**, **New card image** (with an image provider set up), **Duplicate**, the four export formats, and Delete.
+**Right-click a card** for New chat, Edit, **Edit in the Forge**, **New card image** (with an image provider set up), **Duplicate**, the four export formats, and Delete.
 
 **Working on many cards at once.** The select button (top right) turns on selection mode: click cards to select, Shift-click for a range, then **Assign tag**, **Assign folder**, **Compare** (2–3 cards, field by field), or **Delete**.
 
@@ -99,7 +99,7 @@ The editor uses the app's structured card format — separate fields for appeara
 
 A brand-new character from **+ New** is a draft — it isn't written to your library until you actually change something (or set an image, or open a chat/the Forge from it).
 
-**A card in its own window** (on a computer): the window button at the right end of the editor's toolbar, **Edit in new window** in a library card's menu, or Shift+click on a card's **Edit**. Keep it beside a chat or Card Forge: a chat's card panel and Card Forge can work on the same card at once, each one's saves show up in the others, and changes made in two places at once are merged. **Dock** (top left of that window) puts the card back in the main window; closing the window just closes the card. Opening the card from anywhere else brings its window forward. Card windows remember their size and place and reopen after you unlock. Each window uses its own memory, so past five the app reminds you to close the ones you are not using.
+**A card in its own window** (on a computer): the window button at the right end of the editor's toolbar, **Edit in new window** in a library card's menu, or Shift+click on a card's **Edit**. Keep it beside a chat or the Forge: a chat's card panel and the Forge can work on the same card at once, each one's saves show up in the others, and changes made in two places at once are merged. **Dock** (top left of that window) puts the card back in the main window; closing the window just closes the card. Opening the card from anywhere else brings its window forward. Card windows remember their size and place and reopen after you unlock. Each window uses its own memory, so past five the app reminds you to close the ones you are not using.
 
 **The header block** holds the card's identity: artwork (click it to replace, or **✨ Generate image**), **Name** (what the model sees as `{{char}}`), **Display name** (an optional label for you; the model never sees it), **Private Card Notes**, **Character version**, **Folder**, and **Tags**.
 
@@ -115,7 +115,7 @@ For example, a card named *Mira* with the Display name *Fantasy - Mira*, so the 
 
 **Two kinds of notes, and they behave differently:** *Private Card Notes* are yours — never sent to the model, never included in an export. *Public Creator Notes* (under Metadata) travel with the card, so whoever you share it with sees them. Which one your library tiles show is a setting in Settings → Card Library.
 
-**Your name and bio on every card:** set *Your creator name* and *Your creator notes* under Settings → Automation → New cards, and every new character (and every card Card Forge writes) starts with them in Creator and Public Creator Notes. Turn off *Fill them in on new cards* to start each card empty instead. Either way, on a card with either field empty, an **Insert yours** button beside the field fills it in.
+**Your name and bio on every card:** set *Your creator name* and *Your creator notes* under Settings → Automation → New cards, and every new character (and every card the Forge writes) starts with them in Creator and Public Creator Notes. Turn off *Fill them in on new cards* to start each card empty instead. Either way, on a card with either field empty, an **Insert yours** button beside the field fills it in.
 
 **The section rail** down the side lists every section with a filled or hollow dot and its **token cost**; click one to jump to it, or use Expand all / Collapse all. Every section starts closed; for the sections you opened to stay open from card to card until Rin Chat closes, set Settings → Card Library → Card editor to *Remember during this session*. The number at the right of the bar above the buttons is the card's size, counted with the tokenizer of the model you're using: the **total**, then — lighter — how much of it is **permanent**: the name, description, personality, scenario and character's note, which stay in the prompt for the whole chat. The rest of the total is the first message, the system prompt, post-history instructions and example dialogue. If the card has always-on lorebook entries, **+N lore** follows: they're sent every turn, but aren't part of the total. Always-on entries with a condition show as**+N conditional lore** instead: each is sent only while its condition holds, so that figure is the most they could add if every condition held at once. Hover it for the breakdown field by field. A model's tokenizer downloads once, the first time it's needed — until it's ready the number is an estimate and starts with ~. Sections always open on the same defaults; that's deliberate, not a forgotten setting.
 

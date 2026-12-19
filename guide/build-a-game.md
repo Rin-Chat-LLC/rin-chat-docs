@@ -1,6 +1,6 @@
 # Build Your Own Game for Game Mode
 
-> Read this on [rin.chat](https://rin.chat/guide/build-a-game/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/build-a-game/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Building your own game (step by step)
 
@@ -44,7 +44,7 @@ A card's text beats the same boxes in Settings, so the game is self-contained: w
 
 **Start from a system.** The **Start from a system** list above the Ruleset box fills the Ruleset and Character sheet template boxes with a plain-words starting point for Powered by the Apocalypse, Fate or Cortex games: the dice, a worked roll line, what each result means, the game's resources, and a sheet to deal. It is your text from then on, so rename the stats and add your own moves, aspects or traits. If either box already holds text of your own, it asks before replacing it; GM style and Extra GM guidance are never touched.
 
-**Or ask Card Forge.** On a Game Mode card, the Forge's guide can write all four boxes (Ruleset, GM style, Extra GM guidance and Character sheet template): "use the Fate preset", "add a house rule that nobody comes back from the dead", "give the sheet Cool, Hard and Sharp". Each change is shown for review first, and a character sheet the app cannot read is flagged and never saved.
+**Or ask the Forge.** On a Game Mode card, the Forge's co-writer can write all four boxes (Ruleset, GM style, Extra GM guidance and Character sheet template): "use the Fate preset", "add a house rule that nobody comes back from the dead", "give the sheet Cool, Hard and Sharp". Each change is shown for review first, and a character sheet the app cannot read is flagged and never saved.
 
 **A ruleset that works covers these, in this order:**
 

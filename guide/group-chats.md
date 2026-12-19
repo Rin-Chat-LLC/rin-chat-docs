@@ -1,6 +1,6 @@
 # Group Chats and Story Director
 
-> Read this on [rin.chat](https://rin.chat/guide/group-chats/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/group-chats/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Group chats
 
@@ -41,7 +41,7 @@ Add more characters to a chat with the group (people) button in the topbar. A gr
 
 ## Story Director (auto-play)
 
-The **Director** button (in the reply-tools row) hands the chat to an AI director that auto-plays it toward a storyline you set — steering the character(s) and, optionally, voicing your own character — for a fixed number of messages.
+The **Director** button (in the reply-tools row) hands the chat to an AI director that auto-plays it toward a storyline you set — steering the character(s) and, optionally, voicing your own character — for a fixed number of messages. It has its own switch, **Story Director**, in Settings → Features (course correction is separate and stays); Simple view hides the button too.
 
 It works in two layers: on start a **planner** turns your storyline into a plot outline, then a **scene director** reads that outline plus the recent chat and writes the concrete next beat. Both calls show up in Session info → Exchanges.
 
@@ -99,6 +99,15 @@ It only runs **while Rin Chat is open**, and each message is a real request to y
 - Only one character is served per check, so several due at once trickle in rather than arriving together.
 
 > **Tip:** Try a short idle time (a few minutes) with a daily cap of 1 while you're tuning the prompts, then put it back to hours or days once it sounds right — every message costs a provider call.
+
+**Reminders.** The same window has a **Reminders** section with its own switch, so a character can remind you of things (an appointment, a call, taking a break) whether or not it reaches out on its own. At the set time you get a notification with the reminder's own words straight away, and then the character sends a message about it to the chat chosen under **Which chat**. The notification never waits for the AI: if your provider is down, you are still reminded, and the message is tried again for a while.
+
+- **Setting them:** add one in the list with a date, a time and what it is for, once or repeating every day, on weekdays or every week. Each can be edited or deleted there.
+- **From a chat:** with reminders on, the character knows the real date and time and can set one when you ask ("remind me in 20 minutes to check the oven", "Friday at 3, call the bank"). It writes a hidden `[[remind: 2026-12-18 15:00 | Call the bank]]` line (add `| daily`, `| weekdays` or `| weekly` to repeat), and the reply shows a small line with the exact time saved and an **Undo**, or why it could not be set (a time already past, or one it could not read). Deleting, regenerating or swiping away that reply removes its reminder.
+- **Your schedule in the chat:** each reply the character sees your next few reminders and calendar events for the coming week, so "what do I have today?" gets a real answer.
+- **Calendar subscriptions:** paste a calendar's secret iCal address (Google Calendar's *Secret address in iCal format*, or an Outlook published ICS link). Its events become reminders, **N minutes before** each one (all-day events at 9:00 that day). It is checked every 15 minutes and when you unlock Rin Chat, and the last check's result shows under it. The address works like a password: it is stored encrypted and never shown again. Outlook's Windows time zone names are understood; if a calendar's events still land at the wrong hour (the row says when it found a time zone it doesn't recognize), type the calendar's time zone into the box beside **minutes before**. Empty means Automatic.
+- **Only while running and unlocked:** like proactive messages, reminders only go off while Rin Chat is open and unlocked (on a computer or in the Android app). Anything that came due while it was closed or locked goes off once you unlock it, framed as missed; something missed by more than a day only gets a plain notification.
+- **Quiet hours:** reminders wait for quiet hours to end, then go off (not counted as missed for the wait; the notification says it was held). To let a character's reminders through, switch it on under quiet hours in Settings → Automation, or tick **Can remind me during quiet hours** in its Reminders section; both edit the same list.
 
 ## Scene tracker
 

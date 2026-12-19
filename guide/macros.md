@@ -1,6 +1,6 @@
 # Macros and Regex Scripts
 
-> Read this on [rin.chat](https://rin.chat/guide/macros/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/macros/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Macros
 
@@ -326,7 +326,7 @@ Ordered find/replace passes over message text, managed in Settings → Macros & 
 - **Trim strings**: comma-separated bits removed from each match before the replacement runs. Handy for stripping wrapper tags while keeping their contents.
 - **Min / Max depth**: only run on messages within that distance from the end. `0` is the newest message, and both ends are inclusive. Blank means no limit.
 
-A card can carry its own scripts, in the card editor's Regex section, and they run after yours on that character's messages, once you've allowed them. You're asked per script, in the chat: each one shows what it finds, what it puts in its place and where it applies, and you can allow one, allow them all, or keep them off. A script that arrives new or changed (a card updated by an import that replaced its scripts, or one Card Forge wrote) stays off until you allow it again; renaming one doesn't count as a change. A script you write or edit yourself in the card editor counts as allowed. If a script's replacement can put a web address into a message, the question says so: an image there would be fetched from that server, along with whatever the script copied into the address. The editor's **Run these in chat** switch allows or stops every script the card holds.
+A card can carry its own scripts, in the card editor's Regex section, and they run after yours on that character's messages, once you've allowed them. You're asked per script, in the chat: each one shows what it finds, what it puts in its place and where it applies, and you can allow one, allow them all, or keep them off. A script that arrives new or changed (a card updated by an import that replaced its scripts, or one the Forge wrote) stays off until you allow it again; renaming one doesn't count as a change. A script you write or edit yourself in the card editor counts as allowed. If a script's replacement can put a web address into a message, the question says so: an image there would be fetched from that server, along with whatever the script copied into the address. The editor's **Run these in chat** switch allows or stops every script the card holds.
 
 A script imported from a SillyTavern card that sets neither "display only" nor "prompt only" lands on **Message**, because that is what it does in SillyTavern: it edits the stored message.
 

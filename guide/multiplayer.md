@@ -1,6 +1,6 @@
 # Multiplayer: Play a Chat with Friends Online
 
-> Read this on [rin.chat](https://rin.chat/guide/multiplayer/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/multiplayer/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Multiplayer
 
@@ -70,7 +70,7 @@ On a card with texting, *Players may text the characters* lets each player text 
 
 #### Player roles
 
-A card can name parts for its players in the card editor's **Player roles** section, like *Brother: Dottie's older brother, protective* (Card Forge suggests them when an idea has several player characters). Where that player's name goes, the card writes `{{role:Brother}}`. In a hosted game it is the name of whoever the host gives the role to under **Roles** in the hosting panel, and the model is told who plays what. A role nobody has, a name the card does not define, or a solo chat reads exactly as `{{user}}` does, so the card still works for one player; `{{user}}` itself never changes. In a group chat, every member card's roles are offered, the same name being one role. Players see their role on their turn line and can ask for one in Party Chat; only the host gives roles out.
+A card can name parts for its players in the card editor's **Player roles** section, like *Brother: Dottie's older brother, protective* (The Forge suggests them when an idea has several player characters). Where that player's name goes, the card writes `{{role:Brother}}`. In a hosted game it is the name of whoever the host gives the role to under **Roles** in the hosting panel, and the model is told who plays what. A role nobody has, a name the card does not define, or a solo chat reads exactly as `{{user}}` does, so the card still works for one player; `{{user}}` itself never changes. In a group chat, every member card's roles are offered, the same name being one role. Players see their role on their turn line and can ask for one in Party Chat; only the host gives roles out.
 
 #### Party Chat
 

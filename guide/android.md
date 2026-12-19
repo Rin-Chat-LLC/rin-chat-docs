@@ -1,6 +1,6 @@
 # Rin Chat on Android
 
-> Read this on [rin.chat](https://rin.chat/guide/android/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/android/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Rin Chat on Android
 
@@ -10,7 +10,7 @@ The Android app is Rin Chat itself, on your phone: its own encrypted vault, its 
 
 - Three tabs along the bottom: **Chats** (every chat, newest first, with search, sort and filters), **Characters** (your characters and folders; tap one for its page, with **New chat**, **Continue chat** and **Edit character**) and **More**.
 - **More** holds **Lorebooks**, **Generators**, **Document styles**, **Bundles**, **Multiplayer**, **My listings** (with a linked aicharactercards.com account), this **Guide** and **Settings**.
-- Settings on the phone starts with **Message text size** and **Show advanced settings**, has its own search, and lists the same pages as on a computer, less the ones below.
+- Settings on the phone starts with **Message text size** and **Full view** (off is Simple view), has its own search, and lists the same pages as on a computer, less the ones below.
 - A chat works as on the phone remote: the **+** beside the message box holds Continue, Impersonate, Make a picture, Attach a file and more, **⋯** on a message opens its actions, and **⋯** in the header the chat's options. Tapping Send closes the keyboard so the reply has the screen; **Keep the keyboard open after sending** in Settings → Chat Display turns that off. The phone's Back closes whatever is open on top first.
 
 #### What only the computer has

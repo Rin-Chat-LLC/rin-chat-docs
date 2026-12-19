@@ -1,6 +1,6 @@
 # Sync Rin Chat Between Your Computer and Phone
 
-> Read this on [rin.chat](https://rin.chat/guide/sync/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/sync/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Sync between your devices
 
@@ -8,9 +8,9 @@ Sync keeps one library the same on your computers and your Android phone. Every 
 
 #### What syncs, and what stays on each device
 
-- **Your library**: characters with their tags and folders, chats, Direct Chats, Card Forge sessions, stories, shared lorebooks and folders.
+- **Your library**: characters with their tags and folders, chats, Direct Chats, Forge sessions, stories, shared lorebooks and folders.
 - **Pictures**: character art and a character's other images, pictures in chats, persona and Image Studio pictures, and backgrounds. They follow the text: directly between your devices, through a sync folder, and through rin.chat with a Rin Chat subscription.
-- **Some settings**: personas and game personas, Card Forge personas and notes, generators, prompt and sampler presets, document styles, your theme, theme presets and chat appearance, proactive message settings, which lorebooks are active and which are attached to characters, shared variables and bundles.
+- **Some settings**: personas and game personas, Forge co-writers and notes, generators, prompt and sampler presets, document styles, your theme, theme presets and chat appearance, proactive message settings, which lorebooks are active and which are attached to characters, shared variables and bundles.
 - **Not synced**: your providers and API keys, and every setting not listed above. Set up your providers on each device.
 - **Vaults**: your main vault always syncs while sync is on. Another vault syncs only when you switch it on under **What syncs** in the Sync card. A vault your other devices sync that this one doesn't hold yet is listed there too, with **New vault** to make one for it, or a choice of this device's vaults and **Use this vault**.
 

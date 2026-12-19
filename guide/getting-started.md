@@ -1,12 +1,12 @@
 # Getting Started with Rin Chat
 
-> Read this on [rin.chat](https://rin.chat/guide/getting-started/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/getting-started/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Getting started
 
 #### Three steps to your first chat
 
-1. Connect a provider. First-run setup already offers this as its **Connect to an AI/LLM Provider** step (NanoGPT, OpenAI, OpenRouter, LM Studio, Ollama, KoboldCpp or any OpenAI-compatible URL, with an optional model); if you filled it in, this step is done. Otherwise add one in Settings → LLM Providers with its URL and API key, then pick your **model** in Settings → Generation Configs, which is where a provider and a model are paired up.
+1. Connect a provider. First-run setup already offers this as its **Set up an AI** step, which walks you through a cloud service or a model on your own PC (see Set up an AI), or shows the plain provider form if you know your way around; if you did it, this step is done. You can run it again from Settings → LLM Providers → Set up an AI, or add a provider yourself in Settings → LLM Providers with its URL and API key, then pick your **model** in Settings → Generation Configs, which is where a provider and a model are paired up.
 2. Go to the **Library**. A few characters are already there to try (see **The built-in cards** below). Add your own by importing a card (drag in a `.json`/`.png`, or use Import) or creating one with **New character** (the first button of the library toolbar).
 3. Open the character → **New chat** → type a message and press `Enter`.
 
@@ -28,11 +28,13 @@ New here? Start with **Rin's Arcade** or **Belden Falls 4:17** to see what a car
 
 #### Finding your way around
 
-**The app at a glance.** Everything is reached from the title bar: **Library** (your characters, and where chats start; its **Personas** row is who *you* are. Tabs along its top hold **Lorebooks** for reusable lore, **Generators**, **Document styles**, **Bundles**, **Multiplayer** for games with friends and, with a linked aicharactercards.com account, **My listings** and **Browse AICC**), **All chats** (every chat with every character in one list, newest first), **Tools** (tabs for **Card Forge**, which builds a character, a lorebook, a generator or a document style by talking it through, **Image Studio**, **Story Maker** and **Direct Chat**; hover either button to jump straight to a tab), and **Guide** (this page). To their right: the **☰** menu, the **gear** for Settings, a **phone** icon for reading chats on your phone, the **bell**, and a **search** button — `Ctrl`+`K` from anywhere.
+**The app at a glance.** Everything is reached from the title bar: **Library** (your characters, and where chats start; its **Personas** row is who *you* are. Tabs along its top hold **Lorebooks** for reusable lore, **Generators**, **Document styles**, **Bundles**, **Multiplayer** for games with friends and, with a linked aicharactercards.com account, **My listings** and **Browse AICC**), **All chats** (every chat with every character in one list, newest first), **Tools** (tabs for **The Forge**, which builds a character, a lorebook, a generator or a document style by talking it through, **Image Studio**, **Story Maker** and **Direct Chat**; hover either button to jump straight to a tab), and **Guide** (this page). To their right: the **☰** menu, the **gear** for Settings, a **phone** icon for reading chats on your phone, the **bell**, and a **search** button — `Ctrl`+`K` from anywhere.
 
 **The bell.** Every message the app shows you, like an import's result, a saved file, an error in a chat or an extension's note, is also kept under the bell, newest first, with where it came from and when (hover the time for the exact one). A number on it counts the ones you have not seen, red when one is an error; opening it marks them seen, and the ones that arrived since you last looked are marked **New**. At most four stay on screen at once; the rest go straight to the bell. Where a message had a button, such as Show in folder, Copy, Open chat or an import's Show what's inside, it is there too. It keeps the last 100 and forgets them when you sign out or close Rin Chat, since they can quote your chats; Clear all empties it sooner.
 
-**Basic and advanced settings.** Settings starts in Basic on a new install: the essentials for setting up a provider, chatting and making things look the way you like. Turn on **Show advanced settings**, under the search box at the top of the Settings list, to see everything, from sampler tuning to regex scripts. Search and Ask Rin always find every setting, and opening an advanced one turns advanced settings on. An advanced setting you changed stays visible in Basic, marked *changed*, so a tweak is never hidden.
+**Simple and Full view.** The **View** switch, under the search box at the top of the Settings list, picks how much the app shows. **Simple** keeps the essentials: in Settings, setting up a provider, chatting and making things look the way you like, without System Prompts, Task Models, the samplers, Macros & Regex or the expert tools in Diagnostics (getting help, reporting a bug, the debug log and settings fixes stay); in a chat, the everyday buttons, with one rolling memory (the Summary) and no context meter; in the card editor, the writing (description, personality, greetings, examples, pictures, tags and the lorebook) without the author's tools such as prompts, regex scripts, styles and generators. **Full** shows everything, from sampler tuning and regex scripts to the Author's Note, Session info, Director and Course. Search and Ask Rin always find every setting, and opening an advanced one switches to Full. An advanced setting you changed stays visible in Simple, marked *changed*, so a tweak is never hidden. A new install asks whether you have used an app like this before: new, or from a site like Character.AI or JanitorAI, starts in Simple; from SillyTavern, in Full.
+
+**Features.** Settings → Features has a switch for each big mode: Game Mode (with the living-world tools such as a clock, weather or a map), Story mode (Story Maker), the Story Director, Image generation, Voice, Multiplayer, Extensions and the Discord bot. Off hides a mode's buttons, menus and settings pages, and deletes nothing. A button, page or tool you remember but cannot find is most likely switched off there, or hidden by Simple view. With Game Mode off, a Game Master card's chat plays as a normal chat, and a bar says the card may not work properly without Game Mode, with **Turn it on** and **Not now** (that chat stops asking); a chat with a Story Director run opened while the Director is off gets the same bar. A link to a mode that is off asks to turn it on. Character chat, group chats, lorebooks, the card editor, the Forge and phone remote access are always on.
 
 ▶ Take the app tour the quick look around, whenever you want it.
 
@@ -42,13 +44,14 @@ New here? Start with **Rin's Arcade** or **Belden Falls 4:17** to see what a car
 
 Common tasks, each with the section that explains it and, where there is one, the Settings page it is done on.
 
+- Find a button, page or mode I can't see (Game Mode, pictures, voice, multiplayer): Getting started, Settings → Features, or the View switch at the top of Settings
 - Connect an AI provider or a local model: Providers & the LLM API, Settings → LLM Providers
 - Change which model writes the replies: Providers & the LLM API, Settings → Generation Configs
 - Run background jobs on a cheaper model: Providers & the LLM API, Settings → Task Models
 - Change the system prompt: Prompting & steering, Settings → System Prompts
 - Import a character card: Characters & the library, Settings → Import & Export
 - Move everything over from SillyTavern: Import from SillyTavern
-- Make a character by talking it through: Card Forge, Settings → Card Forge
+- Make a character by talking it through: the Forge, Settings → The Forge
 - Edit a character card: The card editor
 - Set who I am in a chat: Personas (who you are), Settings → Personas
 - Add lore the model sees only when it matters: Lorebooks, Settings → Lorebook Activation
@@ -111,6 +114,7 @@ Rin Chat checks for a new version once when it starts, and shows a strip at the 
 - `E` Edit last message · `C` Continue last reply.
 - `/` Jump to composer (the message box) · `?` Show shortcuts (this list, in the chat).
 - `Ctrl`+`F` Find in chat: searches every message, with find and replace (see Chatting: the essentials).
+- `Ctrl`+`Shift`+`C` Copy with formatting: highlight text in a message first; it copies the markdown behind it (`*italics*`, `**bold**` and the rest) instead of the plain text. With nothing highlighted in a message, or in a text box, the keys do what they always did.
 
 > **Tip:** A shortcut with **no modifier** (←, →, E, C, /, ?) is ignored while your cursor is in a text box — otherwise typing "certainly" would fire Continue. Click away from the message box, or use the buttons.
 

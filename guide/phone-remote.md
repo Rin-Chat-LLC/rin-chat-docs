@@ -1,6 +1,6 @@
 # Use Rin Chat from Your Phone's Browser
 
-> Read this on [rin.chat](https://rin.chat/guide/phone-remote/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/phone-remote/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Phone remote access
 
@@ -16,6 +16,7 @@ Rin Chat can serve its own chat page to a phone or tablet. Turn it on in Setting
 - Per message: swipe between alternates (or use the arrows under it), **Regenerate** the last reply, and **⋯** for **Copy**, **Edit**, **Delete** (it asks first) and more.
 - The **+** beside the message box holds *Continue*, *Impersonate* (it drafts your next message; type instructions first if you like), *Make a picture*, *Pictures*, *Attach a file*, *Dictate*, *Send with directions*, *Regenerate with directions* and *Undo last exchange*, each when it applies. **⋯** on a message opens its actions, and **⋯** in the header the chat's options. With a hardware keyboard, `Ctrl`/`⌘`+`Enter` sends.
 - Group chats get a cast row for "have this one respond now"; pictures generated in the chat show up too. **Message text size**, at the top of the phone's own Settings (**More → Settings**), steps the text smaller or larger.
+- Post to aicharactercards.com, with the account linked on the computer: **Upload** and **Update on site** in the card editor's **Import / Export** menu, and **Post to aicharactercards.com** for bundles, themes, document styles and generators. The computer sends them, so your sign-in never reaches the phone; a card's submit form opens in a new tab.
 - The phone's **Back** closes whatever is open on top first, such as a message's actions, the **Sort and filter** menu, an enlarged picture or search, before it leaves the screen; on the Characters or More tab it goes to Chats.
 
 **"Why does my browser say the connection isn't private?"** That's expected and it isn't a fault. The connection *is* encrypted; the certificate is one the app made for itself, which browsers can't verify because a verifiable one needs a public web address and your home network hasn't got one. Choose **Advanced → Proceed**. If you want proof you're talking to your own computer, compare the certificate's fingerprint with the one shown in Settings → Remote Access.

@@ -1,6 +1,6 @@
 # Web Search in Rin Chat: Live Lookups, Wikipedia and Fandom
 
-> Read this on [rin.chat](https://rin.chat/guide/web-search/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/web-search/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Web search
 
@@ -37,4 +37,4 @@ With **Read pasted links** on, a web address in your message is fetched and its 
 
 Results are added to the prompt for one reply, like the Author's Note, under **How results reach the model**: **Result budget** is the most characters of results one reply gets, **Result template** how each search is introduced, **Depth** how many messages above your latest one they go (0 is right after it), and **Role** whether they appear as System or User. **Remember searches for** reuses the same search in the same chat for that many minutes, so a regenerate costs nothing. Search results and pages are kept as plain text: a macro or generator in a page never runs. If a search fails, the reply goes ahead without it and says so.
 
-> **Tip:** Card Forge has its own web search switch, the 🌐 beside the attach buttons, which uses these same providers and keys whether or not web search is on for chats. See Card Forge.
+> **Tip:** The Forge has its own web search switch, the 🌐 beside the attach buttons, which uses these same providers and keys whether or not web search is on for chats. See the Forge.

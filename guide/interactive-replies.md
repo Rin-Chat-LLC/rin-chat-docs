@@ -1,6 +1,6 @@
 # Interactive Replies: Choices, Command Tags, Generators
 
-> Read this on [rin.chat](https://rin.chat/guide/interactive-replies/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/interactive-replies/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Choices & interactive replies
 
@@ -155,11 +155,11 @@ For a status line under every reply rather than one the card writes by hand, the
 
 #### What the model sees
 
-- `[once]…[/once]`: **sent for this turn only.** A one-off nudge: a dream, a noise outside, a private instruction. It survives **rerolls, swipes and Continue** of that turn — those are all attempts at the same beat — and is deleted the moment you send your next message, so it never lingers in the context.
+- `[once]…[/once]`: **sent for this turn only.** A one-off nudge: a dream, a noise outside, a private instruction. It survives **rerolls, swipes and Continue** of that turn — those are all attempts at the same beat — and is deleted the moment you send your next message, so it never lingers in the context. It works in the model's replies too: a reply wrapped in `[once]…[/once]` is deleted the same way, so for a question that shouldn't stay in the story, ask the model to wrap its whole answer in those tags.
 - `[ooc]…[/ooc]`: out of character. Shown grayed in the chat and labeled to the model as an aside from you rather than as story.
 - `[h]…[/h]` (or `[hide]`) — **hidden from you, kept for the model.** Stage directions you don't want cluttering the transcript.
 - `[co]…[/co]` (or `[chatonly]`) — the reverse: **shown in the chat, never sent to the model.** Notes to yourself.
-- `[code]…[/code]`: **inert everywhere.** No macros run, no generator tags fire, no markdown. Use it to show a literal `{{macro}}` or `[tag]`, or to keep a block of text exactly as typed.
+- `[code]…[/code]`: **inert everywhere.** No macros run, no generator tags fire, no markdown. Use it to show a literal `{{macro}}` or `[tag]`, or to keep a block of text exactly as typed. Backticks are not the same thing: they only format the text, and a tag inside them still runs in a chat.
 
 > **Tip:** `[h]` and `[co]` don't need closing — an unclosed one applies to the end of the message. Handy, and worth knowing before you wonder where the rest of your message went.
 
@@ -206,7 +206,7 @@ Sort them into **folders** with the sidebar, the same way as shared lorebooks: d
 - **You type it:** `[Create HumanNPC]`, or with pinned fields `[Create HumanNPC Gender=Female, Hair Color=Auburn]`. It's rolled **once and frozen** into that message, so it never re-randomizes. Works in greetings, in messages you send, in quick replies, in lorebook entries, and in the model's replies. A tag inside `[code]` won't fire. Add `x3` to roll it several times in one go (`[Create HumanNPC x3]`, up to 10), or a range like `x1-3` to roll how many too, and `as=guard` to keep the result as chat variables: `{{getvar::guard}}` is the whole text, `{{getvar::guard.Hair Color}}` one field — and with a count, `{{getvar::guard.2.Hair Color}}` and `{{getvar::guard.count}}`. They last as long as the message does. Add `quiet` beside `as=` or `as.entry=` to save the roll without putting it in the message at all, for a card that reads it back from those variables anyway. Tick *No repeats in a batch* on a field (a name, say) so one `x3` never rolls the same value twice.
 - **Auto-fire**: give the generator a % chance to fire on its own each reply. Events are injected as a note at the end of the recent history, capped at two per turn, and are stable across swipes of the same turn.
 - **The model calls it**: tick *Let the model trigger this* and it becomes a tool the model can call to roll. Needs a provider with tool calling on. The tool takes no arguments on purpose: the model can ask for a roll, but it can't cherry-pick the outcome.
-- **The model offers a button** (Game Mode) — the model ends a reply with `[[gen: HumanNPC | Draw a contestant]]` and the player gets a button that fires the generator on click (the label is optional). Unlike model tool-calling this needs no tool support, so it works on **every** model — and it's more reliable than asking the model to type a bare `[Create …]` itself, which weaker models tend to narrate as prose instead of emitting. Ideal for a spin, a draw, or a random encounter the player pulls.
+- **The model offers a button** (Game Mode) — the model ends a reply with `[[gen: HumanNPC | Draw a contestant]]` and the player gets a button that fires the generator on click (the label is optional). Options from a `[Create …]` tag can follow the name: `[[gen: HumanNPC x3 | Draw three contestants]]` rolls three. Unlike model tool-calling this needs no tool support, so it works on **every** model — and it's more reliable than asking the model to type a bare `[Create …]` itself, which weaker models tend to narrate as prose instead of emitting. Ideal for a spin, a draw, or a random encounter the player pulls.
 
 > **Tip:** **Auto-fire and model tool-calling only work for generators attached to a card** (the card editor's Generators section), the character's or the persona you're chatting as. A generator sitting in the library will still expand when you type `[Create …]`, but it won't fire on its own — otherwise one character's random events would show up in every unrelated chat.
 
@@ -229,6 +229,12 @@ Sort them into **folders** with the sidebar, the same way as shared lorebooks: d
 One-tap buttons at the end of the reply-tools row that send a preset message — or, if you mark it "insert only", drop it into the box for you to edit first. Messages support the same `{{macros}}` as chat and are expanded when they're sent. Create them in Settings → Quick Actions.
 
 A preset can be **disabled** to hide its button without deleting it, and the buttons are switched off while a reply is generating.
+
+Put `[usertext]` where your own words go. A preset with it is always dropped into the box, never sent as it is: the marker is removed and the cursor is left in its place, so you can start typing. Card Forge's quick replies work the same way.
+
+```
+Message: [once][ooc][usertext] Answer out of character.[/ooc][/once]
+```
 
 ```
 Label: "Look around"   Message: *{{user}} scans the room carefully.*

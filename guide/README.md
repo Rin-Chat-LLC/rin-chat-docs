@@ -1,13 +1,13 @@
 # Rin Chat Guide
 
-> Read this on [rin.chat](https://rin.chat/guide/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 - [Getting Started with Rin Chat](getting-started.md)
 - [Rin Chat Troubleshooting and FAQ](troubleshooting.md)
 - [Providers, API Keys and Local Models (LM Studio, Ollama)](providers.md)
 - [Character Cards in Rin Chat: Library, Editor and Card Format](character-cards.md)
 - [Import from SillyTavern: Cards, Lorebooks, Presets, Personas](import-from-sillytavern.md)
-- [Card Forge: Build Characters and Lorebooks with AI](card-forge.md)
+- [The Forge: Build Characters and Lorebooks with AI](card-forge.md)
 - [Interactive Replies: Choices, Command Tags, Generators](interactive-replies.md)
 - [World Sim Cards: Clock, Places, Relationships and Endings](world-sim.md)
 - [Document Styles and Chat Styles](document-styles.md)

@@ -1,6 +1,6 @@
 # Rin Chat Troubleshooting and FAQ
 
-> Read this on [rin.chat](https://rin.chat/guide/troubleshooting/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/troubleshooting/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Troubleshooting & FAQ
 
@@ -56,14 +56,14 @@ Two pages for checking on the app itself: Settings → Diagnostics and Settings 
 - **Card health check**: the tips at the top of the card editor. *Show health check tips* turns them on or off, and *Dismissed tips* brings back the ones you hid.
 - **Debug log**: records the last ~300 exchanges with your AI provider, plus errors, and expires them after 24 hours. *Export the log* writes a plain-text file that includes your prompts and chat content (keys redacted), so only share it with someone you trust. *Clear the log* discards everything recorded, and *Get help* opens the community Discord, which is the support channel. More in Export, import & backup.
 - **Database**: *Compact database* rebuilds the encrypted database file to give back the space deleted data leaves inside it, such as old Chat Inspect exchanges once they are trimmed; Rin Chat pauses while it runs, and it needs about as much free disk space as the database.
-- **Local API for tools**: lets a program on this computer file bug reports; see below.
+- **Local API for tools**: lets a program on this computer file bug reports, and read or import your cards if you allow it; see below.
 - **Apply a settings fix**: for a fix code from the developer; see Troubleshooting & FAQ.
 - **Models that fit this computer**: measures this computer's RAM and graphics memory, lists GGUF models on Hugging Face (search them with the box), and shows the largest version of each one that fits: *Fits on the graphics card*, *Partly in RAM, slower*, or *Too big*. Sizes include about 1.5 GB for the conversation, so treat the verdict as a guide. Rin Chat runs none of these itself; each row hands the model to an app that does.
 - **Guided tours**: *Tour of the app* (the title bar, the library, lorebooks, and how providers and generation configs fit together) starts straight away; *Tour of the chat* starts the next time you open a chat.
 
 On a row of the model finder: **Download in Ollama** while Ollama is running (otherwise **Copy Ollama command**), **Open in LM Studio**, **Open on Hugging Face**, and **Run with KoboldCpp** once Rin Chat has a KoboldCpp of its own, which downloads that file into your models folder. To set one of the apps up as a provider, see the Local app card in Providers & the LLM API.
 
-**Local API for tools** (desktop app, off until you turn it on) lets a program on this computer, such as an AI assistant that hits a bug while working with Rin Chat, file a bug report through the app. That is all it can do: it never sees your chats, cards, keys or settings. It listens at `http://127.0.0.1` on the port shown (47823 unless you change it), only while Rin Chat is unlocked, and only for requests carrying the **Access token**; **Regenerate** makes a new one and the old one stops working. Requests from web pages are refused.
+**Local API for tools** (desktop app, off until you turn it on) lets a program on this computer, such as an AI assistant that hits a bug while working with Rin Chat, file a bug report through the app, and, only if you turn on the card switches below, read, import and update your cards. It never sees your chats, keys or settings. It listens at `http://127.0.0.1` on the port shown (47823 unless you change it), only while Rin Chat is unlocked (locking it stops the API at once), and only for requests carrying the **Access token**; **Regenerate** makes a new one and the old one stops working. Requests from web pages are refused.
 
 - `GET /v1/status` answers `{"app": "Rin Chat", "version", "apiVersion": 1, "ok": true}`.
 - `POST /v1/bug-reports` takes JSON (or multipart with the same names): `tool` (its name, required), `message` (required), and optionally `title`, `area`, `contact`, `includeDebugLog` and `screenshots` (up to five base64 PNG, JPEG or WebP pictures, 5 MB each). Rin Chat adds the same system details as Report a bug, takes out secrets the same way, and answers `201` with the report id.
@@ -77,11 +77,34 @@ curl -X POST http://127.0.0.1:47823/v1/bug-reports \
 
 Errors: `401` a missing or wrong token, `403` a request from a web page, `413` too large, `415` not JSON or multipart, `422` a missing or invalid field, `423` Rin Chat is locked, `429` over **Reports per hour** (10 unless you change it), `502` the report server could not be reached; the report server's own refusals come back as they are. The debug log goes with a tool's report only when the tool asks for it AND you turned on **Debug log in tool reports**, and even then without your prompts and replies. Every report a tool files shows a notice with **View**, and the last ten are listed under **Reports filed by tools** with exactly what each sent.
 
-**Usage** counts every model call made on this device: chats, Card Forge, summaries, titles and every other helper, including ones made with no chat open and those from a phone using remote access. Each chat's own count is under Statistics in Session info.
+**Cards through the Local API.** Two more switches, both off until you turn them on, let a program such as your own card manager work with your library:
+
+- **Read and export cards**: it can list your cards (id, name, creator, folder, tags, when each was last saved, a fingerprint that changes when the card does, and the program's own information about it), or only those saved since a given time, list your folders, and export any card as Rin Chat or SillyTavern JSON or PNG, the same file the Export menu writes.
+- **Import and edit cards**: it can import cards, up to 100 at a time, through the same import as the Import button: the same formats, repairs and duplicate checks, filed in the folder it names or in none, with the tags it names or your **New tags on import** choice (Ask brings every tag). A card you already have is skipped, and one with the same name and creator but different content is left alone for the program to update on purpose. It can update one card or up to 100 at a time: its content and art (like Replace on import), its tags, its folder (one that exists; it never makes folders), or any of these alone. Notes, favorite and chats stay. Before each update, **History** in the card editor keeps the card as it was, so you can undo it; an update that would change nothing is skipped.
+
+A program can keep its own information on a card, an `external` object, so it needs no list of its own matching its cards to yours. Rin Chat keeps it beside the card, never inside it: an export and aicharactercards.com never carry it, while a full backup and sync between your devices do. Its `id`, when it has one, is unique across your library, and the program can read or update a card by it. If several programs share your library, each should keep its own details under a key of its own (`{"id": "…", "quill": {…}}`); `id` is the one key they share. Deleting a card deletes its `external` too. A restore or a sync never moves an `id` off the card that has it here: that card keeps it, and the restore or sync lists the card that wanted it.
+
+Importing a card you already have answers `duplicate`. If that card had no `external`, it takes the one sent, and the answer says so in `changes.external: {"from": null, "to": {…}}`. If it already had a different one, it keeps it: the answer has `externalKept: true` and a `message`, and its `externalId` is the card's own.
+
+Adding `?dryRun=1` to an import or update answers exactly what it would do, card by card, without changing anything, saving any History or showing a notice.
+
+Nothing can be deleted through the API. A program's card changes show one notice that counts up while it works ("Cards from Quill: Imported 12 · Updated 3 cards"), and its recent requests are listed under **Card requests from tools**. With a switch off, the program is told which one to ask you to turn on. The endpoints are `GET /v1/cards` (`?modifiedSince=` an ISO 8601 time), `GET /v1/cards/<id>` and `GET /v1/cards/by-external/<external id>` (add `?format=png` for the PNG, `?format=entry` for the list's entry), `GET /v1/folders`, `POST /v1/cards`, `PUT /v1/cards` (up to 100 updates), `PUT /v1/cards/<id>` and `PUT /v1/cards/by-external/<external id>`. Each card a write names gets its own answer in the same shape: `ok`, `status`, `id`, `externalId`, and `error` with a `message` when it was refused. A JSON card leaves the art as it is; a PNG card, or an `image` beside it, replaces it. Send writes one after another: there is no rate limit, only one write at a time.
+
+```
+curl -X POST http://127.0.0.1:47823/v1/cards \
+  -H "Authorization: Bearer <access token>" \
+  -F tool=Quill -F cards=@Mira.png -F cards=@Theo.json
+
+curl -X PUT http://127.0.0.1:47823/v1/cards/by-external/quill-42 \
+  -H "Authorization: Bearer <access token>" -H "Content-Type: application/json" \
+  -d '{"tool": "Quill", "tags": ["fantasy"], "external": {"id": "quill-42", "quill": {"rev": 7}}}'
+```
+
+**Usage** counts every model call made on this device: chats, the Forge, summaries, titles and every other helper, including ones made with no chat open and those from a phone using remote access. Each chat's own count is under Statistics in Session info.
 
 - **Totals**: requests, tokens sent and tokens received for today, the last 30 days and all time, plus what was served from or written to the provider's cache, and the cost where the provider reports one. Its line says whether the counts came from the provider or are estimates.
 - **Last 30 days**: tokens sent and received per day.
-- **By model**, **By provider** and **By purpose** (replies, swipes, chat memory, the story director, Card Forge and so on): the same numbers broken down.
+- **By model**, **By provider** and **By purpose** (replies, swipes, chat memory, the story director, the Forge and so on): the same numbers broken down.
 - **History**: *Clear usage history* forgets every recorded request on this device. Chats keep their own counts.
 
 ## Usage statistics
@@ -115,7 +138,7 @@ The **Session info** button in the chat topbar opens the inspector. Clicking it 
 - **Variables:** the chat's local and global macro variables, with a 🎲 to reroll one — or **Reroll all**.
 - **Generators:** what the card's inline `[Create …]` generators rolled, and what they produced.
 - **Scene:** the scene tracker (edit / update / clear) — only shown when the scene tracker is enabled in Settings → Memory & Context.
-- **Statistics:** turn balance, word counts, average and longest reply, a rough token total for the whole chat, and the tokens this chat has actually used. What every chat, Card Forge session and helper call adds up to, per day, model and provider, is in Settings → Usage.
+- **Statistics:** turn balance, word counts, average and longest reply, a rough token total for the whole chat, and the tokens this chat has actually used. What every chat, the Forge session and helper call adds up to, per day, model and provider, is in Settings → Usage.
 - **Playground:** paste text and see side by side what the model would be sent and what the chat would show; nothing is saved. With **As** set to the character's reply, type values like `gold = 3, has_key = true` into **Test variables** and the choices lock, hide and open as a chat with those values would. Macros such as `{{getvar::gold}}` still read the chat's real variables.
 - **Host multiplayer:** opens this chat to friends as a multiplayer game. Desktop only, and not in a chat popped out into its own window.
 - **Story map:** the chat's path as a tree, once it has a reply. Every reply is a step with its swipes as numbered chips, a choice you clicked is marked, and other chats of this character that share its opening show as branches where they part. Click a reply to jump there (a swipe chip shows that swipe), or a branch to open that chat. Long chats show the newest part first, with **Show earlier**.

@@ -1,6 +1,6 @@
 # Document Styles and Chat Styles
 
-> Read this on [rin.chat](https://rin.chat/guide/document-styles/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/document-styles/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Document styles
 
@@ -15,7 +15,7 @@ A document style decides how a `[[doc: name]]` block looks in a reply: a letter,
 - **Moving a style**: **Link from library** puts one of your own styles in a card (below), and everyone you share the card with gets a copy, so they see it styled. **Export** saves the style you're editing as a `.json` file, and **Import** adds one, on the Document styles tab or in a card. A name that's already taken gets `-copy`.
 - **Linking a style**: in a card's Document styles, **Link from library** is how a style comes in from outside the card. It adds one of your styles, or a built-in, that stays in step with it: edit yours on the Document styles tab and the card follows, in its chats and in every export. Linking is also how a card's AI learns a built-in (see Getting the AI to use them, below). A linked style shows **Linked** and is edited in your library; **Unlink** makes it the card's own copy again, and **Duplicate** adds an unlinked copy beside it to change. If the style is deleted, or the card is opened on another computer, the card keeps its last copy and offers **Relink**. Anyone you share the card with gets an ordinary copy. **Save to library** does the reverse: it saves a copy of one of the card's styles to yours, under a `-copy` name if that one is taken.
 - **Preview** draws the style with a sample title and text you can type over (only for the preview, never saved), in **Light** or **Dark** and at **Phone width**. Under the CSS, a short list names anything the chat will skip, such as nested rules, `@layer` or a selector that reaches outside the block. Remove asks first, and two styles with the same name get a warning, since only the first one is ever used.
-- **Card Forge** can build one with you: choose **Document style** when it asks what you're making. Or type a description into **Design one with AI** at the top of the Document styles tab: it opens a Card Forge session on that, the guide writes the style with your model, and you keep asking for changes in the same thread. The style lands in your list.
+- **The Forge** can build one with you: choose **Document style** when it asks what you're making. Or type a description into **Design one with AI** at the top of the Document styles tab: it opens a Forge session on that, the co-writer writes the style with your model, and you keep asking for changes in the same thread. The style lands in your list.
 - **Same name, which wins**: yours, then the card's, then the built-in. So a style of yours called `system` replaces a card's `system` everywhere. If you make styles for a card you'll share, give them names nobody else is likely to use.
 
 #### Writing the block
@@ -130,8 +130,8 @@ To choose, open **Group chat** (the people button at the top of the chat). **Win
 #### Making one
 
 - **In the card editor**: expand **Chat style** and write CSS. **Parts you can style** lists every piece of the chat you can target (click one to copy it), the list under the box names anything the chat will skip, and the preview shows your style on a sample chat in **Light**, **Dark** and **Phone** width. **Import** and **Export** move it as a `.css` file.
-- **With the Card Forge**: open the card, open **Chat style** in the sidebar and press **Write a chat style**, or just ask your guide ("give her chat a candlelit letter look"). It shows the proposal on a sample chat before you accept; if the chat would skip part of it, **Fix the chat style** asks for a rewrite. Undo it from **Card history**.
-- **From a starter**: **Start from a starter** in the editor's Chat style section (or the Card Forge sidebar) offers eight finished looks, from a fantasy tavern to a starship console and a visual novel, each drawn with your own character. Pick one with **Use** and change it as you like; you're asked first if the card already has a style.
+- **With the Forge**: open the card, open **Chat style** in the sidebar and press **Write a chat style**, or just ask your co-writer ("give her chat a candlelit letter look"). It shows the proposal on a sample chat before you accept; if the chat would skip part of it, **Fix the chat style** asks for a rewrite. Undo it from **Card history**.
+- **From a starter**: **Start from a starter** in the editor's Chat style section (or the Forge sidebar) offers eight finished looks, from a fantasy tavern to a starship console and a visual novel, each drawn with your own character. Pick one with **Use** and change it as you like; you're asked first if the card already has a style.
 
 The style travels with the card: exports, PNGs, SillyTavern files (which ignore it), bundles and uploads all keep it.
 

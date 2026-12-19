@@ -1,6 +1,6 @@
 # Backup, Export, Account Security and Privacy
 
-> Read this on [rin.chat](https://rin.chat/guide/backup-and-privacy/), with screenshots. Generated from the guide in Rin Chat 1.1.6; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/backup-and-privacy/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
 
 ## Export, import & backup
 
@@ -27,7 +27,7 @@ While a backup runs you can keep using the app. Its progress shows what it is on
 
 **Smaller exports**
 
-- **Settings only** (the **Settings backup** card: *Export settings* and *Import settings*, which overwrites the matching settings on this device): every setting as a shareable JSON: providers (keys stripped), configs, prompts, regex, macros, quick replies, themes, shortcuts, voice setup, Card Forge guides and sessions, Direct Chats. Safe to hand to someone: no keys, no cards, no chats. The only things left out are machine-specific: the remote-access setup, the AICC login token, the debug log, trained-voice file paths and telemetry ids. (Personas and game characters are cards, so they travel in a full backup, not here.)
+- **Settings only** (the **Settings backup** card: *Export settings* and *Import settings*, which overwrites the matching settings on this device): every setting as a shareable JSON: providers (keys stripped), configs, prompts, regex, macros, quick replies, themes, shortcuts, voice setup, Forge co-writers and sessions, Direct Chats. Safe to hand to someone: no keys, no cards, no chats. The only things left out are machine-specific: the remote-access setup, the AICC login token, the debug log, trained-voice file paths and telemetry ids. (Personas and game characters are cards, so they travel in a full backup, not here.)
 - **One card**: native AICC JSON (everything intact) or a SillyTavern-compatible export.
 - **One chat**: Markdown, plain text, or JSONL (from **Export chat** in the chat's sidebar).
 
@@ -55,7 +55,7 @@ Your library is encrypted on this device. Card and chat files are **AES-256-GCM*
 **Several vaults in one account**
 
 - One account can keep its cards in more than one vault: an archive of cards you rarely open, or one vault per category, so the one you use every day stays quick. Create them in Settings → Data & Backup → Vaults. Each is a folder of its own, beside your account's folder unless you choose another.
-- Every vault opens with the same password and uses the **same settings**: providers and keys, theme, personas, document styles, generators and the rest live in your main vault. A vault holds content: cards, chats, shared lorebooks, folders, Card Forge sessions, stories, version history and pictures.
+- Every vault opens with the same password and uses the **same settings**: providers and keys, theme, personas, document styles, generators and the rest live in your main vault. A vault holds content: cards, chats, shared lorebooks, folders, Forge sessions, stories, version history and pictures.
 - Switch with the vault button beside Settings in the title bar, or the menu at the top of the Library's sidebar; both appear once you have a second vault. The window reloads into the other vault without asking for your password. Search, the phone remote and the Discord bot use whichever vault is open.
 - **Move to vault** (right-click a card, or select cards and use the bar above the grid) takes cards with their art, pictures, sounds, version history and every chat with them, and copies the shared lorebooks they use into the other vault. A group chat stays where it is if any character in it stays, and the move says so. Moved cards arrive outside any folder.
 - **Remove** only takes a vault off the list. Nothing is deleted: its folder stays where it is, and **Add an existing vault folder** brings it back.
