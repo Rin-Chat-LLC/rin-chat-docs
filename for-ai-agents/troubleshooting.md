@@ -1,6 +1,6 @@
 # Troubleshooting Rin Chat
 
-> For AI models and tools that help someone set up Rin Chat or fix a problem with it. Generated from the app's own Guide on every release (this copy is version 1.1.7), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that help someone set up Rin Chat or fix a problem with it. Generated from the app's own Guide on every release (this copy is version 1.1.8), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - Ask which provider and model they use and the exact error text before guessing. Most problems are the provider's key, credit, model name or limits.
 - Rin Chat stores chats and keys on the person's computer. Never ask them to paste an API key, password or recovery key into a chat.
@@ -150,7 +150,7 @@ The preset only prefills the URL — every field stays editable, so a non-standa
 
 - **Fallback model**: if the main model comes back *overloaded* (HTTP 429/5xx) before anything has streamed, the turn is retried *once* on this model, on the same provider. It doesn't cover bad keys, wrong URLs, or a failure mid-reply.
 - **Test**: sends a tiny "say ok" to this exact provider + model and reports what came back. Proves the pair actually works before you chat with it.
-- **Supports tool / function calling**: off by default. Turn it on and a card's *model-triggerable* generators are offered to the model as OpenAI `tools`. Without it those generators never fire. Some local servers reject the field, which is why it's opt-in.
+- **Supports tool / function calling**: off by default. Turn it on and a card's *model-triggerable* generators are offered to the model as OpenAI `tools`. Without it they're listed in the prompt as `[Create …]` tags the model may write instead, and the app rolls one when the reply finishes, so the model reacts to the result on its next turn rather than mid-reply. Some local servers reject the field, which is why it's opt-in. The Rin Chat subscription doesn't offer it and always uses the tags.
 - **Max context tokens**: how much history this model is sent. When the endpoint reports a window for the chosen model a **Use N** button offers it, and an empty field is filled in for you. Blank = no cap. Because the model lives on the config, this is per model rather than a ceiling you have to remember to keep under some other number.
 
 **Reasoning / thinking** (the collapsed section under the model) is *per config*, because effort tiers, the wire format and the markers all differ by model and gateway:

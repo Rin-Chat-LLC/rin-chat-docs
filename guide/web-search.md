@@ -1,6 +1,6 @@
 # Web Search in Rin Chat: Live Lookups, Wikipedia and Fandom
 
-> Read this on [rin.chat](https://rin.chat/guide/web-search/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/web-search/), with screenshots. Generated from the guide in Rin Chat 1.1.8; changes made here are overwritten by the next release.
 
 ## Web search
 

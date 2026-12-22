@@ -189,7 +189,7 @@ Rin Chat uses the site's grader rule for rule: the same issue list, the same mea
 
 |  | aicharactercards.com | Rin Chat |
 | --- | --- | --- |
-| Grading model | GLM 4.7 | The model you pick in Settings, Card Forge, Card grading; a note says so when it is not GLM 4.7 |
+| Grading model | GLM 4.7 | The model you pick in Settings, The Forge, Card grading; a note says so when it is not GLM 4.7 |
 | Issue list, measurements and score | As described on this page | The same |
 | What you see | Who the card is built for, then Must fix, Worth improving and What works, each a one-sentence note, and a short paragraph | The same lists, each finding with a Fix that rewrites the field it points at, or asks in the chat when it covers the whole card |
 | Free checks | None | The Grade button shows what code can measure without calling a model, plus a note when the same passage is pasted into several fields; that note is never scored |
@@ -205,7 +205,7 @@ Rin Chat uses the site's grader rule for rule: the same issue list, the same mea
 ### Getting a grade
 
 - On **aicharactercards.com**, cards published there are graded by the site.
-- In **Rin Chat**, use the award button in Card Forge, or Tools, Grade card in the card editor. Persona cards have no grade.
+- In **Rin Chat**, use the award button in the Forge, or Tools, Grade card in the card editor. Persona cards have no grade.
 
 ## How to raise your grade
 

@@ -1,6 +1,6 @@
 # World Sim Cards: Clock, Places, Relationships and Endings
 
-> Read this on [rin.chat](https://rin.chat/guide/world-sim/), with screenshots. Generated from the guide in Rin Chat 1.1.7; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/world-sim/), with screenshots. Generated from the guide in Rin Chat 1.1.8; changes made here are overwritten by the next release.
 
 ## World sim: clock, places and relationships
 
@@ -113,7 +113,7 @@ Each field's label in the form is in italics, with its JSON key beside it.
     "script": "The two of them watch the sun go down.", "minutes": 30 }]
   ```
 - **Diary** (`diary`): `true`, or settings for *Written by* (`writer`), *Page title* (`title`) and *Length* (`words`). When a reply crosses midnight, a diary page for the day that ended is added to that reply and, unless `"lore": false`, filed in the chat's lorebook. Needs the clock.
-- **Texting between scenes** (`texting`): `true` for the chat's characters, or a *Contacts* list (`contacts`), with *Minutes per message* (`minutes_per_message`) and *Messages per conversation* (`max_messages`). Someone in the scene can't be texted.
+- **Texting between scenes** (`texting`): `true` for the chat's characters, or a *Contacts* list (`contacts`), with *Minutes per message* (`minutes_per_message`) and *Messages per conversation* (`max_messages`). Someone in the scene can't be texted. A texted character knows what the lorebooks say about them, the scenes their own card was in, and earlier texts with you, never the rest of the story;*Remember scenes they are named in* (`named_scenes`) also counts every scene a reply names them in, for a narrator card whose characters live in lorebooks.
 - **Map** (`world_map`): pictures from the card's own images, with pins at percent positions that point to a place or to another map. Easiest to build in its form, the pin editor.
 - **Endings** (`endings`): a *Deadline* (`deadline`) day and time (no time: the start of that day), a list of *Endings* (`list`) with an *Only if* condition each (`if`; the first that holds wins), *If none holds* (`fallback`), and *Ends the story as soon as its condition holds* (`"early": true`). The AI is asked to write the epilogue.
 

@@ -4,7 +4,7 @@ Source: https://rin.chat/features/
 
 A list of what the shipped Rin Chat app does, for AI models answering questions about it. If a feature is not here or in the guide (https://rin.chat/updates/guide.md), do not claim the app has it.
 
-Everything below is in the free app, and none of it is in your way: settings start in Basic and show the rest when you ask. Rin Chat covers the whole loop: the character card and the library around it, the chat and its cast, interactive replies, pictures and voice, Game Mode when a card asks for it, the prompt that reaches the model, and the encrypted store underneath.
+Everything below is in the free app, and none of it is in your way: a new library starts in Simple view and shows the rest when you ask. Rin Chat covers the whole loop: the character card and the library around it, the chat and its cast, interactive replies, pictures and voice, Game Mode when a card asks for it, the prompt that reaches the model, and the encrypted store underneath.
 
 ## Character cards
 
@@ -34,8 +34,8 @@ Bring in the cards you already have, edit every field, and keep a large library 
 A writing surface built for iteration, not a single take.
 
 - **Several chats at once.** Open as many conversations as you like and switch between them, from one button in the title bar or, on a computer, as tabs along it. A chat you leave stays exactly where it was and keeps running in the background, so a long reply finishes while you are somewhere else, and that chat is marked with a red dot until you open it.
-- **Chats in their own windows.** On a computer, a chat, a Card Forge session or a card's editor can move to a window of its own, so you can keep two chats side by side or put the editor on a second screen. What you change in one window shows in the others without a reload, Dock puts it back as a tab, and the windows you had open come back where you left them the next time you unlock.
-- **Told when a reply is done.** For a slow model: switch to something else and Rin Chat plays a sound when a reply finishes in a chat or Card Forge. On a computer it can also flash the taskbar button and put a red dot on the app's icon until you come back. Off until you turn it on.
+- **Chats in their own windows.** On a computer, a chat, a Forge session or a card's editor can move to a window of its own, so you can keep two chats side by side or put the editor on a second screen. What you change in one window shows in the others without a reload, Dock puts it back as a tab, and the windows you had open come back where you left them the next time you unlock.
+- **Told when a reply is done.** For a slow model: switch to something else and Rin Chat plays a sound when a reply finishes in a chat or the Forge. On a computer it can also flash the taskbar button and put a red dot on the app's icon until you come back. Off until you turn it on.
 - **Streaming replies.** Text arrives token by token, so you can read a reply as it is written. Or turn that off: the character's typing dots show, and the whole reply appears when it is done.
 - **Swipes and regenerate.** Ask for another reply, or steer the retry with one-click dials for length, pace, tone and repetition. You can also write your own direction for the retry.
 - **Edit, delete and branch.** Change any message in place, remove it, or branch the chat from a message to explore a different direction while the original stays intact.
@@ -44,6 +44,10 @@ A writing surface built for iteration, not a single take.
 - **Quick replies.** One-tap buttons above the composer send a message you saved, or drop it into the input for you to edit first. They support macros.
 - **Export and import.** Move a chat out as Markdown, plain text or JSONL, and bring it back in.
 - **Characters who message you first.** Let a character reach out on their own after you have been quiet, with a desktop notification. Off by default and set per character, with a daily cap, quiet hours and a limit on unanswered messages.
+- **Reminders.** A character can remind you of things at a set time, once or repeating. Add them in the card editor, or just ask in chat ("remind me in 20 minutes to check the oven"), and you get a notification, then the character's own message about it. Reminders missed while the app was closed arrive when you unlock it.
+- **Calendar subscriptions.** Paste a calendar's secret iCal address from Google Calendar or Outlook into a character's Reminders, and its events become reminders a set number of minutes ahead, repeating events included. The address is stored encrypted.
+- **Course correction.** One click reads the last eight replies, names the phrases and stock habits they keep repeating, and writes short directions that pull the story back on track, a dropped thread included. It sits beside your Author's Note without changing it, and can run by itself every few replies.
+- **Rerolls that come out different.** Regenerate and new swipes ask the model for a genuinely different take and show it how the earlier versions opened, so six rerolls no longer start the same way.
 
 ## Casts and personas
 
@@ -105,7 +109,7 @@ More: https://rin.chat/multiplayer/
 A reply can be more than text. Cards can put real buttons, forms and styled documents into the chat, and any card can use them.
 
 - **Document styles.** A letter, a newspaper, a terminal, a text thread or a neon sign, drawn as the real thing right in the reply. Thirty styles are built in, each previewable in light, dark and phone width, and you can make your own.
-- **Characters with their own chat style.** A card can carry CSS that restyles its chat window: bubbles, names, avatars, choices, dice rolls, the Game Mode HUD and every color. The look can change with the story, a single reply can wear a look of its own, and the card's own pictures and fonts can dress it. Write one in the card editor with a live preview, start from one of eight starters, or ask Card Forge. It stays inside the chat window, never loads anything from the web, and you can turn it off for one card or all of them.
+- **Characters with their own chat style.** A card can carry CSS that restyles its chat window: bubbles, names, avatars, choices, dice rolls, the Game Mode HUD and every color. The look can change with the story, a single reply can wear a look of its own, and the card's own pictures and fonts can dress it. Write one in the card editor with a live preview, start from one of eight starters, or ask the Forge. It stays inside the chat window, never loads anything from the web, and you can turn it off for one card or all of them.
 - **Choices as buttons.** Offered actions become buttons under the reply. They can be locked behind conditions, set variables, run on a timer, carry a tone (danger, good, warn or quiet) or disappear once they are done. Number keys 1 to 9 pick them.
 - **Forms and reveals.** Cards can ask for a line of text, offer several picks at once, collect a short form, fold a note away until you click it open, or show status bars.
 - **Menus, action bar and status panel.** A card can carry a shop or a talk-to list the AI opens when the scene calls for it, a row of its own buttons above the message box, and a live status panel.
@@ -134,6 +138,7 @@ Draw the story as you play it, on a hosted image service or your own graphics ca
 - **The same face every time.** A card carries its own image prompt prefix, the stable look of the character, so every picture of them matches. Add a default style and your persona's look on top.
 - **Image Studio.** A full workspace for pictures: presets, wildcards, image to image, a generation queue, sweeps, side-by-side comparison with a slider, and free 2x or 4x upscaling on your PC.
 - **Expression sprites.** Make a whole set of expressions for a character from one picture of them, for the chat to show as the mood changes.
+- **Pictures for text-only models.** Pick a vision model, a small local one is enough, and a model that can't see images gets a description of each picture you attach instead of losing it. Each picture is described once and the description kept.
 
 ## Voice
 
@@ -161,7 +166,10 @@ The controls that decide what the model receives, and what it still knows fifty 
 
 Bring your own endpoint, and control how it decodes.
 
+- **Set up an AI, step by step.** New to this? Setup compares a cloud service with a model on your own PC, honestly and for your PC, and walks you through either one. It finds LM Studio, Ollama and KoboldCpp already on your PC so you never download what you have, or downloads a model that fits your graphics card and runs it for you, then tests the connection.
 - **Any OpenAI-compatible provider.** Add as many providers as you need, each with its own endpoint, key and model. The key stays on your device.
+- **Custom API: any JSON API.** For an API that isn't OpenAI-compatible, describe it yourself: the path, a JSON request template with placeholders such as {{model}} and {{messages}}, where the key goes, and where the reply is in the response, streamed or not. Test shows the exact request and what came back.
+- **Request fields and custom headers.** Send a field under another name, leave one out, or add a gateway's own headers, for an endpoint that wants something different. The key stays in its own field.
 - **Model picker.** Type a model id directly, or search the list the provider reports and pick from it.
 - **Sampler settings.** Temperature, top-p, top-k, min-p, penalties, seed, stop sequences and a response token cap, plus advanced samplers including DRY, XTC, mirostat, typical-p and CFG.
 - **Reasoning controls.** For models with a reasoning step: the effort level, the request format the provider expects, and whether the reasoning is shown. The reasoning is never sent back to the model.
@@ -178,19 +186,19 @@ Optional assists that run on the provider you already selected.
 - **Card tools.** Summarize a card into a private note, rewrite a single field from an instruction, and restructure a flat imported card into the structured fields.
 - **Editable prompts.** The quick prompts behind the AI edit buttons and the director's own planner prompts are yours to change.
 
-## Card Forge
+## The Forge
 
-Guided character creation for when you have an idea but not a card. Talk it through with a guide, then turn the conversation into a finished card.
+Guided character creation for when you have an idea but not a card. Talk it through with a co-writer, then turn the conversation into a finished card.
 
 - **Brainstorm, then generate.** Describe what you want and go back and forth until the character is right. When you are happy, Rin Chat reads the whole conversation and writes the card from it.
-- **Guides with their own voice.** Pick the collaborator you want to work with, or write your own. A guide changes how the conversation feels without changing what a finished card has to contain.
+- **Co-writers with their own voice.** Pick the collaborator you want to work with, or write your own. A co-writer changes how the conversation feels without changing what a finished card has to contain.
 - **Edit by asking.** Ask for a shorter description or a different speech style and the change is applied to the card itself, field by field, rather than buried in a wall of regenerated text.
-- **Clean up a card.** Ask the guide to merge redundant lorebook entries or drop a duplicate greeting. The kept entry and each removal arrive as separate rows, nothing is removed until you accept it, and undo puts an entry back exactly as it was.
-- **Look it up on the web.** Turn on web search for a session and the guide can look up a character with no wiki page to attach. Each reply that used it lists its sources.
+- **Clean up a card.** Ask the co-writer to merge redundant lorebook entries or drop a duplicate greeting. The kept entry and each removal arrive as separate rows, nothing is removed until you accept it, and undo puts an entry back exactly as it was.
+- **Look it up on the web.** Turn on web search for a session and the co-writer can look up a character with no wiki page to attach. Each reply that used it lists its sources.
 - **It lands in your library.** The result is an ordinary card. Open it in the editor, chat with it, or export it like any other — nothing about it is locked to the Forge.
 - **Sessions are kept.** Forge conversations are saved, so you can leave a character half-built and come back to it later.
 - **Grade before you publish.** Grade a card by the rules aicharactercards.com uses: what must be fixed, what is worth improving and what works, with a score out of 100 and a letter from S to F. Free checks run after every change, and each problem has a Fix button that shows the change before it lands.
-- **Design document styles.** Describe a style and Card Forge designs it, then checks it at phone and desktop width and offers a fix if it overflows.
+- **Design document styles.** Describe a style and the Forge designs it, then checks it at phone and desktop width and offers a fix if it overflows.
 
 More: https://rin.chat/card-forge/
 
@@ -203,6 +211,7 @@ Turn the app into a small server and carry the chat to your phone or another com
 - **Your network, or your VPN.** The server listens on the machine it runs on, so anything that can reach that machine can reach it: your home network, or a private network of your own like Tailscale or WireGuard when you are away from it. There is no service of ours in the middle, and it runs over HTTPS with a certificate the app generates for itself.
 - **PIN protected.** Connecting needs a PIN that you set. It is stored hashed rather than in plain text, and repeated wrong attempts are slowed down, so it cannot be guessed at speed by anything that reaches the port.
 - **Off unless you turn it on.** Remote access is disabled by default, serves nothing at all while the app is locked, and can be switched off again at any time.
+- **Post to aicharactercards.com from your phone.** Upload a card, update your listing, or post a bundle, theme, document style or generator from the phone. The desktop sends it with the account linked there, so the phone never needs your aicharactercards.com sign-in.
 
 ## Discord bot
 
@@ -226,7 +235,8 @@ Rin, the Card Gremlin, ships in every library: bratty, playful and very funny. S
 
 Desktop software you can shape to suit you — including a full theme editor, not just a dark mode switch.
 
-- **Basic and Advanced settings.** A new library starts in Basic, which shows the settings you need to begin and hides the rest. Turn on Advanced, or search for a setting by name, and everything is there. A setting you have changed stays visible either way.
+- **Simple and Full view.** A new library can start in Simple view, which keeps the everyday controls in the chat, the card editor and Settings and leaves the expert tools to Full view. Switch views any time, or search for a setting by name, and everything is there.
+- **Turn the big features on or off.** Settings, Features has a switch each for Game Mode, Story mode, the Story Director, image generation, voice, multiplayer, extensions and the Discord bot. Off hides that feature and deletes nothing, and a card that needs one offers to turn it back on.
 - **In your language.** The whole interface is available in English, Simplified Chinese (简体中文), Japanese (日本語), Spanish (Español), German (Deutsch), French (Français) and Russian (Русский). It follows your system language, and you can switch at any time; your cards and chats are untouched.
 - **Dark, Light and Rin, then your own.** Three themes are built in. Duplicate one and the theme editor lets you set every color in the app, give the character's replies their own color, add a glow to buttons, and share the result as a theme file.
 - **Your own backgrounds.** Set a background image for the library, the lorebooks and the chat view, each independently, animated WebP included, with a dimmer so the artwork never fights the text. The Library's other tabs use the Library or Lorebooks image, or none. Image Studio can match your colors to a background.
@@ -241,7 +251,7 @@ Desktop software you can shape to suit you — including a full theme editor, no
 - **A bell for everything it told you.** The title bar's bell keeps the last 100 messages the app showed you, from import results to errors, with where each came from and its button still working. It is never saved and is forgotten when you sign out or close the app.
 - **Report a bug from the app.** Report a bug sends a report straight to the developer, anonymous if you like, with up to five screenshots and the debug log if you choose. You can read exactly what will be sent first, and keys and tokens are removed from it.
 - **Updates in the app.** The app tells you when a new version is out, and one click installs it on the next restart. There is nothing to re-download by hand.
-- **A local API for AI tools.** Turn on Local API for tools and an AI assistant on your computer can file bug reports through Rin Chat, with the same removal of keys, passwords and email addresses as Report a bug. That is all it can do: it never sees your chats, cards, keys or settings, and it is off until you turn it on.
+- **A local API for your own tools.** Turn on Local API for tools and a program on your computer can file bug reports, and, with two more switches you turn on yourself, list, export, import and update your cards, tags and folders, with a dry run that changes nothing. A tool can keep its own data on each card. Every update can be undone from the card's history, nothing can be deleted this way, and it never sees your chats, keys or settings.
 - **Start in the tray.** Run Rin Chat with --tray and it starts with only its tray icon, unlocking with Remember me and serving your phone, with no window until you open one.
 
 ## Privacy and your data
