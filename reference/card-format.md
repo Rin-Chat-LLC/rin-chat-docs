@@ -437,6 +437,7 @@ Nothing in `metadata` is sent to the chat model except through features that say
 ### Features
 
 - `card_type` says what the card is: `"character"` (the default), `"user_persona"` (a card that describes you; it appears in the persona picker and its name becomes `{{user}}`) or `"game_master"` (a Game Master card; chats with it start in Game Mode). Two more values, `"game_persona"` and `"game_and_user_persona"`, mark a persona that carries a Game Mode character sheet.
+- `pronouns` on a persona card is the user's pronouns as one string of five words, in the order `{{sub}}`, `{{obj}}`, `{{poss}}`, `{{poss_p}}`, `{{ref}}`: `"she/her/her/hers/herself"`. A short form such as `"she/her"` works for he, she, they and it. Leave it out when the persona has none.
 - Older readers use booleans, so the editor writes them beside `card_type`: `"persona": true` for persona types (plus `"adventure_persona": true` for the sheet-carrying ones) and `"adventure_mode": true` for a game master. They keep their old names on purpose: an older Rin Chat that does not know a `card_type` value falls back to them, and aicharactercards.com finds game master cards by `"adventure_mode": true`. Write the same booleans if your tool sets a type.
 - A Game Master card can carry its own rules as strings: `game_ruleset` replaces the built-in ruleset (how rolls are read), `game_gm_style` replaces the built-in GM style, and `game_gm_rules` is extra guidance added after both. `"game_clock": false` turns off the countdown clock.
 - Game Mode was called Adventure Mode until Rin Chat 1.0.7, and cards from then use the old names: `card_type` `"adventure_gm"`, `"adventure_persona"` and `"adventure_and_user_persona"`, and the keys `adventure_ruleset`, `adventure_gm_style`, `adventure_gm_rules` and `adventure_clock`. Rin Chat converts them to the new names when it loads or imports a card (a new key wins when a card has both), so a reader should accept either and a writer should write the new ones.
@@ -515,6 +516,8 @@ Write the card fields about the character in the third person: '{{char}} is', 's
 ### Use the macros
 
 `{{char}}` becomes the character's name and `{{user}}` the user's (their persona name). Always write `{{user}}`, never a fixed name for the user. `{{char}}` keeps the card right if the character is renamed; writing the name itself is fine too. Macros work in every text field the model receives, but not in the image prefixes, which are used exactly as written.
+
+The user's pronouns have macros too, the same ones JanitorAI cards use: `{{sub}}` (he, she, they), `{{obj}}` (him, her, them), `{{poss}}` (his, her, their), `{{poss_p}}` (his, hers, theirs) and `{{ref}}` (himself, herself, themselves). They come from the user's persona, and are they/them until the user sets some. Write the sentence for he or she and Rin Chat changes the verbs to match: `{{sub}} walks in and sits` reads 'they walk in and sit'. A pronoun that starts a sentence gets its capital letter.
 
 ### Do not write for the user
 

@@ -58,7 +58,7 @@ Decide who is in the scene, including you.
 - **Members only know what they saw.** A character added partway through is sent only the messages from while it was in the group, so it cannot repeat secrets told before it arrived. Send a member the whole chat when it was meant to be there all along.
 - **The model picks the speaker.** Ask who should speak next. The model reads who was addressed and what fits, and a plain rotation takes over when that is unclear.
 - **Auto mode.** Let the members answer each other for a set number of turns while you read.
-- **Personas.** A persona holds your display name, the name the model sees, your appearance, your personality and example lines of your dialogue. A persona card's own lorebook, and the shared lorebooks attached to it, work in every chat you play as that persona.
+- **Personas.** A persona holds your display name, the name the model sees, your pronouns, your appearance, your personality and example lines of your dialogue. Cards written with JanitorAI's pronoun macros use your pronouns, and the verbs around them follow. A persona card's own lorebook, and the shared lorebooks attached to it, work in every chat you play as that persona.
 - **Temporary personas.** Write a persona that belongs to one chat only, then promote it to your saved list if you want to keep it.
 
 ## World building
