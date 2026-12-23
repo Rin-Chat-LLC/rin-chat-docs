@@ -1,6 +1,6 @@
 # Chatting in Rin Chat: Swipes, Personas and Direct Chat
 
-> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.1.8; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.1.9; changes made here are overwritten by the next release.
 
 ## Chatting: the essentials
 
@@ -112,6 +112,8 @@ A **persona** is your side of the roleplay — and it is a **card**, like any ch
 A **game persona** is a persona with a character sheet for Game Mode — abilities, gear, level. Tick **Game character sheet** in the editor's Game features section (the type stays User Persona) and the **Character sheet** appears under it; the card then shows up in the Game Mode character builder's "Load a saved game persona" list, and characters you build there are saved as these cards.
 
 Two names, two jobs: the **name** is what the model receives as `{{user}}` and what labels your lines in the transcript; the optional **display name** is only for the app's own dropdowns and message headers. Set just the name if you want them the same.
+
+**Pronouns**, at the top of a persona card's Character section, fill in cards written for anyone: ones that say `{{sub}}`, `{{obj}}`, `{{poss}}`, `{{poss_p}}` and `{{ref}}` instead of he or she, as many JanitorAI cards do. Pick a set, or change any of the five words to use your own. The verbs follow, so they/them reads "they were", not "they was". They are also told to the model with your persona. Until you choose, these cards say they/them.
 
 Your persona's **appearance** and **personality** go to the model every turn — the character needs to know who it's talking to. **Dialogue examples** don't: they're sent only when something is writing *as you* (`/impersonate`, the Story Director). Example lines are the strongest style cue a prompt carries, so including yours in every reply nudged characters toward your phrasing and encouraged them to write your side of the scene.
 

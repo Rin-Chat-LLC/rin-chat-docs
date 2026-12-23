@@ -1,6 +1,6 @@
 # Macros and Regex Scripts
 
-> Read this on [rin.chat](https://rin.chat/guide/macros/), with screenshots. Generated from the guide in Rin Chat 1.1.8; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/macros/), with screenshots. Generated from the guide in Rin Chat 1.1.9; changes made here are overwritten by the next release.
 
 ## Macros
 
@@ -16,6 +16,7 @@ Macros are `{{...}}` tokens expanded when text is sent. Type `{{` — in the mes
 #### Names
 
 - `{{char}}`: the character's name. `{{user}}` — your persona's name. `{{persona}}` — your persona's description.
+- `{{sub}}` (he, she, they), `{{obj}}` (him, her, them), `{{poss}}` (his, her, their), `{{poss_p}}` (his, hers, theirs) and `{{ref}}` (himself, herself, themselves): your persona's pronouns, the same macros JanitorAI cards use. Write the sentence for he or she and the verbs change with the pronoun: `where {{sub}} was` reads "where they were", `{{sub}} walks in and sits` reads "they walk in and sit". A pronoun that starts a sentence gets its capital, and `{{Sub}}` always has one. If a verb far from its pronoun is missed, write both: `{{if sub == they}}stare{{else}}stares{{/if}}`.
 - Old-style `<USER>`, `<BOT>` and `<CHAR>` tags from imported cards are converted automatically.
 - `{{group}}`: everyone in a group chat (the character alone otherwise). `{{notChar}}` — everyone but the character. `{{charIfNotGroup}}` — the character's name, or nothing in a group.
 - `{{role:Brother}}`: in a multiplayer game, the player the host gave the card's Brother role; otherwise the same as `{{user}}`.
@@ -133,6 +134,9 @@ Every macro, by what it's for. Names work in any capitals. Type `{{` (or press `
 | `{{char}}` | The character's name. | `Hi, {{char}}! → Hi, Rin!` |
 | `{{user}}` | Your persona's name. | `{{user}} waves. → Alex waves.` |
 | `{{persona}}` | Your persona's description. | `{{persona}} → a traveling merchant` |
+| `{{sub}} / {{obj}}` | Your persona's pronoun as the subject or the object. The verbs around {{sub}} follow it. | `{{sub}} was late. → They were late.` |
+| `{{poss}} / {{poss_p}}` | Your persona's possessive, before a noun or standing alone. | `{{poss}} bag, it's {{poss_p}} → her bag, it's hers` |
+| `{{ref}}` | Your persona's reflexive pronoun. | `about {{ref}} → about himself` |
 | `{{group}}` | Everyone in a group chat (the character alone in a one-on-one). | `{{group}} → Rin, Ada` |
 | `{{groupNotMuted}}` | Everyone in a group chat except muted members (mute from the speaker icon on their chip). | `{{groupNotMuted}} → Rin` |
 | `{{notChar}}` | Everyone in the chat except the character. | `{{notChar}} → Alex, Ada` |

@@ -1,6 +1,6 @@
 # The Forge: Build Characters and Lorebooks with AI
 
-> Read this on [rin.chat](https://rin.chat/guide/card-forge/), with screenshots. Generated from the guide in Rin Chat 1.1.8; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/card-forge/), with screenshots. Generated from the guide in Rin Chat 1.1.9; changes made here are overwritten by the next release.
 
 ## The Forge (build characters, lorebooks and more with an AI co-writer)
 

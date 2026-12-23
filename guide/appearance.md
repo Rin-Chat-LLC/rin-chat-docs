@@ -1,6 +1,6 @@
 # Themes, Colors and Backgrounds
 
-> Read this on [rin.chat](https://rin.chat/guide/appearance/), with screenshots. Generated from the guide in Rin Chat 1.1.8; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/appearance/), with screenshots. Generated from the guide in Rin Chat 1.1.9; changes made here are overwritten by the next release.
 
 ## Appearance, themes & backgrounds
 
@@ -23,7 +23,7 @@ Looks are split across three leaves under **Customization**: Theme & Colors (the
 
 **Chat display** (Chat Display) is how the transcript looks and reads; nothing there changes what the model sees. Its cards:
 
-- **Message layout**: which side *Your messages* sit on (right, opposite the character, or left, on the same side); which corner the hover *Message buttons* appear in (top right, top left, bottom right or bottom left); *Timed choices*; avatars for the character and for you, and the *Avatar size* a chat starts with (click any avatar in a chat to switch it between small and large, or shift-click one to see it on its own); *Character expressions* as a side panel, a visual novel stage above the chat, or hidden, and *Choosing the expression* from the reply offline (built in), with the emotion classifier, or only when the reply asks for one (see the card format section); *Auto-close italics*, so an unclosed `*italic*` can't bleed across a message; and *Wrap long lines in code blocks*.
+- **Message layout**: which side *Your messages* sit on (right, opposite the character, or left, on the same side); which corner the hover *Message buttons* appear in (top right, top left, bottom right or bottom left); *Timed choices*; avatars for the character and for you, and the *Avatar size* a chat starts with (click any avatar in a chat to switch it between small and large, or shift-click one to see it on its own); *Character expressions* as a side panel, a visual novel stage above the chat, or hidden; *Expression name*, which names the current one under its sprite in the side panel; *Choosing the expression* from the reply offline (built in), with the emotion classifier, or only when the reply asks for one (see the card format section); *Auto-close italics*, so an unclosed `*italic*` can't bleed across a message; and *Wrap long lines in code blocks*.
 - **Sending & scrolling**: *Press Enter to send*; *Keep the keyboard open after sending* (Android app and phone remote access: off, tapping Send in a chat, the Forge or Direct chat closes the on-screen keyboard so the reply has the screen); whether a plain click on Continue or Impersonate opens the instructions box first (Shift-click then skips it); *Show replies as they're written* (off, a reply shows the typing dots until it is done, then appears all at once, and the chat holds still meanwhile); and *When a reply finishes*: keep the whole reply on screen, jump to the end of the reply, jump to the start of the reply, or stay where I am.
 - **Chat titles**: the AI chat-title settings and the *New chat name format* (MM/DD/YYYY, DD/MM/YYYY or YYYY-MM-DD) for chats that aren't AI-named.
 - **Thinking display**: whether a reasoning model's Thinking block starts expanded. Only how the block displays is set here; whether it's parsed at all belongs to the generation config.
@@ -35,6 +35,6 @@ Looks are split across three leaves under **Customization**: Theme & Colors (the
 
 **Import & Export** (Import & Export, under System) is what happens to things coming into Rin Chat and leaving it:
 
-- **Import**: *New tags on import* (ask, keep all, only tags you already have, or none) and, on the desktop, your *Linked folders* and *Migrate from SillyTavern*.
+- **Import**: *New tags on import* (ask, keep all, only tags you already have, or none), *Ticked when asked* (what the question starts with) and, on the desktop, your *Linked folders* and *Migrate from SillyTavern*.
 - **Automatic tags** (both off until you turn them on): tag an imported card when you change its content (`edited`) or replace its image (`new art`); you can rename either tag. Turning the first on also tags imported cards you'd already edited. Cards you made in Rin Chat never get these tags.
 - **Export**: *Export uses*, the Name or the Display name an exported file is named after, and, on the desktop, the *Export folder* where exports, backups and saved pictures go.

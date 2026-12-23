@@ -87,6 +87,7 @@ Light game mechanics inside an ordinary chat, for cards that ask for them. The m
 - **Bookkeeping that catches slips.** After each reply the app checks it against the sheet and the roster and tells the game master when a dead character speaks or money is spent that you did not have. Turn on sheet sync and one short extra call also records what a reply narrated but never wrote down.
 - **Per card, not a mode you switch on.** A card declares that it wants Game Mode. Every other chat is untouched, with no extra buttons and nothing added to the prompt.
 - **A world that keeps time.** A world sim card runs an in-story clock, on real calendar dates if it likes, with places that keep their own hours on each day of the week, characters who keep schedules, events, gifts, a map and a calendar. Each morning brings the day's weather for the card's climate and season, shown above the chat and told to the AI, and each greeting can open at its own time and place.
+- **Text the characters between scenes.** On a card with texting, you can message a character while the story is somewhere else. They know the scenes they were part of, your earlier texts and what the lorebooks say about them, and what happened while they were away only if you tell them.
 
 More: https://rin.chat/game-mode/
 
@@ -191,8 +192,14 @@ Optional assists that run on the provider you already selected.
 Guided character creation for when you have an idea but not a card. Talk it through with a co-writer, then turn the conversation into a finished card.
 
 - **Brainstorm, then generate.** Describe what you want and go back and forth until the character is right. When you are happy, Rin Chat reads the whole conversation and writes the card from it.
-- **Co-writers with their own voice.** Pick the collaborator you want to work with, or write your own. A co-writer changes how the conversation feels without changing what a finished card has to contain.
-- **Edit by asking.** Ask for a shorter description or a different speech style and the change is applied to the card itself, field by field, rather than buried in a wall of regenerated text.
+- **Co-writers with their own voice.** Pick the collaborator you want to work with, or write your own. A co-writer changes how the conversation feels without changing what a finished card has to contain. The Forge can write one with you too, or improve one that asks too many questions, and you can try it on a new character straight away.
+- **Edit by asking.** Ask for a shorter description or a different speech style and the change is applied to the card itself, field by field, rather than buried in a wall of regenerated text. Simple requests such as swapping two greetings or renaming the character are done by the app, with no call to a model.
+- **Test drive before you save.** Chat with the character as the card stands, unsaved changes included. When a reply is off, press Not like them and say why, and the co-writer proposes a change to the field behind it. Try again answers the same line with the changed card. Nothing said there is saved.
+- **Lock what is already right.** A padlock beside a field or greeting keeps the co-writer from changing it, rebuilds included, and the app enforces it whatever the model does. You can still type in it yourself.
+- **Three takes, at the length you want.** Ask for three takes on a field and compare three separate versions side by side. Any rewrite can be set to short, medium, long, very long or your own number of words.
+- **Find contradictions.** One read of the whole card lists passages that cannot both be true, like an orphan whose mother calls, with both quotes, the reason and a Fix button.
+- **Trim to a token target.** See what a card sends with every reply, field by field, and pick a target. The longest fields are cut first, never by more than half, as changes you review.
+- **Character sheets for Game Mode.** Turn it on for a session and the co-writer can set the starting sheet when you ask: abilities, class, level, health, inventory and money, for a game persona or a character that carries a sheet.
 - **Clean up a card.** Ask the co-writer to merge redundant lorebook entries or drop a duplicate greeting. The kept entry and each removal arrive as separate rows, nothing is removed until you accept it, and undo puts an entry back exactly as it was.
 - **Look it up on the web.** Turn on web search for a session and the co-writer can look up a character with no wiki page to attach. Each reply that used it lists its sources.
 - **It lands in your library.** The result is an ordinary card. Open it in the editor, chat with it, or export it like any other — nothing about it is locked to the Forge.

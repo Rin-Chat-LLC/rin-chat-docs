@@ -1,6 +1,6 @@
 # Troubleshooting Rin Chat
 
-> For AI models and tools that help someone set up Rin Chat or fix a problem with it. Generated from the app's own Guide on every release (this copy is version 1.1.8), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that help someone set up Rin Chat or fix a problem with it. Generated from the app's own Guide on every release (this copy is version 1.1.9), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - Ask which provider and model they use and the exact error text before guessing. Most problems are the provider's key, credit, model name or limits.
 - Rin Chat stores chats and keys on the person's computer. Never ask them to paste an API key, password or recovery key into a chat.
@@ -102,7 +102,7 @@ A **provider** is the AI that writes the replies. Rin Chat doesn't ship a model 
 **Common setups:**
 
 - **Contest Prize API**: if your linked aicharactercards.com account won a contest prize, it appears under LLM Providers and in setup. Like the alpha proxy it needs no URL or key and offers a fixed list of models, for chat only (no images). The prize is a daily token allowance: the provider row and the line under the chat show what is left today, when it resets and when the prize ends. When the day's tokens are used up, replies say so plainly and stop until the reset.
-- **LM Studio**: start its local server, URL `http://localhost:1234/v1`, no key. Load a model in LM Studio first so it appears in the list.
+- **LM Studio**: start its local server, URL `http://localhost:1234/v1`, no key. Load a model in LM Studio first so it appears in the list, with a context length at least as large as the generation config's **Max context tokens**. Temperature, Top P, Top K, Min P and the penalties work there; LM Studio ignores DRY, XTC, Typical P and Mirostat.
 - **Ollama**: `http://localhost:11434/v1`, no key. Pull a model with `ollama pull <name>` first. Rin Chat talks to Ollama through its own API rather than `/v1`, so Min P, Top K and Repetition penalty work, and the context size is the generation config's **Max context tokens**, sent with every request. Ollama's own context setting and a model's built-in one no longer apply. When the model is already loaded with at least that much context, Rin Chat keeps the loaded size, so switching between configs on one model does not reload it. If Ollama had to put part of the model on the CPU, which makes replies slower, a notice says how much and offers **Fit it**, which lowers the config's Max context tokens to what fits on the graphics card, or says the model is too big for the card. To use `/v1` instead, turn off **Ollama's own API** on the provider's page.
 - **KoboldCpp**: `http://localhost:5001/v1`; llama.cpp, whatever host:port it prints, ending in `/v1`. No key for local.
 - **Text Generation WebUI** (oobabooga) — start it with `--api --listen --listen-host 127.0.0.1`, URL `http://127.0.0.1:5000/v1`, no key. All three flags: with `--api` alone the server answers but refuses the app's requests, and you get “Failed to fetch”. `--public-api` is only for reaching it from another machine, and the address it prints changes every launch, so don't use that one here.

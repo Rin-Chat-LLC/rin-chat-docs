@@ -1,6 +1,6 @@
 # Writing a game for Rin Chat's Game Mode
 
-> For AI models and tools that write Game Master cards for Rin Chat's Game Mode. Generated from the app's own Guide on every release (this copy is version 1.1.8), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write Game Master cards for Rin Chat's Game Mode. Generated from the app's own Guide on every release (this copy is version 1.1.9), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 How to write the card file:
 
@@ -629,6 +629,9 @@ Every macro, by what it's for. Names work in any capitals. Type `{{` (or press `
 | `{{char}}` | The character's name. | `Hi, {{char}}! → Hi, Rin!` |
 | `{{user}}` | Your persona's name. | `{{user}} waves. → Alex waves.` |
 | `{{persona}}` | Your persona's description. | `{{persona}} → a traveling merchant` |
+| `{{sub}} / {{obj}}` | Your persona's pronoun as the subject or the object. The verbs around {{sub}} follow it. | `{{sub}} was late. → They were late.` |
+| `{{poss}} / {{poss_p}}` | Your persona's possessive, before a noun or standing alone. | `{{poss}} bag, it's {{poss_p}} → her bag, it's hers` |
+| `{{ref}}` | Your persona's reflexive pronoun. | `about {{ref}} → about himself` |
 | `{{group}}` | Everyone in a group chat (the character alone in a one-on-one). | `{{group}} → Rin, Ada` |
 | `{{groupNotMuted}}` | Everyone in a group chat except muted members (mute from the speaker icon on their chip). | `{{groupNotMuted}} → Rin` |
 | `{{notChar}}` | Everyone in the chat except the character. | `{{notChar}} → Alex, Ada` |

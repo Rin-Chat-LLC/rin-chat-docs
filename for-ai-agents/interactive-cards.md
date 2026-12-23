@@ -1,6 +1,6 @@
 # Writing interactive Rin Chat cards
 
-> For AI models and tools that write interactive Rin Chat cards: choice buttons, forms, living worlds, document styles, macros, generators and regex scripts. Generated from the app's own Guide on every release (this copy is version 1.1.8), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write interactive Rin Chat cards: choice buttons, forms, living worlds, document styles, macros, generators and regex scripts. Generated from the app's own Guide on every release (this copy is version 1.1.9), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - A card is an AICC character card. Its full shape and rules: https://rin.chat/card-format.md
 - The markup below is written in the card's text (greetings, description, system prompt) or taught to the model there, so the model writes it in its replies and the app renders it.
@@ -560,6 +560,7 @@ Macros are `{{...}}` tokens expanded when text is sent. Type `{{` — in the mes
 #### Names
 
 - `{{char}}`: the character's name. `{{user}}` — your persona's name. `{{persona}}` — your persona's description.
+- `{{sub}}` (he, she, they), `{{obj}}` (him, her, them), `{{poss}}` (his, her, their), `{{poss_p}}` (his, hers, theirs) and `{{ref}}` (himself, herself, themselves): your persona's pronouns, the same macros JanitorAI cards use. Write the sentence for he or she and the verbs change with the pronoun: `where {{sub}} was` reads "where they were", `{{sub}} walks in and sits` reads "they walk in and sit". A pronoun that starts a sentence gets its capital, and `{{Sub}}` always has one. If a verb far from its pronoun is missed, write both: `{{if sub == they}}stare{{else}}stares{{/if}}`.
 - Old-style `<USER>`, `<BOT>` and `<CHAR>` tags from imported cards are converted automatically.
 - `{{group}}`: everyone in a group chat (the character alone otherwise). `{{notChar}}` — everyone but the character. `{{charIfNotGroup}}` — the character's name, or nothing in a group.
 - `{{role:Brother}}`: in a multiplayer game, the player the host gave the card's Brother role; otherwise the same as `{{user}}`.
@@ -677,6 +678,9 @@ Every macro, by what it's for. Names work in any capitals. Type `{{` (or press `
 | `{{char}}` | The character's name. | `Hi, {{char}}! → Hi, Rin!` |
 | `{{user}}` | Your persona's name. | `{{user}} waves. → Alex waves.` |
 | `{{persona}}` | Your persona's description. | `{{persona}} → a traveling merchant` |
+| `{{sub}} / {{obj}}` | Your persona's pronoun as the subject or the object. The verbs around {{sub}} follow it. | `{{sub}} was late. → They were late.` |
+| `{{poss}} / {{poss_p}}` | Your persona's possessive, before a noun or standing alone. | `{{poss}} bag, it's {{poss_p}} → her bag, it's hers` |
+| `{{ref}}` | Your persona's reflexive pronoun. | `about {{ref}} → about himself` |
 | `{{group}}` | Everyone in a group chat (the character alone in a one-on-one). | `{{group}} → Rin, Ada` |
 | `{{groupNotMuted}}` | Everyone in a group chat except muted members (mute from the speaker icon on their chip). | `{{groupNotMuted}} → Rin` |
 | `{{notChar}}` | Everyone in the chat except the character. | `{{notChar}} → Alex, Ada` |
