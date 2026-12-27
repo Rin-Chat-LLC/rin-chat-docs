@@ -1,6 +1,6 @@
 # Getting Started with Rin Chat
 
-> Read this on [rin.chat](https://rin.chat/guide/getting-started/), with screenshots. Generated from the guide in Rin Chat 1.1.9; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/getting-started/), with screenshots. Generated from the guide in Rin Chat 1.2.0; changes made here are overwritten by the next release.
 
 ## Getting started
 
@@ -110,7 +110,7 @@ Rin Chat checks for a new version once when it starts, and shows a strip at the 
 **In a chat**, most of these act on the *last* message. All of them can be rebound or switched off in the **In-chat shortcuts** card of Settings → Shortcuts, which also has **Reset to defaults**.
 
 - `Ctrl`+`R` Regenerate last reply.
-- `←` Previous swipe / `→` Next swipe / new one: step through that reply's alternates, and `→` past the last one generates a new alternate.
+- `←` Previous swipe / `→` Next swipe / new one: step through that reply's alternates, and `→` past the last one generates a new alternate. In a chat you haven't started, they page through the character's greetings instead.
 - `E` Edit last message · `C` Continue last reply.
 - `/` Jump to composer (the message box) · `?` Show shortcuts (this list, in the chat).
 - `Ctrl`+`F` Find in chat: searches every message, with find and replace (see Chatting: the essentials).

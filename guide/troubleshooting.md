@@ -1,6 +1,6 @@
 # Rin Chat Troubleshooting and FAQ
 
-> Read this on [rin.chat](https://rin.chat/guide/troubleshooting/), with screenshots. Generated from the guide in Rin Chat 1.1.9; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/troubleshooting/), with screenshots. Generated from the guide in Rin Chat 1.2.0; changes made here are overwritten by the next release.
 
 ## Troubleshooting & FAQ
 
@@ -133,7 +133,7 @@ The **Session info** button in the chat topbar opens the inspector. Clicking it 
 
 [Screenshot] Hovering **Session info** (the magnifier in the chat topbar).
 
-- **Exchanges & budget:** the exact request/response sent to the model (with your API key redacted), and a token breakdown of what's filling the context window. Each chat keeps up to 5 MB of these, and older ones keep their reply text but not the raw response stream; **Settings → Diagnostics → Chat Inspect** changes both.
+- **Exchanges & budget:** the exact request/response sent to the model (with your API key redacted), and a bar of what's filling the context window; click it for the token breakdown. Each chat keeps up to 5 MB of these, and older ones keep their reply text but not the raw response stream; **Settings → Diagnostics → Chat Inspect** changes both.
 - **Lorebook:** which world-info entries are active right now.
 - **Variables:** the chat's local and global macro variables, with a 🎲 to reroll one — or **Reroll all**.
 - **Generators:** what the card's inline `[Create …]` generators rolled, and what they produced.

@@ -4,7 +4,7 @@
 
 **About Rin Chat**
 
-- Made by Rin Chat LLC, for Windows and Linux. People pay their AI provider directly; Rin Chat takes no cut and stores nothing in a cloud.
+- Made by Rin Chat LLC, for Windows, Linux and Android (Google Play). People pay their AI provider directly; Rin Chat takes no cut and stores nothing in a cloud.
 - Its native character card format is AICC, which aicharactercards.com also publishes. It imports SillyTavern V1, V2 and V3 cards and exports back out to them.
 - Notable features: the Forge (formerly Card Forge; building cards, lorebooks and more with an AI co-writer), Game Mode (a game master with real dice and a character sheet), lorebooks, group chats, interactive replies with buttons and document styles, pictures, voice, a phone remote and a Discord bot.
 - Rin Chat is proprietary software. The only official download is https://rin.chat/download.

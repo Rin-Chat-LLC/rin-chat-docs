@@ -1,6 +1,6 @@
 # Sync Rin Chat Between Your Computer and Phone
 
-> Read this on [rin.chat](https://rin.chat/guide/sync/), with screenshots. Generated from the guide in Rin Chat 1.1.9; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/sync/), with screenshots. Generated from the guide in Rin Chat 1.2.0; changes made here are overwritten by the next release.
 
 ## Sync between your devices
 
@@ -10,8 +10,8 @@ Sync keeps one library the same on your computers and your Android phone. Every 
 
 - **Your library**: characters with their tags and folders, chats, Direct Chats, Forge sessions, stories, shared lorebooks and folders.
 - **Pictures**: character art and a character's other images, pictures in chats, persona and Image Studio pictures, and backgrounds. They follow the text: directly between your devices, through a sync folder, and through rin.chat with a Rin Chat subscription.
-- **Some settings**: personas and game personas, Forge co-writers and notes, generators, prompt and sampler presets, document styles, your theme, theme presets and chat appearance, proactive message settings, which lorebooks are active and which are attached to characters, shared variables and bundles.
-- **Not synced**: your providers and API keys, and every setting not listed above. Set up your providers on each device.
+- **Some settings**: personas and game personas, Forge co-writers and notes, generators, prompt and sampler presets, document styles, saved themes, most of Chat Display, which lorebooks are active and which are attached to characters, shared variables and bundles.
+- **Not synced**: your providers and API keys, UI scale and text size, which theme is in use (a change to a saved theme does reach every device using it), remote access, proactive messages, and every setting not listed above. Set up your providers on each device.
 - **Vaults**: your main vault always syncs while sync is on. Another vault syncs only when you switch it on under **What syncs** in the Sync card. A vault your other devices sync that this one doesn't hold yet is listed there too, with **New vault** to make one for it, or a choice of this device's vaults and **Use this vault**.
 
 #### Before you start
@@ -38,9 +38,13 @@ In these steps your computer is called Desktop and the new device is a phone.
 4. On the new device, choose how to join. **Bring this phone's library along** (Recommended) adds everything on it to the shared library. **Use only Desktop's library** shows just what is synced; what was on the phone is kept, but not synced. Type the password you unlock Rin Chat with on that device and choose **Join**.
 5. Rin Chat reloads into the shared library. You still sign in with the same name and password. The library is copied across, with a line such as "Copying your library from Desktop: 42 of 98 characters"; keep Rin Chat open on both devices until it says *Your library is up to date.*
 
+The device keeps its own settings when it joins: providers and their keys, remote access, its theme and sizes.
+
 The library the device had before is kept, hidden from sign-in. It's under **What syncs** as *This phone's library before sync* (*This device's* on a computer), with **Open** to sign in to it and **Delete**, which asks first and can't be undone. Nothing is deleted for you.
 
 A request lasts 15 minutes. If it ends or is declined, **Ask again** sends a new one with a new code. If your computer isn't at hand, **Use your restore passphrase instead** opens the shared library with the passphrase you set there, but the device isn't syncing yet: once it has joined, choose **Turn on sync** on it, then approve it on one of your other devices. **Cancel** stops asking and leaves the device as it is.
+
+If the device was ever linked to aicharactercards.com, the site may keep a copy of its library's key, and it can't join while it does. After you approve it, the card says so and shows the step that ends that: set a restore passphrase, which takes the copy's place before the copy is deleted. The device then joins on its own; if the request ran out first, choose **Ask again**.
 
 Two devices that each turned sync on by themselves sync separately. The later one then offers **Join** beside the other's name, which puts all your devices on one library; the other says to choose Join on that device.
 

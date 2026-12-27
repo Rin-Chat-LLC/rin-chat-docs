@@ -1,6 +1,6 @@
 # Use Rin Chat from Your Phone's Browser
 
-> Read this on [rin.chat](https://rin.chat/guide/phone-remote/), with screenshots. Generated from the guide in Rin Chat 1.1.9; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/phone-remote/), with screenshots. Generated from the guide in Rin Chat 1.2.0; changes made here are overwritten by the next release.
 
 ## Phone remote access
 
@@ -13,8 +13,9 @@ Rin Chat can serve its own chat page to a phone or tablet. Turn it on in Setting
 - Browse the whole library: **Chats** and **Characters** tabs with search, favorites and folders, a **Sort and filter** menu on Chats, and **Show older chats** for a long list.
 - Open a character's page (its notes, tags and chats with it) and **edit characters and lorebooks** too, system prompt included, in the full card editor: a connected phone is a real client, not a viewer. What stays desktop-only, permanently: your vault and account, provider API keys, the data folder, and administration of the remote server itself.
 - Start a new chat or resume a saved one, send messages with live streaming, and **Stop** a reply mid-flight.
-- Per message: swipe between alternates (or use the arrows under it), **Regenerate** the last reply, and **⋯** for **Copy**, **Edit**, **Delete** (it asks first) and more.
-- The **+** beside the message box holds *Continue*, *Impersonate* (it drafts your next message; type instructions first if you like), *Make a picture*, *Pictures*, *Attach a file*, *Dictate*, *Send with directions*, *Regenerate with directions* and *Undo last exchange*, each when it applies. **⋯** on a message opens its actions, and **⋯** in the header the chat's options. With a hardware keyboard, `Ctrl`/`⌘`+`Enter` sends.
+- Per message: swipe between alternates (or use the arrows under it), **Regenerate** the last reply (hold it for *Regenerate with directions* or *Continue*), and **⋯** for all three, **Copy**, **Edit**, **Delete** (it asks first) and more.
+- Hold **Send** for *Impersonate*, *Send with directions*, *Send as* the character, and *Generate with directions*, which asks for the next reply and leaves what you typed in the box.
+- The **+** beside the message box holds *Continue*, *Impersonate* (it drafts your next message; type instructions first if you like), *Make a picture*, *Pictures*, *Attach a file*, *Dictate*, *Send with directions*, *Regenerate with directions* and *Undo last exchange*, each when it applies, and the chat's *Reply length*. **⋯** on a message opens its actions, and **⋯** in the header the chat's options. With a hardware keyboard, `Ctrl`/`⌘`+`Enter` sends.
 - Group chats get a cast row for "have this one respond now"; pictures generated in the chat show up too. **Message text size**, at the top of the phone's own Settings (**More → Settings**), steps the text smaller or larger.
 - Post to aicharactercards.com, with the account linked on the computer: **Upload** and **Update on site** in the card editor's **Import / Export** menu, and **Post to aicharactercards.com** for bundles, themes, document styles and generators. The computer sends them, so your sign-in never reaches the phone; a card's submit form opens in a new tab.
 - The phone's **Back** closes whatever is open on top first, such as a message's actions, the **Sort and filter** menu, an enlarged picture or search, before it leaves the screen; on the Characters or More tab it goes to Chats.
@@ -35,7 +36,7 @@ Rin Chat can serve its own chat page to a phone or tablet. Turn it on in Setting
 
 **Reaching it from outside the house** — install **Tailscale** (or another private VPN) on both devices, sign both into the same account, and a **VPN address** appears in the panel — open that one from anywhere and everything works exactly as it does at home. A note on exposure: the server listens on all of the computer's network interfaces, so on a typical home network behind a router it is reachable only from your own devices — but on a network you don't control (public IP, hotel or coworking Wi-Fi) treat it as reachable by anyone on that network, and either leave remote access off there or use the VPN address. Never port-forward it to the open internet.
 
-**On iPhone:** Share → **Add to Home Screen** (**More → Add to Home Screen** on the phone shows how): it opens without the address bar and behaves like an app.
+**On iPhone:** Share → **Add to Home Screen** (**More → Add to Home Screen** on the phone shows how): it opens without the address bar and behaves like an app. When Rin Chat is updated on your PC, the phone shows a **Reload** button to switch to the new version; **More → Reload** does the same any time.
 
 **The phone can't connect at all?** That's almost always the firewall, not Rin Chat — the request never arrives. Windows usually marks home Wi-Fi as a *Public* network and blocks incoming connections whatever you've allowed: set it to *Private* (Windows Settings → Network & internet → your Wi-Fi). Some routers also have *AP isolation* or a guest network that stops devices seeing each other; a VPN sidesteps both. The Remote Access panel has the full walkthrough.
 

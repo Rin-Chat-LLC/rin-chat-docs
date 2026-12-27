@@ -1,6 +1,6 @@
 # AI Image Generation: In Chat, ComfyUI and Image Studio
 
-> Read this on [rin.chat](https://rin.chat/guide/images/), with screenshots. Generated from the guide in Rin Chat 1.1.9; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/images/), with screenshots. Generated from the guide in Rin Chat 1.2.0; changes made here are overwritten by the next release.
 
 ## Image generation in chats
 
@@ -57,7 +57,7 @@ Running the server on another machine? Start ComfyUI with `--listen` so it accep
 
 A generator on its own: no character, no chat, just an image provider and what you type. It is a tab of **Tools** in the title bar, shown once an image provider is configured. A render keeps going while you are on another tab or screen. Press `Esc` to leave.
 
-The screen has three parts: the **form** on the left, the **picture** you are looking at in the middle with everything that made it beside it, and the **gallery** of everything you've made on the right (under the picture on a narrow window).
+The screen has three parts: the **form** on the left, the **picture** you are looking at in the middle with everything that made it beside it, and the **gallery** of everything you've made on the right (under the picture on a narrow window). On a phone they are one column: the prompt, **Generate**, an **Options** section holding the rest of the form, then the picture and the gallery.
 
 #### The form
 

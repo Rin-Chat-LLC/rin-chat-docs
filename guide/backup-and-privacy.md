@@ -1,6 +1,6 @@
 # Backup, Export, Account Security and Privacy
 
-> Read this on [rin.chat](https://rin.chat/guide/backup-and-privacy/), with screenshots. Generated from the guide in Rin Chat 1.1.9; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/backup-and-privacy/), with screenshots. Generated from the guide in Rin Chat 1.2.0; changes made here are overwritten by the next release.
 
 ## Export, import & backup
 
@@ -29,7 +29,7 @@ While a backup runs you can keep using the app. Its progress shows what it is on
 
 - **Settings only** (the **Settings backup** card: *Export settings* and *Import settings*, which overwrites the matching settings on this device): every setting as a shareable JSON: providers (keys stripped), configs, prompts, regex, macros, quick replies, themes, shortcuts, voice setup, Forge co-writers and sessions, Direct Chats. Safe to hand to someone: no keys, no cards, no chats. The only things left out are machine-specific: the remote-access setup, the AICC login token, the debug log, trained-voice file paths and telemetry ids. (Personas and game characters are cards, so they travel in a full backup, not here.)
 - **One card**: native AICC JSON (everything intact) or a SillyTavern-compatible export.
-- **One chat**: Markdown, plain text, or JSONL (from **Export chat** in the chat's sidebar).
+- **One chat**: Markdown, plain text, or JSONL (from **Export chat** in the chat's sidebar, or on a phone in the chat's **⋯** menu).
 
 **Importing a chat, or moving one to another character.** A JSONL chat, exported from Rin Chat or from SillyTavern, goes into any character from that character's page: **Tools → Import a chat**. It arrives as a new chat on that character and opens. That is also how to carry a conversation over to a duplicated or reworked character: export it as JSONL from the old one, then import it into the new one. The messages and their alternate replies come across; the chat's summary, pins and variables start fresh.
 

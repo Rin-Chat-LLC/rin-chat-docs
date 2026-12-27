@@ -1,6 +1,6 @@
 # Rin Chat on Android
 
-> Read this on [rin.chat](https://rin.chat/guide/android/), with screenshots. Generated from the guide in Rin Chat 1.1.9; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/android/), with screenshots. Generated from the guide in Rin Chat 1.2.0; changes made here are overwritten by the next release.
 
 ## Rin Chat on Android
 
@@ -8,19 +8,24 @@ The Android app is Rin Chat itself, on your phone: its own encrypted vault, its 
 
 #### Getting around
 
-- Three tabs along the bottom: **Chats** (every chat, newest first, with search, sort and filters), **Characters** (your characters and folders; tap one for its page, with **New chat**, **Continue chat** and **Edit character**) and **More**.
-- **More** holds **Lorebooks**, **Generators**, **Document styles**, **Bundles**, **Multiplayer**, **My listings** (with a linked aicharactercards.com account), this **Guide** and **Settings**.
+- Three tabs along the bottom: **Chats** (every chat, newest first, with search, sort and filters), **Characters** (your characters and folders; tap one for its page, with **New chat**, **Continue chat**, **Edit character** and **Import a chat**) and **More**.
+- Hold a character for its menu, **Move to folder** included. Hold a folder, or open it and tap **Folder options**, to rename, move, hide or delete it or add a subfolder. Deleting a folder keeps its characters.
+- **More → Manage library** is the computer's whole Characters screen: select many cards at once, Bulk actions, Manage tags, saved views, personas, All images, statistics and the duplicate finders. It is on the phone remote too.
+- **More → Tools** holds the Forge, Image Studio, Story Maker and Direct Chat. **Search everything** looks through characters, chats and settings, and **Notifications** lists what the app has told you since you signed in. **Sign out** is there too.
+- **More** also holds **Lorebooks**, **Generators**, **Document styles**, **Bundles**, **Multiplayer**, **My listings** (with a linked aicharactercards.com account), this **Guide** and **Settings**.
 - Settings on the phone starts with **Message text size** and **Full view** (off is Simple view), has its own search, and lists the same pages as on a computer, less the ones below.
-- A chat works as on the phone remote: the **+** beside the message box holds Continue, Impersonate, Make a picture, Attach a file and more, **⋯** on a message opens its actions, and **⋯** in the header the chat's options. Tapping Send closes the keyboard so the reply has the screen; **Keep the keyboard open after sending** in Settings → Chat Display turns that off. The phone's Back closes whatever is open on top first.
+- A chat works as on the phone remote: the **+** beside the message box holds Continue, Impersonate, Make a picture, Attach a file and more, **⋯** on a message opens its actions, and **⋯** in the header the chat's options: its name, model, persona and reply length, and a button for everything else (group chat, lorebooks, statistics, the chat's note, what was sent to the model, **Export chat**). The header folds to a thin strip with the character's name as you scroll down; tap it or scroll back up a few messages to bring it back. Tapping Send closes the keyboard so the reply has the screen; **Keep the keyboard open after sending** in Settings → Chat Display turns that off. The phone's Back closes whatever is open on top first.
 
 #### What only the computer has
 
 - Extensions.
 - The built-in **Rin** card (the other built-in cards are there).
-- **Browse AICC** on a phone; import a card file from the Characters tab instead.
+- **Browse AICC** on a phone; import a card or bundle file from the Characters tab instead.
 - Hosting a multiplayer game. Joining one works from **More → Multiplayer**.
 - Uploading or updating a card on aicharactercards.com.
 - Popping a chat or Rin out into a window of its own, and more than one vault.
+- Anything that works on a whole folder of files: linked folders, importing or reviewing a folder, moving from SillyTavern, and choosing where the data or your exports live. Android asks where to save each file.
+- The Discord bot, the Local API and keyboard shortcuts.
 - Updating from inside the app: Google Play updates it, and **Settings → Updates** says when a newer version is there, with **Update**.
 
 #### Backup and restore

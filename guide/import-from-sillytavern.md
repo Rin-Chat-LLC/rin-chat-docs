@@ -1,6 +1,6 @@
 # Import from SillyTavern: Cards, Lorebooks, Presets, Personas
 
-> Read this on [rin.chat](https://rin.chat/guide/import-from-sillytavern/), with screenshots. Generated from the guide in Rin Chat 1.1.9; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/import-from-sillytavern/), with screenshots. Generated from the guide in Rin Chat 1.2.0; changes made here are overwritten by the next release.
 
 ## Import from SillyTavern
 
@@ -26,7 +26,7 @@ Open a section to tick individual items. Nothing already in Rin Chat is overwrit
 - **Lorebooks**: a SillyTavern World Info JSON, or a lorebook from NovelAI (`.lorebook`), Agnai or RisuAI, imports on the Library's **Lorebooks** tab with its **Import** button, several files at once, whether its entries are SillyTavern's numbered map or a plain list (see Lorebooks).
 - **Presets**: **Import from SillyTavern**, under the list in Settings → Generation Configs or Settings → System Prompts, reads a preset, context template, system prompt or reasoning template. Prompt Manager blocks are folded into the context template and post-history instructions, with a tick box for each. Before anything is added it shows what came across, what didn't, and any SillyTavern macros Rin Chat doesn't have (those print nothing). The result is new configs; nothing you use changes until you pick them.
 - **Personas**: a persona here is a card. Import or make one like any character, then set its **Card type** in the editor header to **User Persona** (see Personas).
-- **Chats**: a SillyTavern chat file (`.jsonl`) goes into a character from its page, **Tools → Import a chat**. The messages and their alternate replies come across (see Export, import & backup).
+- **Chats**: a SillyTavern chat file (`.jsonl`) goes into a character from its page, **Tools → Import a chat** (on a phone, tap the character, then **Import a chat** under its chats). The messages and their alternate replies come across (see Export, import & backup).
 - **Sprite packs**: a SillyTavern expression pack, a zip or images named `joy.png`, `anger.png` and so on, goes in with **Import sprite pack** in the card editor's **Images** section. A sprite pack zip dropped on the library asks which card it's for; open **Show what's inside** there to see every expression first, then click a card to see which of its expressions the pack replaces and which are new before you add it (see the card format).
 
 #### Seeing what's inside

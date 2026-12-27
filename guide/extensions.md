@@ -1,6 +1,6 @@
 # Extensions: Install, Permissions and Network Access
 
-> Read this on [rin.chat](https://rin.chat/guide/extensions/), with screenshots. Generated from the guide in Rin Chat 1.1.9; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/extensions/), with screenshots. Generated from the guide in Rin Chat 1.2.0; changes made here are overwritten by the next release.
 
 ## Extensions
 
@@ -27,7 +27,7 @@ Turning one on shows its permissions again, with what that switch means: in a gr
 
 #### Network approval
 
-An extension that wants the internet names the hosts it may reach. Its row in Settings → Extensions sets **Network access**: **Blocked** refuses every request, **Ask every time** shows each one first, and **Allowed hosts** sends to the hosts you allowed and asks for the rest. When it asks, a window shows exactly what would be sent: where to, the headers and the body, with text that repeats words from your chat highlighted (a hint only, since an extension can disguise text). Choose **Deny**, **Allow once** or **Always allow** that host. **Local services** lets one reach a program you run on this computer or your network, by host and port. **Block network for all extensions**, under **All extensions**, refuses every request from every extension, whatever each one's own setting says. An extension that wants to open a link in your browser asks first too.
+An extension that wants the internet names the hosts it may reach. Its row in Settings → Extensions sets **Network access**: **Blocked** refuses every request, **Ask every time** shows each one first, and **Allowed hosts** sends to the hosts you allowed and asks for the rest. When it asks, a window shows exactly what would be sent: where to, the headers and the body, with text that repeats words from your chat highlighted (a hint only, since an extension can disguise text). Choose **Deny**, **Allow once** or **Always allow** that host. **Local services** lets one reach a program you run on this computer or your network, by host and port; with Allowed hosts, the extension may keep a connection open to it while the chat is open. **Block network for all extensions**, under **All extensions**, refuses every request from every extension, whatever each one's own setting says. An extension that wants to open a link in your browser asks first too.
 
 #### Turning extensions off, and removing one
 
@@ -37,4 +37,4 @@ An extension that wants the internet names the hosts it may reach. Its row in Se
 - If Rin Chat closes unexpectedly twice in a row with an extension running, extensions stay off until the next start, and Settings says why.
 - Extensions from aicharactercards.com run only once Rin Chat has checked AICC's list of withdrawn extensions, and pause if it has not checked for 30 days; **Check now** on the AICC card checks again.
 
-Each installed extension's row also holds its own settings, the model and request allowance it may use, how much storage it keeps, and its log.
+Each installed extension is one folded row: click its name to open it. With two or more installed, a search box above them finds one by name, description, id or author. The open row also holds its own settings, the model and request allowance it may use, how much storage it keeps, and its log.
