@@ -1,6 +1,6 @@
 # The Forge: Build Characters and Lorebooks with AI
 
-> Read this on [rin.chat](https://rin.chat/guide/card-forge/), with screenshots. Generated from the guide in Rin Chat 1.2.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/card-forge/), with screenshots. Generated from the guide in Rin Chat 1.2.1; changes made here are overwritten by the next release.
 
 ## The Forge (build characters, lorebooks and more with an AI co-writer)
 
@@ -17,7 +17,7 @@
 - **A co-writer session** writes or fixes a co-writer (see *Your own co-writer* below). It works on a draft shown in the sidebar: changes arrive as proposals as usual, but nothing reaches your co-writer until you press **Save** (Rin is saved as a copy). **Try this co-writer** saves it, makes it your co-writer and starts a character session with it, so you can check that it gets you to **Build character**.
 - **A character's own lorebook** (the one inside the card) is worked on from a *character* session, below.
 
-**The loop:** describe a character — or just a vibe — she asks questions and pushes back on the vague bits, then you hit **Build character** (or type `/build`). Every field lands in the sidebar on the right, fully editable. While it builds, the card appears under the chat as it is written, one line per finished field and the one in progress in full (or a line saying the model is thinking first, with the thought going by), and when it is done the co-writer sums up the card and offers two or three buttons for what to do next. A message that got no reply, after a dropped connection or Stop, shows **Try again** under the chat. Not right? **Rebuild character** takes a note about what to change and builds it again. Older versions called these Generate character and Regenerate character.
+**The loop:** describe a character — or just a vibe — she asks questions and pushes back on the vague bits, then you hit **Build character** (or type `/build`). Every field lands in the sidebar on the right, fully editable. While it builds, the card appears under the chat as it is written, one line per finished field and the one in progress in full (or a line saying the model is thinking first, with the thought going by), and when it is done the co-writer sums up the card and offers two or three buttons for what to do next. A message that got no reply, after a dropped connection or Stop, shows **Try again** under the chat. Not right? **Rebuild character** takes a note about what to change and builds it again; it is on the row above the message box. Older versions called these Generate character and Regenerate character.
 
 **On a phone** the conversation and the sidebar take turns: switch between **Chat** and **Card** at the top. The co-writer, the model, Notes, Find and replace, Grade, History and Rebuild character are in the **⋯** menu, starting or opening a session is in the menu under its name, and attaching, Edit character, Trim and Test drive are behind the **+** above the message box.
 
@@ -66,7 +66,11 @@
 
 **If a build fails.** "The model returned nothing usable in any output mode" almost always means the model can't produce clean JSON. The **Card output** dropdown handles it: it starts on *Auto*, which tries strict JSON and falls back to simple tags, remembering what worked for that exact provider + model. If a model keeps misbehaving, pin it to **Simple tags**. Two other messages you might see: a warning that the model is spending tokens on hidden "thinking" despite being asked not to (switch to a non-reasoning model), and "that reply was cut off part-way through the rewrite" (raise the max response tokens for that provider/model).
 
-> **Tip:** The Forge sends the **whole card on every single message**, plus a sliding window of recent turns — it's the most token-hungry thing in the app. The meter under the transcript shows what the next reply will cost, split into card / co-writer / chat (and how many older turns are no longer being sent), so watch it and pick a cost-effective model.
+> **Tip:** The Forge sends the **whole card on every single message**, plus a sliding window of recent turns — it's the most token-hungry thing in the app. The context bar under the transcript shows what your next message will send and how full the model's window is, one color for each part: the co-writer and its rules, the card, the conversation. Hover a color to see every part's size. It also says how many older turns no longer fit.
+
+**Small context windows.** **Compact co-writer**, under **Session settings** in the sidebar, teaches the co-writer with a short set of rules, about a third of the usual size, so a local model has room left for the card and the conversation. It turns on by itself when the model's config has a context of about 16,000 tokens or less, and the switch changes it for that session. Under it, **Co-writer's instructions** lists each part being sent with its size, and you can turn off the ones you don't need: answer buttons, interactive elements, Game Mode help and so on. Compact needs the New engine; the part switches work with both.
+
+**Exchanges**, in the bar at the top (under ⋯ on a phone), shows exactly what this session sent to the model and what came back, call by call, like Chat Inspect does for a chat. Older calls are kept while debug logging is on in Settings → Diagnostics.
 
 ## Story Maker
 

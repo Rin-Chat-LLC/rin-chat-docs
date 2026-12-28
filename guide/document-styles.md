@@ -1,6 +1,6 @@
 # Document Styles and Chat Styles
 
-> Read this on [rin.chat](https://rin.chat/guide/document-styles/), with screenshots. Generated from the guide in Rin Chat 1.2.0; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/document-styles/), with screenshots. Generated from the guide in Rin Chat 1.2.1; changes made here are overwritten by the next release.
 
 ## Document styles
 
@@ -60,7 +60,7 @@ CSS:
 - **Light and dark.** A style can't tell which theme you're using. Either paint your own background *and* text color, as above, so it looks the same in both, or use the theme's colors (`var(--surface)`, `var(--foreground)`, `var(--border)`) so it follows the theme. Don't mix the two.
 - **Not allowed**, and skipped: images and anything else with `url()`, `@import` and web fonts. `position: fixed` works as `absolute`. Scripts, forms, buttons and SVG are removed from the HTML. Use gradients, emoji or symbols instead of pictures.
 - **One block, different looks**: the title and fields (below) are what a block can pass to its style. Copy one into an attribute in the HTML, `<div data-tier="{{title}}">`, and match it in the CSS, `[data-tier^="gold" i]`, so `[[doc: loot | Gold Box]]` draws in gold.
-- **Animations** work. They hold still while a reply is still arriving and play once it is finished, and run only in the newest message: once a newer one arrives, older blocks stop and show their resting look. So a loop (`infinite`) is fine, as long as the block also reads well standing still. End the CSS with `@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }` for players who turn motion off.
+- **Animations** work. They hold still while a reply is still arriving and play once it is finished, and run only in the newest message: once a newer one arrives, older blocks stop and show their resting look (unless the player turns on **Animate earlier documents** in Sizing & Layout, which keeps every block on screen moving). So a loop (`infinite`) is fine, as long as the block also reads well standing still. End the CSS with `@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }` for players who turn motion off.
 
 #### Fields
 

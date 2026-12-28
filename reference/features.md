@@ -79,6 +79,7 @@ Light game mechanics inside an ordinary chat, for cards that ask for them. The m
 - **Choices and rolls as buttons.** Offered actions become buttons under the reply. A roll shows the dice, the difficulty and what is at stake before you commit to it.
 - **A character sheet that keeps itself.** Abilities, level, XP, health, inventory and money update as you play, with ability scores folded into the rolls that use them.
 - **Your stats on screen.** A strip at the top of the chat shows your health, level, experience, money, location and the card's meters and clocks, with a bar where a stat has a maximum. You choose which stats show and their icons, tap one for its details and recent changes, and a Changes box under each message shows what that turn moved.
+- **Sliders and choices that move your stats.** A slider, choice or form in a reply can change a stat on your sheet directly, and a card can give each of its own stats a starting value.
 - **Costs that are real.** A choice can carry a price. Taking it spends the coin or the health there and then, and the receipt is on the record rather than left to the model to remember.
 - **Rewind puts it back.** Edit or delete your way back up the conversation and every stat change along the way is reversed with it. The sheet always matches the story you actually kept.
 - **The world keeps its own numbers.** Named characters, factions, clocks and quiet countdowns are tracked separately from your own sheet, and the game master's side can stay hidden until you choose to see it.
@@ -109,10 +110,11 @@ More: https://rin.chat/multiplayer/
 
 A reply can be more than text. Cards can put real buttons, forms and styled documents into the chat, and any card can use them.
 
-- **Document styles.** A letter, a newspaper, a terminal, a text thread or a neon sign, drawn as the real thing right in the reply. Thirty styles are built in, each previewable in light, dark and phone width, and you can make your own.
+- **Document styles.** A letter, a newspaper, a terminal, a text thread or a neon sign, drawn as the real thing right in the reply. Thirty styles are built in, each previewable in light, dark and phone width, and you can make your own. Animated styles play in the newest message, or in every message on screen if you turn that on.
 - **Characters with their own chat style.** A card can carry CSS that restyles its chat window: bubbles, names, avatars, choices, dice rolls, the Game Mode HUD and every color. The look can change with the story, a single reply can wear a look of its own, and the card's own pictures and fonts can dress it. Write one in the card editor with a live preview, start from one of eight starters, or ask the Forge. It stays inside the chat window, never loads anything from the web, and you can turn it off for one card or all of them.
 - **Choices as buttons.** Offered actions become buttons under the reply. They can be locked behind conditions, set variables, run on a timer, carry a tone (danger, good, warn or quiet) or disappear once they are done. Number keys 1 to 9 pick them.
-- **Forms and reveals.** Cards can ask for a line of text, offer several picks at once, collect a short form, fold a note away until you click it open, or show status bars.
+- **Forms, sliders and reveals.** Cards can ask for a line of text, offer several picks at once, put up a slider, collect a short form, fold a note away until you click it open, or show status bars. Move a slider and type your own message instead, and its number goes along.
+- **Several answers, one turn.** A card can group a slider, a question, choices and, in Game Mode, dice rolls. You do each one in any order, then press a single Send, which waits until everything required is done.
 - **Menus, action bar and status panel.** A card can carry a shop or a talk-to list the AI opens when the scene calls for it, a row of its own buttons above the message box, and a live status panel.
 - **A library for styles.** Document styles have their own tab in the Library, with folders, starter styles, import and export, and a link from any card to the styles it uses.
 
@@ -121,9 +123,10 @@ A reply can be more than text. Cards can put real buttons, forms and styled docu
 Small add-ons that give a chat new abilities, each in a sealed sandbox and on only where you turn it on.
 
 - **Reviewed before they are listed.** Settings, Extensions has Browse AICC, where every listed extension was reviewed before it appears. Installing one runs nothing: you turn it on for one chat or for every chat with a character, after seeing what it asks for in plain sentences.
-- **What an extension can do.** Add slash commands, put a line into what the model sees, react to replies, draw a panel in the sidebar or stats on screen, post messages, ask a model you picked for it, and restyle or theme the chat, each behind a permission you approve.
+- **What an extension can do.** Add slash commands, put a line into what the model sees, react to replies, open a panel at the right of the chat, show stats on screen, add notes with buttons and live countdowns under messages, post messages, ask a model you picked for it, and restyle or theme the chat, each behind a permission you approve.
 - **Sealed off from the rest.** An extension has no access to your files, other chats, your library, your settings or your API keys. It sees only the chat it is on in, and only while that chat is open. Extensions run in the desktop app; turns sent from the phone run none.
-- **The network is your call.** Network access starts blocked. Let an extension ask and it can reach only the sites it names, never your home network, and you see each request exactly as it would be sent before you allow it.
+- **The network is your call.** Network access starts blocked. Let an extension ask and it can reach only the sites it names, and you see each request exactly as it would be sent before you allow it. Your own computer and home network stay off limits, except for a program you add yourself.
+- **Works with programs you run.** Add a program on your computer or network under Local services, such as OBS, Home Assistant or VTube Studio, and an extension made for it can talk to it, with a connection that stays open while the chat is.
 - **Changes are always labeled.** Anything an extension changes or adds in a chat carries its name, and a chip at the top of the chat lists every changed message with its original, above anything a card can draw.
 - **Withdrawn means off.** If AICC withdraws an extension after review, it stops at once with a notice saying why. Extensions from outside AICC install only after you turn on Trust extensions from any source, and are marked Unreviewed.
 
@@ -168,6 +171,7 @@ The controls that decide what the model receives, and what it still knows fifty 
 Bring your own endpoint, and control how it decodes.
 
 - **Set up an AI, step by step.** New to this? Setup compares a cloud service with a model on your own PC, honestly and for your PC, and walks you through either one. It finds LM Studio, Ollama and KoboldCpp already on your PC so you never download what you have, or downloads a model that fits your graphics card and runs it for you, then tests the connection.
+- **Tune the KoboldCpp it runs.** When Rin Chat runs KoboldCpp for you, add more of KoboldCpp's own speed and memory options, such as a smaller KV cache so a longer context fits.
 - **Any OpenAI-compatible provider.** Add as many providers as you need, each with its own endpoint, key and model. The key stays on your device.
 - **Custom API: any JSON API.** For an API that isn't OpenAI-compatible, describe it yourself: the path, a JSON request template with placeholders such as {{model}} and {{messages}}, where the key goes, and where the reply is in the response, streamed or not. Test shows the exact request and what came back.
 - **Request fields and custom headers.** Send a field under another name, leave one out, or add a gateway's own headers, for an endpoint that wants something different. The key stays in its own field.
@@ -201,6 +205,8 @@ Guided character creation for when you have an idea but not a card. Talk it thro
 - **Trim to a token target.** See what a card sends with every reply, field by field, and pick a target. The longest fields are cut first, never by more than half, as changes you review.
 - **Character sheets for Game Mode.** Turn it on for a session and the co-writer can set the starting sheet when you ask: abilities, class, level, health, inventory and money, for a game persona or a character that carries a sheet.
 - **Clean up a card.** Ask the co-writer to merge redundant lorebook entries or drop a duplicate greeting. The kept entry and each removal arrive as separate rows, nothing is removed until you accept it, and undo puts an entry back exactly as it was.
+- **Fits small local models.** A compact co-writer uses a short set of rules, so a model with a small context window has room left for the card and the conversation. It turns on by itself at about 16,000 tokens of context or less, and you can switch off the parts of its instructions you don't need. A context bar shows how full the window is and what fills it.
+- **See every call.** Exchanges lists what the Forge sent to the model in a session and exactly what came back, call by call.
 - **Look it up on the web.** Turn on web search for a session and the co-writer can look up a character with no wiki page to attach. Each reply that used it lists its sources.
 - **It lands in your library.** The result is an ordinary card. Open it in the editor, chat with it, or export it like any other — nothing about it is locked to the Forge.
 - **Sessions are kept.** Forge conversations are saved, so you can leave a character half-built and come back to it later.
@@ -213,12 +219,23 @@ More: https://rin.chat/card-forge/
 
 Turn the app into a small server and carry the chat to your phone or another computer — on your own network at home, or through your own VPN when you are not, without your library ever leaving the desktop.
 
-- **Your phone as a second screen.** Open a browser on your phone and you are in the chat that is open on your desktop. Read it, reply to it, and use the same actions — no app to install on the phone. Settings on the phone can switch the active LLM or image provider too.
+- **Your phone as a second screen.** Open a browser on your phone and you are in the chat that is open on your desktop. Read it, reply to it, and use the same actions, with no app to install on the phone. Settings on the phone can switch the active LLM or image provider too.
+- **Your whole library on the phone.** Sort characters into folders, import cards and bundles, export a chat or import one, and search characters, chats and settings at once. Manage library opens the computer's full Characters screen, with bulk actions and the tag manager.
 - **Nothing leaves the machine.** The phone is only a window. Your cards, chats and keys stay in the encrypted store on the desktop, and the phone never touches storage or talks to an AI provider itself.
 - **Your network, or your VPN.** The server listens on the machine it runs on, so anything that can reach that machine can reach it: your home network, or a private network of your own like Tailscale or WireGuard when you are away from it. There is no service of ours in the middle, and it runs over HTTPS with a certificate the app generates for itself.
 - **PIN protected.** Connecting needs a PIN that you set. It is stored hashed rather than in plain text, and repeated wrong attempts are slowed down, so it cannot be guessed at speed by anything that reaches the port.
 - **Off unless you turn it on.** Remote access is disabled by default, serves nothing at all while the app is locked, and can be switched off again at any time.
 - **Post to aicharactercards.com from your phone.** Upload a card, update your listing, or post a bundle, theme, document style or generator from the phone. The desktop sends it with the account linked there, so the phone never needs your aicharactercards.com sign-in.
+
+## Sync
+
+Keep one library on your computers and your Android phone. Each device holds its own full, encrypted copy, and sync carries the changes between them.
+
+- **Your library on every device.** Characters with their folders and tags, chats, Forge sessions, stories, lorebooks, personas, presets and pictures stay matched.
+- **Direct, or through a folder of yours.** Devices signed in to a free Rin Chat account find each other and connect directly while both are open. A folder that an app such as Syncthing keeps matched carries changes when they are not open together.
+- **Sealed before it leaves.** Everything sync sends is encrypted on your device and opened only by your other devices. A new device joins only after you approve it and both show the same code.
+- **Each device keeps its own setup.** Providers and API keys, text size, the theme in use and remote access stay on the device, so your phone and your computer can look and work differently.
+- **Nothing lost when both change.** Two devices that add to the same chat apart from each other leave you both versions. For anything else, one is kept and the other waits for you to compare and choose.
 
 ## Discord bot
 
