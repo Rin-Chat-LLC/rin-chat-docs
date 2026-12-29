@@ -1,6 +1,6 @@
 # Game Mode: AI Game Master, Dice and Character Sheets
 
-> Read this on [rin.chat](https://rin.chat/guide/adventure-mode/), with screenshots. Generated from the guide in Rin Chat 1.2.1; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/adventure-mode/), with screenshots. Generated from the guide in Rin Chat 1.2.2; changes made here are overwritten by the next release.
 
 ## Game Mode
 
@@ -38,7 +38,7 @@ Game Mode turns a chat into a game-mastered adventure: the character (written as
 
 **Tap a stat** on the strip, or in an open Changes box, to see its detail card: the value and a large bar; for XP and level, the level bands around yours with **You're here**; and **Recent changes**, each with **Jump** to the message that made it.
 
-**The GM's hidden side.** Flip *Show DM stats (spoilers)* in the sheet's settings to see what the GM is tracking: enemy hp and states (`npc_`), world flags, hidden clocks and any condition it's put on you (`dm_`), plus the **campaign plan** — an overarching arc the app writes right after your first action, which every later reply steers by, and which also starts the GM off already tracking the people and clocks that matter. The plan is fully editable: rewrite it to change where the story is heading, or right-click a selection to rewrite that part with AI. Writing it takes a few seconds ("Crafting the scenario…") and **Stop** cancels it — the box stays there empty and writable either way, so you can simply type one. Deleting your way back to the start of the chat clears the plan so your next opening gets a fresh one.
+**The GM's hidden side.** Flip *Show DM stats (spoilers)* in the sheet's settings to see what the GM is tracking: enemy hp and states (`npc_`), world flags, hidden clocks and any condition it's put on you (`dm_`), plus the **campaign plan** — an overarching arc the app writes right after your first action, which every later reply steers by, and which also starts the GM off already tracking the people and clocks that matter. The plan is fully editable: rewrite it to change where the story is heading, or right-click a selection to rewrite that part with AI. Writing it takes a few seconds ("Crafting the scenario…") and **Stop** cancels it — the box stays there empty and writable either way, so you can simply type one, or press **Write plan**. Once there is a plan, **Rewrite plan** replaces it with one made from the story so far, for when play has moved past the old one, and **Put the old plan back** undoes that. A card can also plan after character creation instead, or not at all. Deleting your way back to the start of the chat clears the plan so your next opening gets a fresh one.
 
 **The GM tidies up too.** It can drop stats that are finished — a slain enemy's hp, a clock that ran out, an item used for good. It can only drop *its own* stats and consumables; your character's abilities, hp, level and XP are yours alone and the app refuses anything else. Gear that's confiscated rather than destroyed **moves to whoever took it** instead of vanishing, so it comes back intact when you get your pack off the warden (turn on spoilers if you want to watch it sitting there).
 
@@ -124,7 +124,17 @@ Track Kisa's affection in meter_kisa_affection, 0 to 10 (meter_kisa_affection_ma
 
 **Choose the on-screen stats.** A Game Master card's **Game features** section has an **On-screen stats** list, under Play: the stats the chat's strip shows, in your order, each with an optional label and an icon from the icon grid (*Automatic* picks one from the name). The arrows set the order, and a player can still pick their own icons and order in their sheet. Write a stat without the player's prefix, `hp` rather than `ava_hp`, and it finds each player's own; up to 12. **Leave it empty and the chat picks them from the sheet** (hp, level, XP, money and anything with a max). Meters and visible clocks are always added after your list, and players can still hide or add stats from their sheet. Each row's **More** adds named levels (like 1 to 20 Critical, 21 to 50 Wounded) and short **Raises it** / **Lowers it** lines; the player sees them on the stat's card, with the current level beside the value on the strip, and the game master is told them as well, so the story keeps to your levels and causes. The list only picks what shows; a stat appears once the chat has a value for it. The character builder gives hp, level, XP and the abilities theirs, and for your own stats the game master is told which are still missing, so set **Starts at** under **More** to choose the value it begins at. Until one of your stats has a value, the strip shows the automatic pick. The Forge can write this list for you.
 
-**6. The campaign plan reads your card.** On the player's first action the app writes a hidden arc from your card's description, personality, behavior rules, setting, background and system prompt — but *not* from your greetings or dialogue examples (the opening scene is passed separately). If the true situation behind your opening lives only in a greeting, move it into the description or the setting so the planner can build on it.
+**6. The campaign plan reads your card.** On the player's first action the app writes a hidden arc from your card's description, personality, behavior rules, setting, background and system prompt — but *not* from your greetings or dialogue examples (the opening scene is passed separately). If the true situation behind your opening lives only in a greeting, move it into the description or the setting so the planner can build on it. It reads your card's Ruleset, GM style and Extra GM guidance too.
+
+Two boxes in the card's Game features section, under Rules, change how it plans. **Adventure planning** replaces the built-in layout (premise, who, pressure, scenes, endings) with your game's own way of building an adventure: write its steps in order, each with the heading it fills and what goes under it. **When the plan is written** is on the player's first message unless you change it. If your game makes the character in the chat, choose *After character creation in the chat*: the game master runs that first, records `[[stat: dm_creation = done]]` when it's finished, and the plan is written with the player's next message, from the character they made. *Never* leaves it to the player.
+
+```
+Adventure planning:
+1. HOOK: one line, why this character is pulled in, from their backstory.
+2. NODES: four places to investigate. Under each: who is there, what it hides, and three clues that point to other nodes.
+3. TIMELINE: what the culprit does each day if nobody stops them.
+4. FINALE: where the clues lead, and what is at stake there.
+```
 
 **7. Ship it right.** Set the editor's **Card type** to *Game Master* (this is what auto-enables the mode for whoever imports the card — it travels in JSON and PNG exports), tag it so it's findable, and use Creator notes to tell players what to expect (difficulty, themes, whether a character sheet matters).
 

@@ -1,6 +1,6 @@
 # Build Your Own Game for Game Mode
 
-> Read this on [rin.chat](https://rin.chat/guide/build-a-game/), with screenshots. Generated from the guide in Rin Chat 1.2.1; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/build-a-game/), with screenshots. Generated from the guide in Rin Chat 1.2.2; changes made here are overwritten by the next release.
 
 ## Building your own game (step by step)
 
@@ -40,11 +40,13 @@ Out of the box the game master is taught rules that are roughly D&D's. Three box
 - **GM style**: how the game is run. Pacing, when to call for a roll at all, how spoken words are judged.
 - **Extra GM guidance**: added after everything else and replaces nothing. House rules and the things this particular game needs its game master to know.
 
+A fourth, **Adventure planning**, is for the hidden campaign plan rather than the rules: how your system builds an adventure, and beside it when the plan is written. See point 6 in Writing a Game Mode card.
+
 A card's text beats the same boxes in Settings, so the game is self-contained: whoever opens it plays your rules without changing a setting. What your text cannot replace is the part the app itself reads, the directives, the dice grammar and the sheet, which is sent every turn. That is why rewriting the rules can never break the buttons, the dice or the character sheet.
 
 **Start from a system.** The **Start from a system** list above the Ruleset box fills the Ruleset and Character sheet template boxes with a plain-words starting point for Powered by the Apocalypse, Fate or Cortex games: the dice, a worked roll line, what each result means, the game's resources, and a sheet to deal. It is your text from then on, so rename the stats and add your own moves, aspects or traits. If either box already holds text of your own, it asks before replacing it; GM style and Extra GM guidance are never touched.
 
-**Or ask the Forge.** On a Game Mode card, the Forge's co-writer can write all four boxes (Ruleset, GM style, Extra GM guidance and Character sheet template): "use the Fate preset", "add a house rule that nobody comes back from the dead", "give the sheet Cool, Hard and Sharp". Each change is shown for review first, and a character sheet the app cannot read is flagged and never saved.
+**Or ask the Forge.** On a Game Mode card, the Forge's co-writer can write all five boxes (Ruleset, GM style, Extra GM guidance, Adventure planning and Character sheet template): "use the Fate preset", "add a house rule that nobody comes back from the dead", "give the sheet Cool, Hard and Sharp". Each change is shown for review first, and a character sheet the app cannot read is flagged and never saved.
 
 **A ruleset that works covers these, in this order:**
 

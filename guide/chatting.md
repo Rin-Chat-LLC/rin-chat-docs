@@ -1,6 +1,6 @@
 # Chatting in Rin Chat: Swipes, Personas and Direct Chat
 
-> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.2.1; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.2.2; changes made here are overwritten by the next release.
 
 ## Chatting: the essentials
 
@@ -56,7 +56,7 @@ Each message shows its number (`#12`) and an icon for what the model can see: an
 
 [Screenshot] The reply-tools row, with the **context meter** above it — each segment is one thing filling the window, and **Summarize** appears on the right as it fills up.
 
-Every built-in button in this row can be hidden in Settings → Sizing & Layout, under *Reply tools* (all shown by default). Hiding only hides: slash commands, shortcuts and the Session info menu still work, and on a phone the same items leave the **+** tray. Buttons an extension adds, and its memory suggestions waiting for an answer, belong to that extension and are not listed there.
+Every built-in button in this row can be hidden in Settings → Chat Display, under *Reply tools* (all but *Ideas* are shown by default). Hiding only hides: slash commands, shortcuts and the Session info menu still work, and on a phone the same items leave the **+** tray. Buttons an extension adds, and its memory suggestions waiting for an answer, belong to that extension and are not listed there.
 
 - **Course**: writes a course correction for this chat (see System Prompts, Author's Note) and opens the Author's Note window, where it shows; the same as *Run course correction* in the Session info menu.
 - **Length**: Auto / Short (~80 words) / Medium (~240) / Long (~650). It *asks* the model for that length and caps the reply to match. If a thinking model spends the whole cap reasoning, see Sampling & generation settings.
@@ -65,7 +65,7 @@ Every built-in button in this row can be hidden in Settings → Sizing & Layout,
 - **Continue**: extends the last reply from where it stopped. Shift-click, or type `/continue your notes`, to steer how. Don't like where it went? **Undo** puts the reply back as it was before the Continue.
 - **Impersonate**: the AI drafts *your* next message straight into the box (which goes read-only while it streams) so you can edit before sending. Shift-click (or `/impersonate …`) opens a bigger editor where you can page back through earlier drafts and highlight part of one to rewrite just that part.
 - **Undo**: drops the last exchange and puts your message back in the box. If you've already started typing something else, your draft is kept instead.
-- **Suggest**: three one-line ideas for what you could say, as chips above the box. Clicking one *fills the box*; it doesn't send.
+- **Ideas** (off until you turn it on in Settings → Chat Display, under *Reply tools*): three one-line ideas for what you could do next. Pick one and it's written out in your voice, ready to edit and send. The same *Ideas* button is always in Impersonate's window.
 - **Director**, **Image** and the **gallery** icon get their own sections below.
 
 #### Find and replace in a chat
@@ -103,7 +103,7 @@ You can keep up to **five** chats open simultaneously — same or different char
 
 ## Personas (who you are)
 
-A **persona** is your side of the roleplay — and it is a **card**, like any character: give it art, tags, a folder, export it, share it. What makes a card a persona is one setting: the **Card type** dropdown in the editor header, set to **User Persona**. Pick one from the dropdown in the chat topbar, or choose **+ New temporary persona** to make one that lives only in this chat. The **Personas** row in the **Characters** sidebar is the library filtered to your persona cards.
+A **persona** is your side of the roleplay — and it is a **card**, like any character: give it art, tags, a folder, export it, share it. What makes a card a persona is one setting: the **Card type** dropdown in the editor header, set to **User Persona**. Pick one from the dropdown in the chat topbar, or choose **+ New temporary persona** to make one that lives only in this chat. The list opens on your folders, so personas you've filed are one click away; with more than a few, it has a search box and the one you're using is at the top. The **Personas** row in the **Characters** sidebar is the library filtered to your persona cards.
 
 **Your default persona** is the one every new chat starts with, unless the character has its own bound persona. Set it from a persona card's right-click menu or its editor's **Tools** menu (**Set as default persona**), the star beside a persona in the chat's persona dropdown, or Settings → Personas. The default wears a *default* badge in the library.
 
@@ -139,5 +139,5 @@ Small AI helpers that reduce busywork, all using your active provider:
 - **Rename by hand:** click the chat name. Enter saves, `Esc` cancels.
 - **Pin the name:** the pin beside ✨ locks it so AI naming can't change it — useful for a chat you've named deliberately and keep auto-titling.
 - **Former names:** the history icon lists the last 20 names this chat has had, with how long ago each was replaced. Click one to rename back to it.
-- **Suggested replies:** the **Suggest** button offers a few things you could say next — clicking one fills the message box rather than sending it.
+- **Suggested replies:** **Ideas**, in Impersonate's window, offers a few things you could do next and writes the one you pick in your voice. It can have a button of its own above the message box: see *Reply tools* in Settings → Chat Display.
 - **Scene & group director:** covered in Scene tracker and Group chats.

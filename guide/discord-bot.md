@@ -1,6 +1,6 @@
 # Rin Chat Discord Bot
 
-> Read this on [rin.chat](https://rin.chat/guide/discord-bot/), with screenshots. Generated from the guide in Rin Chat 1.2.1; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/discord-bot/), with screenshots. Generated from the guide in Rin Chat 1.2.2; changes made here are overwritten by the next release.
 
 ## Discord bot
 
@@ -33,6 +33,8 @@ It never answers itself, other bots, webhooks or Discord's system messages; a po
 **Remembering people.** With *Remember people* on, a character keeps short notes about each person it talks to, and how it feels about them: warmer or cooler, fading back toward neutral over the following days. It writes these itself as it replies; you never see them in Discord. Only the person being answered is recalled, and each character remembers only what it learned. Anyone can ask the character in Discord to forget something about them, and it deletes the closest note. The **What characters remember about people** card lists the notes per character, where you can edit, add or delete them; turning the switch off stops new notes and hides the old ones from replies without deleting them.
 
 **Expression pictures.** A character with expression images can put one under a reply when the moment calls for it, chosen by the character from its own expressions, at most two per channel every ten minutes. It needs the Embed Links and Attach Files permissions. Turn it off with *Expression pictures* in the bot's settings.
+
+**Drawn pictures.** With an image provider set up, *Pictures* on a channel lets people ask for one. *Only with draw:* needs a message that starts with `draw:`, such as `draw: you on a rooftop at night`. *draw: and requests* also takes a plain request, like "send me a picture of you" or "draw me a cat". *Also when the character wants* lets the character send one by itself. Each person waits out the bot's picture cooldown between pictures. *Picture size* in the bot's settings is *Automatic* at first: a picture of the character is portrait (832 × 1248), a place or a scene ("the room", "the scene", "us") landscape (1248 × 832), anything else square (1024 × 1024). Pick one shape for every picture, or *Custom* for your own width and height (256 to 2048, rounded to a multiple of 8), to match what your model was trained on. With a provider that takes a negative prompt (A1111, Forge, SwarmUI, ComfyUI and some NanoGPT and NovelAI models), the bot's *Negative prompt* is sent instead of your chats' negative prefix; the character's own negative still applies.
 
 **How it looks.** The bot takes the character's name and picture, chosen per channel:
 

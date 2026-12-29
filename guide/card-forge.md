@@ -1,6 +1,6 @@
 # The Forge: Build Characters and Lorebooks with AI
 
-> Read this on [rin.chat](https://rin.chat/guide/card-forge/), with screenshots. Generated from the guide in Rin Chat 1.2.1; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/card-forge/), with screenshots. Generated from the guide in Rin Chat 1.2.2; changes made here are overwritten by the next release.
 
 ## The Forge (build characters, lorebooks and more with an AI co-writer)
 
@@ -74,13 +74,32 @@
 
 ## Story Maker
 
-Turns a plot, or one of your chats, into a written story, a page at a time. It is a tab of **Tools** in the title bar (in the Android app, **More → Tools**; not on the phone remote). Your stories are listed on the left, newest first; **+ New story** starts one. On a phone the list and the story take turns: tap a story to open it, and **Stories** or Back returns to the list.
+Turns a plot, one of your chats, or a world built from your characters and lorebooks into a written story, a page at a time. You can read it, or play it: choose what happens after every page. It is a tab of **Tools** in the title bar (in the Android app, **More → Tools**; not on the phone remote). Your stories are listed on the left, newest first; **+ New story** starts one. On a phone the list and the story take turns: tap a story to open it, and **Stories** or Back returns to the list.
 
 1. **New story.** Write the plot: what happens, to whom, how it ends. Pick the point of view and tense, how many pages (20 to start) and how long a page is (1000 words), a **rating**, and any **steering** you want sent with every page (tone, style, things to keep or avoid). The chip at the top picks the provider and model, like the Forge's.
 2. **Plan.** The model drafts a **story bible** (the cast, the setting, notes on voice) and an **outline** of beats, each with a short summary and how many pages it should take. Edit anything, add, remove or reorder beats, or **Regenerate plan** with directions. Nothing is written until you press **Start writing**.
 3. **Writing.** One page at a time, with the outline beside it and the current beat outlined. **Write next page** approves the page you are reading and writes the next. **Regenerate** (with optional directions) keeps the old text as another version of the page; **Edit** changes it by hand; a page marked **Cut short** (the connection dropped, or the reply ran out of room) has **Continue** to finish it.
 
 **Ratings.** *SFW* keeps it clean. *Mature* allows violence, strong language and innuendo, and fades to black. *Explicit* writes sex between adults in full sensory detail. Rin Chat adds no content warnings of its own; the rating and your steering decide.
+
+#### Playing a story
+
+Tick **Interactive** on New story, and after each page you get three things your character could do. Pick one, or write your own and press **Go**: the next page is written from it. Nobody decides for your character. A new story switches to second person, present tense ("You open the door"); change either if you like. The plan puts your character first in the cast, and **You play** under *Plot and steering* picks someone else.
+
+- The **Director note** steers the next page ("slower", "bring the sister back") and never appears in the story.
+- **New choices** asks for three different ones. On the page before the newest, **Change** lets you pick again: the newest page is rewritten from it, and its old text is kept as another version.
+- **Reshape the outline after each choice** plans the beats you haven't reached again after every pick, so the story really goes where you take it. Off, your outline is kept and each page fits your choice into it. It costs one more call per page.
+- When the outline runs out, new beats are added and the story goes on. **End the story here** appears then, and writes a closing page. After it, **Keep going** picks the story up again.
+
+Earlier pages say what you chose, and the Markdown export includes it unless you untick **Include what you chose**.
+
+#### A story from a world
+
+Choose **A world** to build a story from your library. Add characters and mark the one you play with **You play them** (a persona card works too). A character's own lorebook and the ones linked to it come along; remove any you don't want, or add other shared lorebooks. Then say where the story starts, as vaguely as you like. Each page gets the characters, and the lorebook entries that match what is going on: the beat, your choice, your note and the end of the page before. The cards and lorebooks are read as each page is written, so your edits count from the next page on.
+
+#### A picture for each page
+
+With an image provider set up, tick **A picture for each page**. It is drawn once the page is written and shown beside it, and you don't have to wait for it to go on. **New picture** draws another and keeps the old one. The look comes from your image settings, as in a chat.
 
 #### Turning a chat into a story
 
