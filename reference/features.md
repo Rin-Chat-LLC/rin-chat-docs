@@ -41,6 +41,7 @@ A writing surface built for iteration, not a single take.
 - **Edit, delete and branch.** Change any message in place, remove it, or branch the chat from a message to explore a different direction while the original stays intact.
 - **Continue and impersonate.** Extend the last reply with more text, or have the model draft your own next line into the input box, where you read and edit it before it sends.
 - **Response length and prefill.** Cap the next reply at short, medium or long without touching your sampler settings, and start a reply with exact text you supply.
+- **Ideas for what to do next.** An optional Ideas button above the message box offers three things you could do next. Pick one and it is written out in your voice.
 - **Quick replies.** One-tap buttons above the composer send a message you saved, or drop it into the input for you to edit first. They support macros.
 - **Export and import.** Move a chat out as Markdown, plain text or JSONL, and bring it back in.
 - **Characters who message you first.** Let a character reach out on their own after you have been quiet, with a desktop notification. Off by default and set per character, with a daily cap, quiet hours and a limit on unanswered messages.
@@ -59,6 +60,7 @@ Decide who is in the scene, including you.
 - **The model picks the speaker.** Ask who should speak next. The model reads who was addressed and what fits, and a plain rotation takes over when that is unclear.
 - **Auto mode.** Let the members answer each other for a set number of turns while you read.
 - **Personas.** A persona holds your display name, the name the model sees, your pronouns, your appearance, your personality and example lines of your dialogue. Cards written with JanitorAI's pronoun macros use your pronouns, and the verbs around them follow. A persona card's own lorebook, and the shared lorebooks attached to it, work in every chat you play as that persona.
+- **Switch persona from the chat.** The persona menu in a chat shows each persona's picture, keeps your library folders, and has a search box once you have more than a few.
 - **Temporary personas.** Write a persona that belongs to one chat only, then promote it to your saved list if you want to keep it.
 
 ## World building
@@ -83,6 +85,7 @@ Light game mechanics inside an ordinary chat, for cards that ask for them. The m
 - **Costs that are real.** A choice can carry a price. Taking it spends the coin or the health there and then, and the receipt is on the record rather than left to the model to remember.
 - **Rewind puts it back.** Edit or delete your way back up the conversation and every stat change along the way is reversed with it. The sheet always matches the story you actually kept.
 - **The world keeps its own numbers.** Named characters, factions, clocks and quiet countdowns are tracked separately from your own sheet, and the game master's side can stay hidden until you choose to see it.
+- **A hidden plan for the adventure.** The game master steers by a campaign plan written for your character: the people, the pressure, the scenes and where it could end. It stays hidden behind spoilers. A card can bring its own way of planning, wait until your character has been made in the chat, or go without, and you can have the plan rewritten from the story so far, or put the old one back.
 - **A roster of the people you meet.** The game master writes down anyone worth meeting again: how they look, what they want, how they talk and what has happened between you. It marks who is with you, who has left and who has died, so a smuggler comes back with the same grudge and a dead guard stays dead. With spoilers on you can read and edit it.
 - **Companions at the table.** Add other characters to a Game Master card's chat and they play beside you: they say what they try and the game master settles it, answering last so its rolls and choices sit on the newest reply. Give companions character sheets and the game master rolls against them; a card that carries its own sheet uses it.
 - **Bookkeeping that catches slips.** After each reply the app checks it against the sheet and the roster and tells the game master when a dead character speaks or money is spent that you did not have. Turn on sheet sync and one short extra call also records what a reply narrated but never wrote down.
@@ -131,6 +134,17 @@ Small add-ons that give a chat new abilities, each in a sealed sandbox and on on
 - **Withdrawn means off.** If AICC withdraws an extension after review, it stops at once with a notice saying why. Extensions from outside AICC install only after you turn on Trust extensions from any source, and are marked Unreviewed.
 
 More: https://rin.chat/developers/extensions/
+
+## Story Maker
+
+Turn an idea, one of your chats or a world of your own characters into a written story, a page at a time, and play it if you like: you choose what happens after every page.
+
+- **From a plot, a chat or a world.** Write a plot, pick a chat to be retold as prose, or build a world: characters from your library, the lorebooks that go with them, and a line about where it starts.
+- **A plan you can edit first.** The model drafts the cast, the setting and an outline. Change any of it, reorder the beats or ask for a new plan before a word of the story is written.
+- **Choose what happens next.** In an interactive story each page ends with three things your character could do. Pick one or write your own, and the next page follows from it. A director note steers the next page without appearing in the story, and you can go back a page and choose again.
+- **An outline that follows you.** Have the parts you have not reached planned again after each choice. When the outline runs out the story keeps going, until you ask for a last page.
+- **A picture for each page.** With an image provider set up, each page can have a picture beside it, drawn while you read. Every version is kept.
+- **Your pages, your pace.** Choose the point of view, tense, rating, page length and model. Edit a page, rewrite it with directions and keep every version, let the app write several pages on its own, and export the story as Markdown.
 
 ## Pictures
 
@@ -244,6 +258,7 @@ Put a character in your own Discord server, run from your PC with your own provi
 - **Your character, in your server.** Pick a character for each channel and choose when it answers: when it is mentioned, when someone replies to it, or to every message.
 - **Runs from the desktop app.** The bot is online while Rin Chat is open and unlocked. There is no service of ours in the middle, and replies use your own provider and key.
 - **It remembers people.** It keeps notes and feelings about each person it talks to, shows expression pictures, draws on request and uses the card's menus.
+- **Pictures the way your model likes them.** Ask it to draw you a cat and it does. The bot has its own image provider, style, negative prompt and picture size, so its pictures fit the model that draws them.
 - **Set up once.** Create a bot in Discord's developer portal, turn on Message Content Intent and paste its token into Settings.
 
 ## Meet Rin
