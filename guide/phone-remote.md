@@ -1,6 +1,6 @@
 # Use Rin Chat from Your Phone's Browser
 
-> Read this on [rin.chat](https://rin.chat/guide/phone-remote/), with screenshots. Generated from the guide in Rin Chat 1.2.2; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/phone-remote/), with screenshots. Generated from the guide in Rin Chat 1.2.3; changes made here are overwritten by the next release.
 
 ## Phone remote access
 
@@ -10,7 +10,7 @@ Rin Chat can serve its own chat page to a phone or tablet. Turn it on in Setting
 
 **What a paired phone can do** — quite a lot, so only approve devices you trust:
 
-- Browse the whole library: **Chats** and **Characters** tabs with search, favorites and folders, a **Sort and filter** menu on Chats, and **Show older chats** for a long list.
+- Browse everything: **Chats**, with search, a **Sort and filter** menu and **Show older chats** for a long list, and **Library**, with your characters (search, favorites and folders), lorebooks, generators, document styles and bundles.
 - Open a character's page (its notes, tags and chats with it) and **edit characters and lorebooks** too, system prompt included, in the full card editor: a connected phone is a real client, not a viewer. What stays desktop-only, permanently: your vault and account, provider API keys, the data folder, and administration of the remote server itself.
 - Start a new chat or resume a saved one, send messages with live streaming, and **Stop** a reply mid-flight.
 - Per message: swipe between alternates (or use the arrows under it), **Regenerate** the last reply (hold it for *Regenerate with directions* or *Continue*), and **⋯** for all three, **Copy**, **Edit**, **Delete** (it asks first) and more.
@@ -18,7 +18,7 @@ Rin Chat can serve its own chat page to a phone or tablet. Turn it on in Setting
 - The **+** beside the message box holds *Continue*, *Impersonate* (it drafts your next message; type instructions first if you like), *Make a picture*, *Pictures*, *Attach a file*, *Dictate*, *Send with directions*, *Regenerate with directions* and *Undo last exchange*, each when it applies, and the chat's *Reply length*. **⋯** on a message opens its actions, and **⋯** in the header the chat's options. With a hardware keyboard, `Ctrl`/`⌘`+`Enter` sends.
 - Group chats get a cast row for "have this one respond now"; pictures generated in the chat show up too. **Message text size**, at the top of the phone's own Settings (**More → Settings**), steps the text smaller or larger.
 - Post to aicharactercards.com, with the account linked on the computer: **Upload** and **Update on site** in the card editor's **Import / Export** menu, and **Post to aicharactercards.com** for bundles, themes, document styles and generators. The computer sends them, so your sign-in never reaches the phone; a card's submit form opens in a new tab.
-- The phone's **Back** closes whatever is open on top first, such as a message's actions, the **Sort and filter** menu, an enlarged picture or search, before it leaves the screen; on the Characters or More tab it goes to Chats.
+- The phone's **Back** closes whatever is open on top first, such as a message's actions, the **Sort and filter** menu, an enlarged picture or search, before it leaves the screen; on the Library or More tab it goes to Chats.
 
 **"Why does my browser say the connection isn't private?"** That's expected and it isn't a fault. The connection *is* encrypted; the certificate is one the app made for itself, which browsers can't verify because a verifiable one needs a public web address and your home network hasn't got one. Choose **Advanced → Proceed**. If you want proof you're talking to your own computer, compare the certificate's fingerprint with the one shown in Settings → Remote Access.
 
@@ -27,7 +27,7 @@ Rin Chat can serve its own chat page to a phone or tablet. Turn it on in Setting
 **The PIN** — one PIN covers every device, and it is set (or changed) only at the computer in Settings → Remote Access. At least 4 characters (letters and symbols work, digits are easiest on a phone). Changing it signs every device out.
 
 - Three wrong tries are free, then each further attempt has to wait longer — and after **ten** wrong attempts the app assumes someone is guessing and **locks the whole vault**: the server stops serving, the desktop drops back to its login screen, and nothing is readable again until the account password is typed at the computer — the one thing a guesser on the network can't do. If that happens to you (a cat on the keyboard counts), it isn't broken: unlock at the desktop and carry on.
-- **Ask for it again after**: 5, 15 or 30 minutes, 2 hours or 12 hours of *not using it*. It's 30 minutes by default and it slides: reading and sending push it out, so it never interrupts a conversation. Locking your phone or switching apps doesn't end the session; the timer and**Log out this phone** (under the phone's **More** tab) do. **Lock with PIN**, also under More, ends it at once, back to the PIN pad.
+- **Ask for it again after**: 5, 15 or 30 minutes, 2 hours or 12 hours of *not using it*. It's 30 minutes by default and it slides: reading and sending push it out, so it never interrupts a conversation. Locking your phone or switching apps doesn't end the session; the timer and**Log out** (at the top of the phone's **More** tab) do. **Lock with PIN**, also under More, ends it at once, back to the PIN pad.
 - **Forget the PIN** in the settings panel locks *every* device out until a new one is chosen.
 
 **What the phone keeps** — chats and the character list are **never** stored on the device. Character art is cached for an hour so a long chat doesn't re-download the same face on every message; the *Keep character art for 3 days* option extends that beyond the session.

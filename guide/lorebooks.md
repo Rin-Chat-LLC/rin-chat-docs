@@ -1,6 +1,6 @@
 # Lorebooks: Import SillyTavern World Info and Write Entries
 
-> Read this on [rin.chat](https://rin.chat/guide/lorebooks/), with screenshots. Generated from the guide in Rin Chat 1.2.2; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/lorebooks/), with screenshots. Generated from the guide in Rin Chat 1.2.3; changes made here are overwritten by the next release.
 
 ## Lorebooks
 
@@ -69,7 +69,7 @@ An entry that has fired can pull in another. Write `[recursion: KEY]` in its con
 
 The Library's **Lorebooks** tab holds reusable books. Import and export SillyTavern World Info JSON, star a book to make it **global** (injected into every chat), or attach one to a single chat from that chat's lorebooks panel. A character's own embedded book is always active for that character. All active books are scanned in turn, and variables set by one carry into the next.
 
-**Folders.** The folder sidebar beside your shared lorebooks works like the Characters tab's: **+ New folder** at its foot, then hover a folder to add a subfolder, rename it or delete it (what's inside goes back to the top level; nothing is deleted). Drag a book onto a folder, or use the folder button on its tile's corner, which is how you move one on a phone. A book made while a folder is open lands in it. Folders only sort the page: a book in a folder works exactly as it did. Character lorebooks live in their cards, so they show under **All lorebooks** and their own **Character lorebooks** row, never in a folder. A book's star (top corner of its tile) makes it **global**.
+**Folders.** The folder sidebar beside your shared lorebooks works like the Characters tab's: **+ New folder** at its foot, then hover a folder to add a subfolder, rename it or delete it (what's inside goes back to the top level; nothing is deleted). Drag a book onto a folder, or use the folder button on its tile's corner. On a phone, hold the book and pick **Move to folder**. A book made while a folder is open lands in it. Folders only sort the page: a book in a folder works exactly as it did. Character lorebooks live in their cards, so they show under **All lorebooks** and their own **Character lorebooks** row, never in a folder. A book's star (top corner of its tile) makes it **global**.
 
 **Importing a book you already have.** An imported book is matched to yours by name, ignoring case and spaces at the ends. With the same entries it is skipped as already in your library. With different entries it is listed next to the book it matched: choose **Replace** (puts the imported entries into your book, so every character, chat and Global setting that uses it keeps using it; this can't be undone), **New** (adds it beside yours as "Name (2)") or **Skip** for each, then **Apply**. A `.aicc` bundle's lorebooks are matched the same way.
 

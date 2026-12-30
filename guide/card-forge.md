@@ -1,6 +1,6 @@
 # The Forge: Build Characters and Lorebooks with AI
 
-> Read this on [rin.chat](https://rin.chat/guide/card-forge/), with screenshots. Generated from the guide in Rin Chat 1.2.2; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/card-forge/), with screenshots. Generated from the guide in Rin Chat 1.2.3; changes made here are overwritten by the next release.
 
 ## The Forge (build characters, lorebooks and more with an AI co-writer)
 
@@ -74,7 +74,7 @@
 
 ## Story Maker
 
-Turns a plot, one of your chats, or a world built from your characters and lorebooks into a written story, a page at a time. You can read it, or play it: choose what happens after every page. It is a tab of **Tools** in the title bar (in the Android app, **More → Tools**; not on the phone remote). Your stories are listed on the left, newest first; **+ New story** starts one. On a phone the list and the story take turns: tap a story to open it, and **Stories** or Back returns to the list.
+Turns a plot, one of your chats, or a world built from your characters and lorebooks into a written story, a page at a time. You can read it, or play it: choose what happens after every page. It is a tab of **Tools** in the title bar (in the Android app, the **Tools** tab at the bottom; not on the phone remote). Your stories are listed on the left, newest first; **+ New story** starts one. On a phone the list and the story take turns: tap a story to open it, and **Stories** or Back returns to the list.
 
 1. **New story.** Write the plot: what happens, to whom, how it ends. Pick the point of view and tense, how many pages (20 to start) and how long a page is (1000 words), a **rating**, and any **steering** you want sent with every page (tone, style, things to keep or avoid). The chip at the top picks the provider and model, like the Forge's.
 2. **Plan.** The model drafts a **story bible** (the cast, the setting, notes on voice) and an **outline** of beats, each with a short summary and how many pages it should take. Edit anything, add, remove or reorder beats, or **Regenerate plan** with directions. Nothing is written until you press **Start writing**.
