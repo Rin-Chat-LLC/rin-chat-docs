@@ -1,6 +1,6 @@
 # Group Chats and Story Director
 
-> Read this on [rin.chat](https://rin.chat/guide/group-chats/), with screenshots. Generated from the guide in Rin Chat 1.2.3; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/group-chats/), with screenshots. Generated from the guide in Rin Chat 1.2.4; changes made here are overwritten by the next release.
 
 ## Group chats
 
@@ -12,6 +12,7 @@ Add more characters to a chat with the group (people) button in the topbar. A gr
 - **🎬 AI picks**: a director chooses who should speak next (whoever was addressed or would naturally respond). It overrides the turn order for that one turn only.
 - **▶ Auto** lets the members talk among themselves for the number of turns in the box beside it (1–50), with a pause between turns (5 seconds unless you change it in ☰ Order). **⏹ Stop** ends it early and shows progress as it runs; so does starting to type.
 - **What each reply reads:** only the speaking member's card, that character's own lorebook and the shared lorebooks linked to their card, plus the chat's lorebooks (📖 *Lorebooks for this chat*), global ones and your persona's. The other members appear by name only, and their lorebooks join in on their own turns. Lore every character should know goes on the chat. In Add to lorebook and Story so far, **Save to** picks this chat's lorebook or the member's card an entry goes on.
+- **What each member knows:** a member who joined late, or was removed for a while and added back, is sent only the messages from while they were there, and the chat's memory (the summary, the memory tree and recalled messages) leaves out what they missed. To catch them up, open the gear on their chip and press **Send … the whole chat**. While everyone is in the group, everyone reads the same messages: muting someone or writing that they left the room doesn't hide anything, so remove a member before a scene they shouldn't know about.
 - **New chat with this group** (in the group window) starts over with the same members, mutes, order and per-member models. Characters with *group-only greetings* open it with one, and so does a member you add before your first message.
 
 > **Tip:** Regenerating a group reply re-rolls it as the *same* character who spoke it, using that member's own model and preset — not whoever happens to be next in the order.

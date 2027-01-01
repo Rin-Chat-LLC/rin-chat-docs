@@ -1,6 +1,6 @@
 # Extensions: Install, Permissions and Network Access
 
-> Read this on [rin.chat](https://rin.chat/guide/extensions/), with screenshots. Generated from the guide in Rin Chat 1.2.3; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/extensions/), with screenshots. Generated from the guide in Rin Chat 1.2.4; changes made here are overwritten by the next release.
 
 ## Extensions
 
@@ -8,7 +8,7 @@ Extensions are add-ons people write and share, which add to what a chat can do. 
 
 #### Installing one
 
-- **From aicharactercards.com:** **Browse AICC** on the **AICC** card of Settings → Extensions lists the extensions reviewed there. Search, open one for its **Read me** and **What's new**, and press **Install** (or **Update to** a newer version). **Browse on AICC** opens the site in your browser instead. *Reviewed* means the code is readable source, automated checks compare what it asks for with what the code calls, and an AI audit reads it before a person signs the release. It is not a security guarantee: neither AICC nor Rin Chat LLC accepts liability for any extension.
+- **From aicharactercards.com:** **Browse AICC** on the **AICC** card of Settings → Extensions lists the extensions reviewed there. Search, open one for its **Read me** and **What's new**, and press **Install** (or **Update to** a newer version). **Open on aicharactercards.com** opens the site in your browser instead. *Reviewed* means the code is readable source, automated checks compare what it asks for with what the code calls, and an AI audit reads it before a person signs the release. It is not a security guarantee: neither AICC nor Rin Chat LLC accepts liability for any extension.
 - **From a file or an address:** turn on **Trust extensions from any source** (it asks twice), then **Install from file** for a `.rinext`, or **Install from URL** for an `https://` address of one. These are marked **Unreviewed**, and turning the switch off later stops every unreviewed extension. **Developer mode**, under it, adds **Load folder** for an extension you are writing; its files are read again every time it runs.
 
 #### The permissions prompt

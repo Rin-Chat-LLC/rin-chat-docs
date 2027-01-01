@@ -1,6 +1,6 @@
 # Character Cards in Rin Chat: Library, Editor and Card Format
 
-> Read this on [rin.chat](https://rin.chat/guide/character-cards/), with screenshots. Generated from the guide in Rin Chat 1.2.3; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/character-cards/), with screenshots. Generated from the guide in Rin Chat 1.2.4; changes made here are overwritten by the next release.
 
 ## Characters & the library
 
@@ -41,7 +41,7 @@ The review also sorts cards into **categories you write yourself** (NSFW, Furry,
 
 #### Browse AICC
 
-**Browse AICC** finds cards on aicharactercards.com and adds them to your library. Search and sort along the top; pick tags on the left to narrow the list. With two or more tags picked, a **Match any tag / Match all tags** menu above them chooses whether a card needs one of them or every one. The **language** menu starts on **Any language**, since a card's language label is the author's and isn't always right; **Recently updated** in the sort shows cards that just got a new version. aicharactercards.com translates most cards that aren't in English: the **languages** button beside the sort menu, **Show other-language cards in English**, shows a card in another language than Rin Chat's by its English title and summary, marked **Translated**, and **Add to library** then brings in the English card. A card in your own language is never swapped. The button starts on in English and off in other languages. In a card's **View**, **Show original** and **Show English** switch between the two. **Hide tags**, under All tags, keeps cards carrying any tag you pick out of the list for good (the NSFW tag is left to the content rating filter); a line above the cards says how many are hidden, with **Edit** beside it.
+**Browse AICC** finds cards on aicharactercards.com and adds them to your library. Search and sort along the top; pick tags on the left to narrow the list. With two or more tags picked, a **Match any tag / Match all tags** menu above them chooses whether a card needs one of them or every one. The **language** menu starts on **Any language**, since a card's language label is the author's and isn't always right; **Recently updated** in the sort shows cards that just got a new version. aicharactercards.com translates most cards that aren't in English: the **languages** button beside the sort menu, **Show other-language cards in English**, shows a card in another language than Rin Chat's by its English title and summary, marked **Translated**, and **Add to library** then brings in the English card. A card in your own language is never swapped. The button starts on in English and off in other languages. In a card's **View**, **Show original** and **Show English** switch between the two, and **Card fields** shows the card's own text before you add it: its description, personality, greetings, lorebook entries and the rest. **Hide tags**, under All tags, keeps cards carrying any tag you pick out of the list for good (the NSFW tag is left to the content rating filter); a line above the cards says how many are hidden, with **Edit** beside it.
 
 To see one creator's cards, search for their name: a matching author shows above the cards with how many they have, and clicking it lists only their cards, under **Cards by @name**. Clicking the author's name on a card or in its **View** does the same, and so does typing `author:name` (or `author:"two words"`) in the search; anything else you type beside it searches within their cards. Tags, hidden tags, the content rating and language filters still apply, and the sort offers **Newest**, **Recently updated**, **Most downloads** and **Top rated**. The **X** beside the heading takes you back to the search you came from.
 
@@ -87,11 +87,12 @@ Do it again with the *same* card later and the app opens the **edit form for the
 - **Find duplicate cards**: groups cards by content. *Identical* means byte-for-byte the same, so keeping one is safe; *Versions* share a name and creator but differ, so compare them first. Each row shows when the card was added, how many chats it has and the folder it is in. **Compare** → **Merge into one card** keeps the card you pick: choose which version of each differing field (and the image) goes into it, and the other card's chats move over before it's deleted. Imported a batch of updated cards as new by mistake? **Replace older versions** does every pair at once: the card added first takes the newer one's content and image and keeps its chats, folder and notes. Open a card from the results and Back returns you to them.
 - **Find matching art**: groups cards whose picture is the same image, whatever their names or creators, even when one copy was resized or saved in another format. The rows and buttons are the same as Find duplicate cards. A progress bar shows while it reads, with **Stop**; the first check reads every card's picture, and later ones, even after a restart, only the cards changed since.
 - **Find shared lorebooks**: lists each shared lorebook that two or more cards carry into their chats (a card's Lorebook section), with those cards, their folders, Open and Delete.
+- **Find by writing style**: lists cards by how their greetings and example dialogue are written: actions in *asterisks* or plain text, speech with or without quotes. The AI copies that style, so it finds the cards that go against formatting rules in your own system prompt. Each shows a line of its own text as proof, with **Open**; **Tag these cards** tags them all, to work through later. It goes by the cards on screen, so open a folder or search first to narrow it, and it changes no card.
 - **Find placeholder artwork**: finds cards wearing a stock avatar or sharing a picture, cards wearing SillyTavern's default avatar (the black silhouette with a question mark, even on a single card and in a resized, cropped or framed copy), and cards whose art is really a holo card cover or the old Rin Chat placeholder saved as a picture. It runs in the background: close the window and keep going, and a notice says when it's done (choosing it again shows the progress or the last findings, with **Scan again**). A second check is quick, even after a restart, since only cards changed since the last one are read again. Nothing is ticked for you, because a cast of characters sharing one image is normal. Clearing artwork **can't be undone**; the cards show their holo card cover and appear under *Missing art*, ready to generate.
 
 **Library statistics** (chart icon) counts favorites, unfiled, missing art, never chatted, creators and top tags — and each underlined number is a link that applies that filter.
 
-> **Tip:** Deleting a card asks whether to delete its chats too. Shift-clicking **Delete card** in the right-click menu skips the confirmation *and* deletes the chats — so don't hold Shift out of habit.
+> **Tip:** Deleting a card asks whether to delete its chats, and its Forge sessions if it has any. Shift-clicking **Delete card** in the right-click menu skips the confirmation *and* deletes the chats — so don't hold Shift out of habit.
 
 ## The card editor
 
@@ -138,7 +139,7 @@ For example, a card named *Mira* with the Display name *Fantasy - Mira*, so the 
 - **Preview prompt**: exactly what the model receives for this card, and what it costs.
 - **Duplicate**: a full copy with a new id and its art. `(copy)` is appended to the *display name* only, so the model still sees the plain name.
 - **View JSON**: read-only, including unsaved edits, with a Copy button.
-- **Delete character**: asks whether to delete its chats too.
+- **Delete character**: asks whether to delete its chats, and its Forge sessions if it has any.
 
 **Export ▾** writes the card as it is on screen. Use **Rin Chat Format** to keep everything; **SillyTavern Format** for other apps (see the card format section for what that loses).
 

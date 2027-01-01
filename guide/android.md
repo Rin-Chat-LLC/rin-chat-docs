@@ -1,6 +1,6 @@
 # Rin Chat on Android
 
-> Read this on [rin.chat](https://rin.chat/guide/android/), with screenshots. Generated from the guide in Rin Chat 1.2.3; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/android/), with screenshots. Generated from the guide in Rin Chat 1.2.4; changes made here are overwritten by the next release.
 
 ## Rin Chat on Android
 
@@ -17,6 +17,10 @@ The Android app is Rin Chat itself, on your phone: its own encrypted vault, its 
 - A **bell** shows at the top of a tab while a notification is unread. The one in **More** is always there, and lists what the app has told you since you signed in.
 - Settings on the phone starts with **Message text size** and **Full view** (off is Simple view), has its own search, and lists the same pages as on a computer, less the ones below.
 - A chat works as on the phone remote: the **+** beside the message box holds Continue, Impersonate, Make a picture, Attach a file and more, **⋯** on a message opens its actions, and **⋯** in the header the chat's options: its name, model, persona and reply length, and a button for everything else (group chat, lorebooks, statistics, the chat's note, what was sent to the model, **Export chat**). The header folds to a thin strip with the character's name as you scroll down; tap it or scroll back up a few messages to bring it back. Tapping Send closes the keyboard so the reply has the screen; **Keep the keyboard open after sending** in Settings → Chat Display turns that off. The phone's Back closes whatever is open on top first.
+
+#### Leaving the app while a reply is being written
+
+Send your message and do something else: the reply carries on and is in the chat when you come back. Android allows an app about 3 minutes for this on Android 14 and newer (Rin Chat stops at 10 on older phones). Past that, Android pauses the app; the reply usually finishes when you open it again, or offers **Retry** if the connection was cut. You are notified when it is ready (the app asks to allow that as you send your first message; Settings → Notifications turns it off). A first sync copy carries on the same way.
 
 #### What only the computer has
 

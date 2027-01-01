@@ -1,6 +1,6 @@
 # Chatting in Rin Chat: Swipes, Personas and Direct Chat
 
-> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.2.3; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/chatting/), with screenshots. Generated from the guide in Rin Chat 1.2.4; changes made here are overwritten by the next release.
 
 ## Chatting: the essentials
 
@@ -22,11 +22,11 @@ The ⤢ button opens the message box full screen — same shortcuts, its own Sen
 
 The **📓 Notes** button in the chat topbar opens a scratchpad that belongs to this chat — your own notes, never sent to the model. They save as you type; if a save fails, the panel says your notes couldn't be saved (the bell keeps it too), and if they can't be loaded it says so and changes nothing.
 
-**Attachments** (📎 beside the message box): **images** go to the model as real vision input (downscaled automatically; needs a vision-capable model — with a text-only one the app resends the turn without images and tells you). Set a **vision model** in Settings → Images and a text-only model gets that model's description of each picture instead. **Documents** — pdf, docx, odt, epub — are converted to text on your machine, and plain text files (md, txt, json, csv, code…) attach directly. Attachments stay on their message, are re-sent with the history every turn, and file contents can't trigger macros or generators. You can also drag files from your file manager onto the message box. The same paperclip lives in Direct Chat and the Forge.
+**Attachments** (📎 beside the message box): **images** go to the model as real vision input (downscaled automatically; needs a vision-capable model — with a text-only one the app resends the turn without images and tells you). Set a **vision model** in Settings → Images and a text-only model gets that model's description of each picture instead. A model that can see gets the picture itself for the first reply. After that, a detailed description is sent in its place, written once and saved, so a picture doesn't cost its full price on every turn (**Pictures from earlier messages** on that page can send the picture every time instead). Attach it again to have it looked at afresh. A model on your own computer or network keeps getting the picture, since it costs nothing there. **Documents** — pdf, docx, odt, epub — are converted to text on your machine, and plain text files (md, txt, json, csv, code…) attach directly. Attachments stay on their message, documents are re-sent with the history every turn, and file contents can't trigger macros or generators. You can also drag files from your file manager onto the message box. The same paperclip lives in Direct Chat and the Forge.
 
 #### Knowing when a reply is done
 
-Settings → Notifications plays a sound when a reply finishes in a chat or in the Forge (each switched on separately; off by default) while you are in another window, and, if you turn on *Also while you're in Rin Chat*, for a chat or forge that isn't the one on screen. Either way, a reply that finishes where you aren't looking puts a red count on the open-chats button and a red dot on that chat in its list, which moves to the top until you open it. Pick a built-in sound or your own Ogg, Opus or MP3 file. On a computer it can also flash the taskbar button and put a red dot on the app's taskbar icon until you come back.
+Settings → Notifications plays a sound when a reply finishes in a chat or in the Forge (each switched on separately; off by default on a computer, on in the phone app) while you are in another window, and, if you turn on *Also while you're in Rin Chat*, for a chat or forge that isn't the one on screen. Either way, a reply that finishes where you aren't looking puts a red count on the open-chats button and a red dot on that chat in its list, which moves to the top until you open it. Pick a built-in sound or your own Ogg, Opus or MP3 file. On a computer it can also flash the taskbar button and put a red dot on the app's taskbar icon until you come back. In the phone app, once you have left it, you get a notification naming the character instead, never what was said.
 
 #### On each message
 

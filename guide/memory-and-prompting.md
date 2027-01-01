@@ -1,6 +1,6 @@
 # Memory, Context and Prompting
 
-> Read this on [rin.chat](https://rin.chat/guide/memory-and-prompting/), with screenshots. Generated from the guide in Rin Chat 1.2.3; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/memory-and-prompting/), with screenshots. Generated from the guide in Rin Chat 1.2.4; changes made here are overwritten by the next release.
 
 ## Memory & context
 
@@ -20,7 +20,7 @@ A model only sees a limited window of text. Rin gives you five separate tools fo
 
 Off by default. It needs **two** switches: the global one in Settings → Memory & Context, and a per-chat one in that chat's Memory drawer. Turning it on globally turns it on for every chat; any chat can opt out.
 
-**It defeats prompt caching.** The injected block changes every turn, so a chat that currently gets cache hits will get slower and cost more. It earns its keep on long chats and small context windows, not on short ones.
+**What it does to prompt caching.** The matched excerpts change every turn, so they are never cached. The memory tree's summaries change only when messages leave the context or a part is written: with **Cache-friendly prompt order** on, they keep their place in the chat and your provider can reuse them. Either way it earns its keep on long chats and small context windows, not on short ones.
 
 **Only messages that have already scrolled out of context are indexed** — all of them, right up to the edge. If your whole chat still fits in the window, the index is empty — that's correct, not broken. The model can already read those turns. A section is only *summarized* once its messages have been out of context for a few turns: regenerating a reply changes its length, which moves the edge by a message or two, and waiting keeps that from costing summary calls. Until then those excerpts reach the model word for word.
 
@@ -28,7 +28,7 @@ Off by default. It needs **two** switches: the global one in Settings → Memory
 
 Older messages are grouped into verbatim *excerpts* (~700 characters, always whole messages). Every **4** complete excerpts become a *section*, which one model call summarizes. Once **2** sections exist, they're summarized again into a single *overview*. With the defaults that means **4 complete excerpts must scroll out of context before the first summary appears**, and 8 before the overview does.
 
-Every turn, the overview plus each section summary — numbered `Part 3 of 11` so the model knows the order — is injected *regardless of what you're talking about*. That's the part that answers "what did we play at the beginning", a question containing none of its own subject for a search to find. Sections whose messages are all back in context are skipped. Then a similarity search pulls up to **3** matching excerpts back *word for word*, each labeled with the section it came from.
+Every turn, the overview plus each section summary — numbered `Part 3 of 11` so the model knows the order — is injected *regardless of what you're talking about*. That's the part that answers "what did we play at the beginning", a question containing none of its own subject for a search to find. **Summary budget** caps how much of the prompt they take. Left blank it fits the chat's context, about a tenth of it; when they don't all fit, the newest parts and the first go whole and others as one line each. Sections whose messages are all back in context are skipped. Then a similarity search pulls up to **3** matching excerpts back *word for word*, each labeled with the section it came from.
 
 Summaries are written by the model you picked for **Chat memory**, one call per section, and each is saved as it completes — so a rate limit costs one call, not the run. Press **Vectorize all** again to continue. **While the tree is running for a chat, the rolling summary is neither sent nor updated** — the two would summarize the same messages twice.
 
