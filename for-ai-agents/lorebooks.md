@@ -1,6 +1,6 @@
 # Writing Rin Chat lorebooks
 
-> For AI models and tools that write and tune Rin Chat lorebooks. Generated from the app's own Guide on every release (this copy is version 1.2.4), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write and tune Rin Chat lorebooks. Generated from the app's own Guide on every release (this copy is version 1.2.5), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 - A lorebook can be its own file or embedded in a card as `character_book`. Its entry fields: https://rin.chat/card-format.md
 - "Memory & context" and "Prompting & steering" are included because they decide where lore lands in the prompt and what it competes with for space.
@@ -122,6 +122,8 @@ A model only sees a limited window of text. Rin gives you five separate tools fo
 #### Recall past messages (experimental)
 
 Off by default. It needs **two** switches: the global one in Settings → Memory & Context, and a per-chat one in that chat's Memory drawer. Turning it on globally turns it on for every chat; any chat can opt out.
+
+**Lost track of what you changed?** A number with an ✕ beside it isn't at its default, and the ✕ puts it back. **Reset to defaults** at the top of the card puts everything back at once, listing what will change first. Your models stay as they are. Most numbers in the rest of Settings have the ✕ too.
 
 **What it does to prompt caching.** The matched excerpts change every turn, so they are never cached. The memory tree's summaries change only when messages leave the context or a part is written: with **Cache-friendly prompt order** on, they keep their place in the chat and your provider can reuse them. Either way it earns its keep on long chats and small context windows, not on short ones.
 

@@ -1,6 +1,6 @@
 # Sync Rin Chat Between Your Computer and Phone
 
-> Read this on [rin.chat](https://rin.chat/guide/sync/), with screenshots. Generated from the guide in Rin Chat 1.2.4; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/sync/), with screenshots. Generated from the guide in Rin Chat 1.2.5; changes made here are overwritten by the next release.
 
 ## Sync between your devices
 
@@ -51,6 +51,7 @@ Two devices that each turned sync on by themselves sync separately. The later on
 #### Day to day
 
 - **It runs by itself**: when you unlock, when you come back to the window, every so often while it's open, a little after you save, and when you close the app. While two devices are open at the same time they connect, and each change goes across as you make it. The Sync card then says *Connected directly to* the other device, or *through rin.chat*.
+- **On Android it also runs while Rin Chat is closed**, about every half hour, so what you wrote on your computer is there when you open the phone. It needs *Remember me on this device*, because the app opens your library by itself to do it, and it waits while the battery is low. It can connect directly to a device that is open, or use rin.chat or a sync folder. On mobile data it gets text only, and not through a direct connection. Turn it off with **Sync while Rin Chat is closed** in the Sync card; with fingerprint unlock it starts off.
 - **Sync now** in the Sync card checks straight away and says what it found: *Got changes from* a device, *Up to date*, or *Try again in a minute* when rin.chat asks the app to slow down.
 - **The bell** tells you when another device has changes this one hasn't received: "Desktop has changes to 3 chats and 1 character that haven't synced yet. Open Rin Chat on Desktop while it's open here to sync." The note of what changed reached this device, but the changes themselves arrive only when both devices are open, through a sync folder, or through rin.chat with a subscription. The entry has its own **Sync now**, and it goes away by itself once the changes arrive. A device not seen for over 3 days is said to be offline since then.
 - **In a chat another device changed**, a line above it says so: "This chat was changed on Desktop and hasn't synced yet. Editing it here will create a branch."

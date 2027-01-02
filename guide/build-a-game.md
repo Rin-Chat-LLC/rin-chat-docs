@@ -1,6 +1,6 @@
 # Build Your Own Game for Game Mode
 
-> Read this on [rin.chat](https://rin.chat/guide/build-a-game/), with screenshots. Generated from the guide in Rin Chat 1.2.4; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/build-a-game/), with screenshots. Generated from the guide in Rin Chat 1.2.5; changes made here are overwritten by the next release.
 
 ## Building your own game (step by step)
 
@@ -22,12 +22,14 @@ Nothing here needs code. The rules and the sheet are text you type into boxes on
 
 #### Step 1: Make the Game Master card
 
-Make a new card and set **Card type**, at the top of the card editor, to **Game Master**. That turns Game Mode on for anyone who opens the card, and fills the Rules group of the editor's **Game features** section with the game's settings (Ruleset, GM style, Extra GM guidance, Character sheet template, Countdown clock; the On-screen stats sit under Play). The **Game Mode** switch or preset there does the same as this Card type.
+Make a new card and set **Card type**, at the top of the card editor, to **Game Master**. That turns Game Mode on for anyone who opens the card, and fills the Rules group of the editor's **Game features** section with the game's settings (Ruleset, GM style, Extra GM guidance, Character sheet template, Dice rolls, Choice buttons, Countdown clock; the On-screen stats sit under Play). The **Game Mode** switch or preset there does the same as this Card type.
 
 - **Name it as the narrator**, such as "The Game Master" or "The Keeper", because the name is who the model plays. Put the game's title in **Display name** if you want the library to show that instead.
 - **Description and personality** describe how this game master runs a game: second person, present tense, fair but consequential. Write a narrator, not a companion, or the model will chat with the player instead of running a world around them.
 - **Behavior rules** set the feel of play ("state the stakes before calling for a roll", "a failure changes the situation, it is never undone"). Leave the dice to the ruleset.
-- **World / setting** and **Background** hold the setting and the true situation behind your opening. On the player's first action the app writes a hidden campaign plan from these fields, not from the greeting, so anything the plan needs must be here.
+- **World / setting** and **Background** hold the setting and the true situation behind your opening. On the player's first action the app writes a hidden campaign plan from these fields and the chat's lorebooks (always-on entries first), not from the greeting, so anything the plan needs must be in one of them.
+- **One game master, many worlds:** leave the world out of the card and put it in a shared lorebook: its description as an always-on entry, its people and places as keyword entries. Attach the book to a chat with 📖 *Lorebooks for this chat*, and the same card runs that world. To reuse a world card's own lorebook, open the card's **Lorebook** section and press **Save a copy to library**. Game features such as the clock, places and events stay on the game master's card.
+- **Dice rolls** and **Choice buttons**, under Game features: turn one off for a game that does not use it. The game master is then told the game has none, decides uncertain outcomes from your ruleset and the sheet, and stats, inventory and the character sheet keep working. Text you wrote in Ruleset or GM style is sent as it is, so take any talk of dice out of it too. A player's own dice rules in Settings are left out of a game with Dice rolls off. Buttons in your greeting still work.
 - **The clock switch** (Countdown clock, under Game features): leave it on for a game with something ticking, a heist or a deadline; turn it off for open-ended play, where a countdown only invents false urgency.
 
 More on writing each of these, with examples: Writing a Game Mode card.

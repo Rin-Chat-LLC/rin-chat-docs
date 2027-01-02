@@ -1,6 +1,6 @@
 # Multiplayer: Play a Chat with Friends Online
 
-> Read this on [rin.chat](https://rin.chat/guide/multiplayer/), with screenshots. Generated from the guide in Rin Chat 1.2.4; changes made here are overwritten by the next release.
+> Read this on [rin.chat](https://rin.chat/guide/multiplayer/), with screenshots. Generated from the guide in Rin Chat 1.2.5; changes made here are overwritten by the next release.
 
 ## Multiplayer
 
@@ -10,7 +10,7 @@ Friends join one of your chats from their own Rin Chat and take turns in it: a G
 
 1. Open the chat, then the Session info menu (the magnifier in the chat's top bar) and choose **Host multiplayer**. Once a chat has been hosted, the people button in its top bar opens the same panel: its dot shows whether the game is live (green), reconnecting (orange) or closed (red), and its number how many players are connected. On a phone it is the Players tile in the chat's menu. Library → Multiplayer also lists every chat you have hosted, with **Open** and **Host**, and marks the one live now.
 2. Pick who can reach you: *Through rin.chat* (any network, keeps your address private, needs a Rin Chat account), *This network and VPNs such as Tailscale*, or *The internet, directly* (opens a port on your router and shows your internet address to the people you invite). See *Two ways to connect*below.
-3. Choose **Start hosting**, then **Create invite** for each person. An invite lets one person in, once, and lasts the time you pick (1, 3, 6, 12 or 24 hours); an unused one can be revoked. When you are signed in to a Rin Chat account it comes with a short **code** (9 letters and numbers) and a link, `rin.chat/join/<code>`, which are easier to send; *Show full invite* gives the long one too. rin.chat holds the invite behind the code until it ends or you revoke it, and a code works only a few times. Send it over something you trust, such as a private message.
+3. Choose **Start hosting**, then **Create invite** for each person. An invite lets one person in, once, and lasts the time you pick (1, 3, 6, 12 or 24 hours); an unused one can be revoked. When you are signed in to a Rin Chat account it comes with a short **code** (9 letters and numbers) and a link, `rin.chat/join/<code>`, which are easier to send; *Show full invite* gives the long one too. On an Android phone with Rin Chat installed, tapping the link opens the app with the code filled in. rin.chat holds the invite behind the code until it ends or you revoke it, and a code works only a few times. Send it over something you trust, such as a private message.
 4. When they paste it, they appear under *Waiting to join* with their name (and their internet address when they connect directly). Choose **Allow** or **Deny**.
 5. Read your **security code** (four groups of letters and numbers) to each other, by voice if you can. If theirs differs, something is in the middle: stop hosting.
 

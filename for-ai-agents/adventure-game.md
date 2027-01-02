@@ -1,6 +1,6 @@
 # Writing a game for Rin Chat's Game Mode
 
-> For AI models and tools that write Game Master cards for Rin Chat's Game Mode. Generated from the app's own Guide on every release (this copy is version 1.2.4), so it matches what the app does. "Settings → …" names a place in the app's Settings.
+> For AI models and tools that write Game Master cards for Rin Chat's Game Mode. Generated from the app's own Guide on every release (this copy is version 1.2.5), so it matches what the app does. "Settings → …" names a place in the app's Settings.
 
 How to write the card file:
 
@@ -194,12 +194,14 @@ Nothing here needs code. The rules and the sheet are text you type into boxes on
 
 #### Step 1: Make the Game Master card
 
-Make a new card and set **Card type**, at the top of the card editor, to **Game Master**. That turns Game Mode on for anyone who opens the card, and fills the Rules group of the editor's **Game features** section with the game's settings (Ruleset, GM style, Extra GM guidance, Character sheet template, Countdown clock; the On-screen stats sit under Play). The **Game Mode** switch or preset there does the same as this Card type.
+Make a new card and set **Card type**, at the top of the card editor, to **Game Master**. That turns Game Mode on for anyone who opens the card, and fills the Rules group of the editor's **Game features** section with the game's settings (Ruleset, GM style, Extra GM guidance, Character sheet template, Dice rolls, Choice buttons, Countdown clock; the On-screen stats sit under Play). The **Game Mode** switch or preset there does the same as this Card type.
 
 - **Name it as the narrator**, such as "The Game Master" or "The Keeper", because the name is who the model plays. Put the game's title in **Display name** if you want the library to show that instead.
 - **Description and personality** describe how this game master runs a game: second person, present tense, fair but consequential. Write a narrator, not a companion, or the model will chat with the player instead of running a world around them.
 - **Behavior rules** set the feel of play ("state the stakes before calling for a roll", "a failure changes the situation, it is never undone"). Leave the dice to the ruleset.
-- **World / setting** and **Background** hold the setting and the true situation behind your opening. On the player's first action the app writes a hidden campaign plan from these fields, not from the greeting, so anything the plan needs must be here.
+- **World / setting** and **Background** hold the setting and the true situation behind your opening. On the player's first action the app writes a hidden campaign plan from these fields and the chat's lorebooks (always-on entries first), not from the greeting, so anything the plan needs must be in one of them.
+- **One game master, many worlds:** leave the world out of the card and put it in a shared lorebook: its description as an always-on entry, its people and places as keyword entries. Attach the book to a chat with 📖 *Lorebooks for this chat*, and the same card runs that world. To reuse a world card's own lorebook, open the card's **Lorebook** section and press **Save a copy to library**. Game features such as the clock, places and events stay on the game master's card.
+- **Dice rolls** and **Choice buttons**, under Game features: turn one off for a game that does not use it. The game master is then told the game has none, decides uncertain outcomes from your ruleset and the sheet, and stats, inventory and the character sheet keep working. Text you wrote in Ruleset or GM style is sent as it is, so take any talk of dice out of it too. A player's own dice rules in Settings are left out of a game with Dice rolls off. Buttons in your greeting still work.
 - **The clock switch** (Countdown clock, under Game features): leave it on for a game with something ticking, a heist or a deadline; turn it off for open-ended play, where a countdown only invents false urgency.
 
 More on writing each of these, with examples: Writing a Game Mode card.
@@ -608,6 +610,7 @@ For a status line under every reply rather than one the card writes by hand, the
 - `[once]…[/once]`: **sent for this turn only.** A one-off nudge: a dream, a noise outside, a private instruction. It survives **rerolls, swipes and Continue** of that turn — those are all attempts at the same beat — and is deleted the moment you send your next message, so it never lingers in the context. It works in the model's replies too: a reply wrapped in `[once]…[/once]` is deleted the same way, so for a question that shouldn't stay in the story, ask the model to wrap its whole answer in those tags.
 - `[ooc]…[/ooc]`: out of character. Shown grayed in the chat and labeled to the model as an aside from you rather than as story.
 - `[h]…[/h]` (or `[hide]`) — **hidden from you, kept for the model.** Stage directions you don't want cluttering the transcript.
+- `[private]…[/private]`: in a group chat, only for you and one character. See Group chats.
 - `[co]…[/co]` (or `[chatonly]`) — the reverse: **shown in the chat, never sent to the model.** Notes to yourself.
 - `[code]…[/code]`: **inert everywhere.** No macros run, no generator tags fire, no markdown. Use it to show a literal `{{macro}}` or `[tag]`, or to keep a block of text exactly as typed. Backticks are not the same thing: they only format the text, and a tag inside them still runs in a chat.
 
@@ -852,7 +855,7 @@ Sort them into **folders** with the sidebar, the same way as shared lorebooks: d
 - **The model calls it**: tick *Let the model trigger this* and it becomes a tool the model can call to roll. Needs a provider with tool calling on. The tool takes no arguments on purpose: the model can ask for a roll, but it can't cherry-pick the outcome.
 - **The model offers a button** (Game Mode) — the model ends a reply with `[[gen: HumanNPC | Draw a contestant]]` and the player gets a button that fires the generator on click (the label is optional). Options from a `[Create …]` tag can follow the name: `[[gen: HumanNPC x3 | Draw three contestants]]` rolls three. Unlike model tool-calling this needs no tool support, so it works on **every** model — and it's more reliable than asking the model to type a bare `[Create …]` itself, which weaker models tend to narrate as prose instead of emitting. Ideal for a spin, a draw, or a random encounter the player pulls.
 
-> **Tip:** **Auto-fire and model tool-calling only work for generators attached to a card** (the card editor's Generators section), the character's or the persona you're chatting as. A generator sitting in the library will still expand when you type `[Create …]`, but it won't fire on its own — otherwise one character's random events would show up in every unrelated chat.
+> **Tip:** **Auto-fire, model tool-calling and Game Mode's buttons only use generators attached to a card** (the card editor's Generators section), the character's or the persona you're chatting as. A generator sitting in the library will still expand when you type `[Create …]`, but it won't fire on its own and the model isn't told about it. Otherwise one character's random events would show up in every unrelated chat.
 
 > **Tip:** **A tag in the card itself** — its description, personality, background, setting, system prompt or example dialogues — is rolled once when a chat starts and stays the same for that chat. Behavior rules are the exception: they're sent as written, so the model reads a tag there as the command to type, and it only rolls when a reply contains it.
 
