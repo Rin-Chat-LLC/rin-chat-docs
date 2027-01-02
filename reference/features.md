@@ -102,7 +102,7 @@ More: https://rin.chat/game-mode/
 
 Play a chat together: friends join from their own copy of Rin Chat and take turns, a Game Mode table or two people sharing one story.
 
-- **Invite, and play in rounds.** Host any chat and send each friend an invite, or a short code and link when you have a Rin Chat account. Each player writes a line or passes on their turn, and the character answers once the round is done, with your provider and keys. Players need no provider of their own. On Android, from version 1.2.5, an invite link opens the app with the code filled in.
+- **Invite, and play in rounds.** Host any chat and send each friend an invite, or a short code and link when you have a Rin Chat account. Each player writes a line or passes on their turn, and the character answers once the round is done, with your provider and keys. Players need no provider of their own. On Android, an invite link opens the app with the code filled in.
 - **Over the internet, nothing to set up.** Through rin.chat, friends anywhere can join with no router changes, and nobody at the table learns anyone else's internet address. The relay passes the game along encrypted end to end, so it can't read the chat. You can also host directly or on your own network.
 - **Game Mode for every player.** Players roll on their own screen against their own character sheet, and see the shared stats, the map, the calendar and the fight's turn order. The campaign plan, hidden countdowns and the game master's notes stay on the host's computer.
 - **You decide what players get.** Per game: whether players keep a copy of the chat, can read the character cards, may draft with your provider, see a reasoning model's thinking, or text the characters. Your own notes, folders and tags are never shared.
@@ -250,7 +250,7 @@ Turn the app into a small server and carry the chat to your phone or another com
 Keep one library on your computers and your Android phone. Each device holds its own full, encrypted copy, and sync carries the changes between them.
 
 - **Your library on every device.** Characters with their folders and tags, chats, Forge sessions, stories, lorebooks, personas, presets and pictures stay matched.
-- **Direct, or through a folder of yours.** Devices signed in to a free Rin Chat account find each other and connect directly while both are open. A folder that an app such as Syncthing keeps matched carries changes when they are not open together. From version 1.2.5, Android also syncs about every half hour while Rin Chat is closed.
+- **Direct, or through a folder of yours.** Devices signed in to a free Rin Chat account find each other and connect directly while both are open. A folder that an app such as Syncthing keeps matched carries changes when they are not open together. Android also syncs about every half hour while Rin Chat is closed.
 - **Sealed before it leaves.** Everything sync sends is encrypted on your device and opened only by your other devices. A new device joins only after you approve it and both show the same code.
 - **Each device keeps its own setup.** Providers and API keys, text size, the theme in use and remote access stay on the device, so your phone and your computer can look and work differently.
 - **Nothing lost when both change.** Two devices that add to the same chat apart from each other leave you both versions. For anything else, one is kept and the other waits for you to compare and choose.
